@@ -122,16 +122,13 @@ export async function uploadMedia(formData: FormData) {
   if (!file) throw new Error("No file provided");
 
   const buffer = Buffer.from(await file.arrayBuffer());
-  const filename = `${Date.now()}-${file.name}`;
-  const path = `public/uploads/${filename}`;
-
-  const fs = await import("fs/promises");
-  await fs.writeFile(path, buffer);
+  const base64 = buffer.toString("base64");
+  const dataUrl = `data:${file.type};base64,${base64}`;
 
   const media = await prisma.media.create({
     data: {
       filename: file.name,
-      url: `/uploads/${filename}`,
+      url: dataUrl,
       mimeType: file.type,
     },
   });
@@ -142,14 +139,6 @@ export async function uploadMedia(formData: FormData) {
 
 export async function deleteMedia(id: string) {
   await requireAuth();
-  const media = await prisma.media.findUnique({ where: { id } });
-  if (media) {
-    const fs = await import("fs/promises");
-    const filePath = `public${media.url}`;
-    try {
-      await fs.unlink(filePath);
-    } catch {}
-  }
   await prisma.media.delete({ where: { id } });
   revalidatePath("/admin/media");
 }
