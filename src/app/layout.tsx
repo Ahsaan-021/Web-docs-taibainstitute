@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { NavWrapper } from "@/components/NavWrapper";
 import "./globals.css";
 
 const inter = Inter({
@@ -27,7 +28,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased min-h-screen flex flex-col`}>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <NavWrapper>{children}</NavWrapper>
+        </ThemeProvider>
       </body>
     </html>
   );
