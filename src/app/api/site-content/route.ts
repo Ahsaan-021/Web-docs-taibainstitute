@@ -6,7 +6,7 @@ export async function GET() {
     const [htmlTags, cssTopics, wpTopics] = await Promise.all([
       prisma.htmlTag.findMany({ where: { published: true }, orderBy: { order: 'asc' }, select: { name: true, description: true, codeExample: true, category: true } }),
       prisma.cssTopic.findMany({ where: { published: true }, orderBy: { order: 'asc' }, select: { title: true, description: true, codeExample: true, category: true } }),
-      prisma.wordpressTopic.findMany({ where: { published: true }, orderBy: { order: 'asc' }, select: { title: true, description: true, category: true, week: true } }),
+      prisma.wordPressTopic.findMany({ where: { published: true }, orderBy: { order: 'asc' }, select: { title: true, description: true, category: true, week: true } }),
     ]);
 
     return NextResponse.json({ htmlTags, cssTopics, wpTopics });
