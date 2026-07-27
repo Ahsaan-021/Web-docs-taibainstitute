@@ -1,9 +1,37 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { hash } from "bcryptjs";
+import { execSync } from "child_process";
+
+async function ensureTables() {
+  try {
+    await prisma.$queryRawUnsafe("SELECT 1 FROM \"User\" LIMIT 1");
+    return true;
+  } catch {
+    try {
+      execSync("npx prisma db push --accept-data-loss", {
+        env: { ...process.env, DATABASE_URL: process.env.DATABASE_URL! },
+        stdio: "pipe",
+        timeout: 30000,
+      });
+      return true;
+    } catch (e: any) {
+      console.error("db push failed:", e.message);
+      return false;
+    }
+  }
+}
 
 export async function GET() {
   try {
+    const tablesReady = await ensureTables();
+    if (!tablesReady) {
+      return NextResponse.json(
+        { error: "Could not create database tables" },
+        { status: 500 }
+      );
+    }
+
     const adminExists = await prisma.user.findUnique({
       where: { email: "admin@webdocs.dev" },
     });
