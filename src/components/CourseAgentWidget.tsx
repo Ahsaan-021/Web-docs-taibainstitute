@@ -109,7 +109,7 @@ export function CourseAgentWidget() {
       }
     } catch (err) {
       console.error('Chat error:', err);
-      setMessages(prev => prev.slice(0, -1)); // remove assistant placeholder
+      setMessages(prev => prev.slice(0, -1));
     } finally {
       setLoading(false);
       inputRef.current?.focus();
@@ -197,10 +197,8 @@ export function CourseAgentWidget() {
         {messages.map((msg, idx) => (
           <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
             <div className={`max-w-[85%] p-3 rounded-2xl ${msg.role === 'user'
-              .role === 'user'
               ? 'bg-brand-500 text-white rounded-br-none'
-              : 'bg-gray-100 text-gray-800 rounded-bl-none shadow-sm'}`
-            }>
+              : 'bg-gray-100 text-gray-800 rounded-bl-none shadow-sm'}`}>
               {msg.role === 'assistant' ? (
                 <ReactMarkdown remarkPlugins={[remarkGfm]} className="prose prose-sm max-w-none text-gray-800">
                   {msg.content}
@@ -257,5 +255,4 @@ export function CourseAgentWidget() {
       </form>
     </div>
   );
-}/ /   d e p l o y   f i x  
- 
+}
