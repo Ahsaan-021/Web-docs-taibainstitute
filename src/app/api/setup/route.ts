@@ -11,12 +11,10 @@ export async function GET() {
     await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "Media" ("id" TEXT PRIMARY KEY, "filename" TEXT NOT NULL, "url" TEXT NOT NULL, "mimeType" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
 
     const adminExists = await prisma.user.findUnique({ where: { email: "admin@webdocs.dev" } });
-    if (adminExists) {
-      return NextResponse.json({ message: "Database already initialized" });
+    if (!adminExists) {
+      const adminPassword = await hash("admin123", 12);
+      await prisma.user.create({ data: { email: "admin@webdocs.dev", name: "Admin", password: adminPassword } });
     }
-
-    const adminPassword = await hash("admin123", 12);
-    await prisma.user.create({ data: { email: "admin@webdocs.dev", name: "Admin", password: adminPassword } });
 
     for (const tag of [
       { name: "<!DOCTYPE html>", description: "The DOCTYPE declaration instructs the browser about HTML version.", codeExample: "<!DOCTYPE html>\n<html>\n<head>\n  <title>Page Title</title>\n</head>\n<body>\n  <h1>Hello World</h1>\n</body>\n</html>", category: "document", order: 1 },
