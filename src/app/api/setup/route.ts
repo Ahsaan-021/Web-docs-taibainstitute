@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { hash } from "bcryptjs";
-import { execSync } from "child_process";
 
 async function ensureTables() {
   try {
@@ -9,14 +8,58 @@ async function ensureTables() {
     return true;
   } catch {
     try {
-      execSync("npx prisma db push --accept-data-loss", {
-        env: { ...process.env, DATABASE_URL: process.env.DATABASE_URL! },
-        stdio: "pipe",
-        timeout: 30000,
-      });
+      await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "User" (
+  id TEXT PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  name TEXT,
+  password TEXT NOT NULL,
+  "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`);
+      await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "HtmlTag" (
+  id TEXT PRIMARY KEY,
+  name TEXT UNIQUE NOT NULL,
+  description TEXT NOT NULL,
+  "codeExample" TEXT,
+  category TEXT NOT NULL DEFAULT 'basic',
+  "order" INTEGER NOT NULL DEFAULT 0,
+  published BOOLEAN NOT NULL DEFAULT true,
+  "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`);
+      await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "CssTopic" (
+  id TEXT PRIMARY KEY,
+  title TEXT UNIQUE NOT NULL,
+  description TEXT NOT NULL,
+  "codeExample" TEXT,
+  category TEXT NOT NULL DEFAULT 'basic',
+  "order" INTEGER NOT NULL DEFAULT 0,
+  published BOOLEAN NOT NULL DEFAULT true,
+  "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`);
+      await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "WordPressTopic" (
+  id TEXT PRIMARY KEY,
+  title TEXT UNIQUE NOT NULL,
+  description TEXT NOT NULL,
+  "imageUrl" TEXT,
+  category TEXT NOT NULL DEFAULT 'setup',
+  week TEXT,
+  "order" INTEGER NOT NULL DEFAULT 0,
+  published BOOLEAN NOT NULL DEFAULT true,
+  "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`);
+      await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "Media" (
+  id TEXT PRIMARY KEY,
+  filename TEXT NOT NULL,
+  url TEXT NOT NULL,
+  "mimeType" TEXT NOT NULL,
+  "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)`);
       return true;
     } catch (e: any) {
-      console.error("db push failed:", e.message);
+      console.error("table creation failed:", e.message);
       return false;
     }
   }
