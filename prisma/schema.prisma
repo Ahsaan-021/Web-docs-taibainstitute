@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HtmlTag {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String
+  codeExample String?
+  category    String   @default("basic")
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CssTopic {
+  id          String   @id @default(cuid())
+  title       String   @unique
+  description String
+  codeExample String?
+  category    String   @default("basic")
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model WordPressTopic {
+  id          String   @id @default(cuid())
+  title       String   @unique
+  description String
+  imageUrl    String?
+  category    String   @default("setup")
+  week        String?
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  filename  String
+  url       String
+  mimeType  String
+  createdAt DateTime @default(now())
+}
