@@ -1,6 +1,8 @@
 # WebDocs — HTML, CSS & WordPress Reference
 
-A documentation-style reference site for HTML tags, CSS properties, and WordPress/Elementor development. Built with Next.js, Tailwind CSS, and Prisma (SQLite).
+A documentation-style reference site for HTML tags, CSS properties, and WordPress/Elementor development. Built with Next.js, Tailwind CSS, and Prisma.
+
+**Live site:** [https://web-docs-taibainstitute.vercel.app](https://web-docs-taibainstitute.vercel.app)
 
 ## Features
 
@@ -15,89 +17,69 @@ A documentation-style reference site for HTML tags, CSS properties, and WordPres
 
 - **Framework:** Next.js 16 (App Router)
 - **Styling:** Tailwind CSS v4
-- **Database:** SQLite via Prisma ORM
-- **Auth:** NextAuth v5 (credentials provider)
+- **Database:** PostgreSQL via Prisma ORM (SQLite for local dev)
+- **Auth:** NextAuth v4 (credentials provider)
 - **Code Editor:** CodeMirror 6 via @uiw/react-codemirror
 - **Icons:** Lucide React
 
-## Getting Started
+## Local Development
 
 ### Prerequisites
 
 - Node.js 18+
-- npm
+- PostgreSQL (or use Neon/Supabase free tier)
 
-### Installation
+### Setup
 
 ```bash
 npm install
-```
-
-### Environment Variables
-
-Copy `.env.example` to `.env`:
-
-```bash
 cp .env.example .env
-```
-
-Required variables:
-
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `DATABASE_URL` | SQLite database path | `file:./dev.db` |
-| `AUTH_SECRET` | NextAuth encryption secret | Any random string |
-
-### Database Setup
-
-```bash
+# Edit .env with your PostgreSQL connection string
 npx prisma db push
 npx tsx prisma/seed.ts
-```
-
-The seed script creates an admin user and populates initial HTML, CSS, and WordPress content.
-
-**Default admin credentials:** `admin@webdocs.dev` / `admin123`
-
-### Run Development Server
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+**Default admin credentials:** `admin@webdocs.dev` / `admin123`
+
+## Deployment (Vercel)
+
+The project is connected to Vercel via GitHub for auto-deployment.
+
+### Required Steps
+
+1. **Set up a PostgreSQL database** — Use [Neon](https://neon.tech) (free), [Vercel Postgres](https://vercel.com/docs/storage/vercel-postgres), or [Supabase](https://supabase.com)
+
+2. **Add environment variables in Vercel dashboard:**
+   - `DATABASE_URL` — Your PostgreSQL connection string
+   - `AUTH_SECRET` — A random string for session encryption
+
+3. **Initialize the database** — Visit `https://your-site.vercel.app/api/setup` once to seed initial data
+
+4. **Login** at `/admin/login` with `admin@webdocs.dev` / `admin123`
+
+### Troubleshooting
+
+If builds are blocked with `TEAM_ACCESS_REQUIRED`:
+- Go to Vercel dashboard → switch to your personal account (not team)
+- Or accept the team invite at Vercel dashboard → Teams
 
 ## Project Structure
 
 ```
 src/
 ├── app/
-│   ├── (public)/       # Public-facing pages
-│   │   ├── page.tsx    # Home page
-│   │   ├── html/       # HTML reference page
-│   │   ├── css/        # CSS reference page
-│   │   └── wordpress/  # WordPress topics page
-│   ├── admin/          # Admin panel (login-protected)
-│   │   ├── login/      # Admin login page
-│   │   ├── dashboard/  # Admin dashboard
-│   │   ├── html/       # HTML CRUD
-│   │   ├── css/        # CSS CRUD
-│   │   ├── wordpress/  # WordPress CRUD
-│   │   └── media/      # Media uploads
-│   └── api/auth/       # NextAuth route handler
-├── components/         # Shared components
-│   ├── Navbar.tsx
-│   ├── Footer.tsx
-│   ├── ThemeProvider.tsx
-│   └── CodeEditor.tsx
-└── lib/               # Utilities
-    ├── prisma.ts      # Prisma client
-    ├── auth.ts        # NextAuth config
-    └── actions.ts     # Server actions
+│   ├── page.tsx         # Home page
+│   ├── html/            # HTML reference
+│   ├── css/             # CSS reference
+│   ├── wordpress/       # WordPress topics
+│   ├── admin/           # Admin panel (login-protected)
+│   └── api/             # API routes (auth, setup)
+├── components/          # Navbar, Footer, ThemeProvider, CodeEditor
+└── lib/                # Prisma client, auth config, server actions
 ```
 
-## Deployment
+## API Endpoints
 
-The project is configured for Vercel deployment via GitHub. Push to `main` branch triggers auto-deployment.
-
-For Vercel deployment, update `DATABASE_URL` to a PostgreSQL database (e.g., Vercel Postgres, Neon, or Supabase) and update the Prisma schema provider accordingly.
+- `POST /api/auth/[...nextauth]` — NextAuth authentication
+- `GET /api/setup` — Initialize database with seed data (admin user + content)

@@ -34,9 +34,6 @@ export function Footer() {
           <div>
             <h3 className="font-semibold text-sm mb-3">Project</h3>
             <div className="flex flex-col gap-1.5">
-              <Link href="/admin" className="text-sm transition-colors" style={{ color: "var(--color-text-secondary)" }}>
-                Admin Panel
-              </Link>
             </div>
           </div>
         </div>

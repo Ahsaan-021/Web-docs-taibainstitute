@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { signOut } from "next-auth/react";
 import {
   LayoutDashboard,
   Code2,
   Palette,
   Globe,
   Image,
-  LogOut,
   BookOpen,
 } from "lucide-react";
 
@@ -60,20 +58,12 @@ export function AdminSidebar() {
       <div className="p-3 border-t" style={{ borderColor: "var(--color-border)" }}>
         <Link
           href="/"
-          className="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm mb-1 transition-colors"
+          className="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors"
           style={{ color: "var(--color-text-tertiary)" }}
         >
           <BookOpen className="h-4 w-4" />
           View Site
         </Link>
-        <button
-          onClick={() => signOut({ callbackUrl: "/admin/login" })}
-          className="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm w-full transition-colors"
-          style={{ color: "var(--color-text-tertiary)" }}
-        >
-          <LogOut className="h-4 w-4" />
-          Sign Out
-        </button>
       </div>
     </aside>
   );

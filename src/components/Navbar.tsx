@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Sun, Moon, Menu, X, Shield } from "lucide-react";
+import { BookOpen, Sun, Moon, Menu, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
@@ -48,15 +48,6 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/admin"
-            className="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-sm font-medium transition-colors"
-            style={{ color: "var(--color-text-tertiary)" }}
-          >
-            <Shield className="h-4 w-4" />
-            Admin
-          </Link>
-
           {mounted && (
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -99,15 +90,6 @@ export function Navbar() {
                 </Link>
               );
             })}
-            <Link
-              href="/admin"
-              onClick={() => setMobileOpen(false)}
-              className="px-3 py-2 rounded-md text-sm font-medium"
-              style={{ color: "var(--color-text-tertiary)" }}
-            >
-              <Shield className="h-4 w-4 inline mr-1" />
-              Admin Panel
-            </Link>
           </nav>
         </div>
       )}
