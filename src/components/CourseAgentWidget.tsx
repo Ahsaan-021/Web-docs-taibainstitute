@@ -11,9 +11,9 @@ interface Message {
 }
 
 interface SiteContext {
-  html?: string;
-  css?: string;
-  wordpress?: string;
+  html: string;
+  css: string;
+  wordpress: string;
 }
 
 export function CourseAgentWidget() {
@@ -21,20 +21,42 @@ export function CourseAgentWidget() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [siteContext, setSiteContext] = useState<SiteContext | null>(null);
   const [contextLoading, setContextLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const progressTimer = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
   useEffect(() => {
-    if (isOpen && !siteContext) {
+    if (isOpen && !siteContext && !contextLoading) {
       fetchSiteContext();
     }
   }, [isOpen]);
+
+  const startProgress = () => {
+    setProgress(5);
+    progressTimer.current = setInterval(() => {
+      setProgress(prev => {
+        const increment = prev < 50 ? 10 : prev < 80 ? 5 : 2;
+        const next = prev + increment;
+        return next > 95 ? 95 : next;
+      });
+    }, 800);
+  };
+
+  const completeProgress = () => {
+    if (progressTimer.current) {
+      clearInterval(progressTimer.current);
+      progressTimer.current = null;
+    }
+    setProgress(100);
+    setTimeout(() => setProgress(0), 500);
+  };
 
   const fetchSiteContext = async () => {
     setContextLoading(true);
@@ -42,7 +64,10 @@ export function CourseAgentWidget() {
       const res = await fetch('/api/site-content');
       if (res.ok) {
         const data = await res.json();
-        setSiteContext(data.context || null);
+        const htmlStr = data.htmlTags?.map((t: any) => `# ${t.name}\n${t.description}\nCategory: ${t.category || 'General'}`).join('\n\n') || '';
+        const cssStr = data.cssTopics?.map((t: any) => `# ${t.title}\n${t.description}\nCategory: ${t.category || 'General'}`).join('\n\n') || '';
+        const wpStr = data.wpTopics?.map((t: any) => `# ${t.title}\n${t.description}\nCategory: ${t.category || 'General'}`).join('\n\n') || '';
+        setSiteContext({ html: htmlStr, css: cssStr, wordpress: wpStr });
       }
     } catch (e) {
       console.error('Failed to load site context:', e);
@@ -60,6 +85,7 @@ export function CourseAgentWidget() {
     const currentInput = input;
     setInput('');
     setLoading(true);
+    startProgress();
 
     try {
       const res = await fetch('/api/ai-chat', {
@@ -67,7 +93,7 @@ export function CourseAgentWidget() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           messages: [...messages, userMessage],
-          siteContext: siteContext ? JSON.stringify(siteContext) : '',
+          siteContext,
         }),
       });
 
@@ -101,15 +127,18 @@ export function CourseAgentWidget() {
                     }
                     return newMessages;
                   });
+                  setProgress(prev => Math.min(prev + 1, 99));
                 }
               } catch {}
             }
           }
         }
       }
+      completeProgress();
     } catch (err) {
       console.error('Chat error:', err);
       setMessages(prev => prev.slice(0, -1));
+      completeProgress();
     } finally {
       setLoading(false);
       inputRef.current?.focus();
@@ -124,21 +153,21 @@ export function CourseAgentWidget() {
 
   const toggleOpen = () => setIsOpen(!isOpen);
 
-  if (!isOpen) {
-    return (
-      <button
-        onClick={toggleOpen}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-brand-500 text-white shadow-xl flex items-center justify-center hover:bg-brand-600 transition-all duration-200 hover:scale-105"
-        aria-label="Open Course Agent"
-      >
-        <Sparkles className="w-7 h-7" />
-        <span className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold">AI</span>
-      </button>
-    );
-  }
+  const toggleBtn = (
+    <button
+      onClick={toggleOpen}
+      className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-brand-500 text-white shadow-xl flex items-center justify-center hover:bg-brand-600 transition-all duration-200 hover:scale-105"
+      aria-label="Open Course Agent"
+    >
+      <Sparkles className="w-7 h-7" />
+      <span className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold">AI</span>
+    </button>
+  );
+
+  if (!isOpen) return toggleBtn;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 w-full max-w-md h-[500px] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden animate-slide-up">
+    <div className="fixed bottom-6 right-6 z-50 w-full max-w-md h-[520px] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden animate-slide-up">
       {/* Header */}
       <div className="flex items-center justify-between p-4 bg-gray-50 border-b border-gray-200">
         <div className="flex items-center gap-3">
@@ -165,17 +194,24 @@ export function CourseAgentWidget() {
           <div className="flex items-center gap-2 text-sm">
             <BookOpen className="w-4 h-4 text-blue-500" />
             <span className="text-blue-700">
-              {contextLoading ? 'Loading site knowledge...' : '✅ Site context loaded'}
+              {contextLoading ? 'Loading site knowledge...' : '✅ Site content loaded'}
             </span>
           </div>
           {siteContext && (
-            <button
-              onClick={clearChat}
-              className="text-xs text-blue-600 hover:underline"
-            >
+            <button onClick={clearChat} className="text-xs text-blue-600 hover:underline">
               Refresh
             </button>
           )}
+        </div>
+      )}
+
+      {/* Progress Bar */}
+      {loading && progress > 0 && progress < 100 && (
+        <div className="w-full h-1 bg-gray-200">
+          <div
+            className="h-full bg-brand-500 transition-all duration-300 ease-out"
+            style={{ width: `${progress}%` }}
+          />
         </div>
       )}
 
@@ -212,12 +248,12 @@ export function CourseAgentWidget() {
           </div>
         ))}
 
-        {loading && (
+        {loading && !messages.some(m => m.role === 'assistant' && m.content === '') && (
           <div className="flex justify-start">
             <div className="bg-gray-100 p-4 rounded-2xl rounded-bl-none shadow-sm">
               <div className="flex gap-1">
                 <Loader2 className="w-5 h-5 text-brand-500 animate-spin" />
-                <span className="text-sm text-gray-500 mt-1">Thinking...</span>
+                <span className="text-sm text-gray-500">Thinking...</span>
               </div>
             </div>
           </div>

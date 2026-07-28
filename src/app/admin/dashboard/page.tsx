@@ -44,17 +44,17 @@ export default async function AdminDashboardPage() {
           ))}
         </div>
 
-        <h2 className="text-xl font-bold mb-4">Course Agent (OpenRouter Free)</h2>
+        <h2 className="text-xl font-bold mb-4">Course Agent (Groq Free)</h2>
         <div
           className="rounded-xl border p-6"
           style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
         >
           <Bot className="h-8 w-8 mb-3" style={{ color: "var(--color-brand-500)" }} />
           <div className="space-y-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
-            <p><strong>Model:</strong> openrouter/free (auto-router)</p>
-            <p><strong>Rate Limit:</strong> 20 requests per minute</p>
-            <p><strong>Daily Limit:</strong> 50 requests/day (1,000/day after $10 top-up)</p>
-            <p><strong>Tokens:</strong> No token limit — completely free, rate-limited only</p>
+            <p><strong>Model:</strong> llama-3.3-70b-versatile (via Groq)</p>
+            <p><strong>Rate Limit:</strong> 30 requests per minute</p>
+            <p><strong>Daily Limit:</strong> No daily cap</p>
+            <p><strong>Tokens:</strong> Completely free, no token limit</p>
             <p><strong>Status:</strong> Active</p>
           </div>
         </div>

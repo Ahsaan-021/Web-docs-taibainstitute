@@ -9,9 +9,22 @@ export async function POST(req: NextRequest) {
   try {
     const { messages, siteContext } = await req.json();
 
-    const apiKey = process.env.OPENROUTER_API_KEY;
+    const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
-      return new Response(JSON.stringify({ error: 'OpenRouter API key not configured' }), { status: 500 });
+      return new Response(JSON.stringify({ error: 'Groq API key not configured' }), { status: 500 });
+    }
+
+    let contextStr = 'Not loaded';
+    if (siteContext) {
+      try {
+        const parsed = typeof siteContext === 'string' ? JSON.parse(siteContext) : siteContext;
+        const html = parsed.html ? parsed.html.substring(0, 3000) : '';
+        const css = parsed.css ? parsed.css.substring(0, 3000) : '';
+        const wp = parsed.wordpress ? parsed.wordpress.substring(0, 3000) : '';
+        contextStr = [html, css, wp].filter(Boolean).join('\n\n---\n\n');
+      } catch {
+        contextStr = siteContext.substring(0, 8000);
+      }
     }
 
     const systemPrompt = `You are "Course Agent", an AI tutor for WebDocs - a reference site for HTML, CSS, and WordPress/Elementor development.
@@ -22,14 +35,15 @@ Your expertise:
 - WordPress basics, Elementor page builder, Astra theme
 - Code examples, best practices, debugging help
 
-Site content available for context:
-${siteContext ? JSON.stringify(siteContext, null, 2) : 'Not loaded'}
+Site content from WebDocs (use this FIRST before general knowledge):
+${contextStr}
 
 Guidelines:
+- FIRST check if the answer exists in the site content above. If it does, use that.
+- If the site content doesn't cover the question, then use your general knowledge.
 - Be concise, helpful, and encouraging
 - Provide code snippets when relevant
 - Reference specific topics from the site when possible
-- If asked about something not in the site content, use your general knowledge but mention it's general advice
 - Format code with proper markdown
 - Keep responses focused and practical for students
 - Reply in Hindi if the user asks in Hindi, otherwise reply in English`;
@@ -39,16 +53,14 @@ Guidelines:
       ...messages.filter((m: Message) => m.role === 'user' || m.role === 'assistant'),
     ];
 
-    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${apiKey}`,
-        'HTTP-Referer': 'https://web-docs-taibainstitute.vercel.app',
-        'X-Title': 'WebDocs Course Agent',
       },
       body: JSON.stringify({
-        model: 'openrouter/free',
+        model: 'llama-3.3-70b-versatile',
         messages: apiMessages,
         temperature: 0.7,
         max_tokens: 2000,
@@ -58,14 +70,11 @@ Guidelines:
 
     if (!response.ok) {
       const error = await response.text();
-      console.error('OpenRouter API error:', error);
+      console.error('Groq API error:', error);
       return new Response(JSON.stringify({ error: 'AI service error' }), { status: 502 });
     }
 
-    const encoder = new TextEncoder();
-    const stream = response.body!;
-
-    return new Response(stream, {
+    return new Response(response.body, {
       headers: {
         'Content-Type': 'text/event-stream',
         'Cache-Control': 'no-cache',
