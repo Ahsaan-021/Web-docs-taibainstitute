@@ -2,11 +2,19 @@
 
 import { prisma } from "./prisma";
 import { revalidatePath } from "next/cache";
-import { auth } from "./auth";
+import { cookies } from "next/headers";
+import { jwtVerify } from "jose";
 
 async function requireAuth() {
-  const session = await auth();
+  const secret = new TextEncoder().encode(process.env.AUTH_SECRET || 'fallback-secret-change-me');
+  const cookieStore = await cookies();
+  const session = cookieStore.get('admin_session')?.value;
   if (!session) throw new Error("Unauthorized");
+  try {
+    await jwtVerify(session, secret);
+  } catch {
+    throw new Error("Unauthorized");
+  }
 }
 
 export async function createHtmlTag(data: {

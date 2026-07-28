@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { hash } from "bcryptjs";
 
 export async function GET() {
   try {
@@ -12,6 +11,7 @@ export async function GET() {
     await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "NavTab" ("id" TEXT PRIMARY KEY, "label" TEXT NOT NULL, "href" TEXT NOT NULL, "icon" TEXT NOT NULL DEFAULT 'BookOpen', "order" INTEGER NOT NULL DEFAULT 0, "published" BOOLEAN NOT NULL DEFAULT true, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
     await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "TailwindTopic" ("id" TEXT PRIMARY KEY, "title" TEXT UNIQUE NOT NULL, "description" TEXT NOT NULL, "codeExample" TEXT, "category" TEXT NOT NULL DEFAULT 'basics', "order" INTEGER NOT NULL DEFAULT 0, "published" BOOLEAN NOT NULL DEFAULT true, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
     await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "Link" ("id" TEXT PRIMARY KEY, "title" TEXT NOT NULL, "url" TEXT NOT NULL, "category" TEXT NOT NULL DEFAULT 'general', "order" INTEGER NOT NULL DEFAULT 0, "published" BOOLEAN NOT NULL DEFAULT true, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
+    await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "AccessCode" ("id" TEXT PRIMARY KEY, "code" TEXT UNIQUE NOT NULL, "note" TEXT, "ipAddress" TEXT, "used" BOOLEAN NOT NULL DEFAULT false, "usedAt" TIMESTAMP(3), "usedByIp" TEXT, "expiresAt" TIMESTAMP(3) NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
 
     // Add missing columns for existing tables (schema migration)
     const migrations = [
@@ -28,11 +28,17 @@ export async function GET() {
       try { await prisma.$executeRawUnsafe(sql); } catch {}
     }
 
-    const adminEmail = process.env.ADMIN_EMAIL || "admin@webdocs.dev";
-    const adminPass = process.env.ADMIN_PASSWORD || "admin123";
-    await prisma.user.deleteMany({});
-    const adminPassword = await hash(adminPass, 12);
-    await prisma.user.create({ data: { email: adminEmail, name: "Admin", password: adminPassword } });
+    const existingCodes = await prisma.accessCode.count();
+    if (existingCodes === 0) {
+      const masterCode = process.env.ADMIN_MASTER_CODE || "WEB123";
+      await prisma.accessCode.create({
+        data: {
+          code: masterCode,
+          note: "Initial setup code",
+          expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+        },
+      });
+    }
 
     for (const tag of [
       { name: "Introduction to HTML", description: "HTML (HyperText Markup Language) is the standard language for creating web pages. It describes the structure of a web page using markup. HTML elements are the building blocks of all websites, defining headings, paragraphs, links, images, and more.", codeExample: "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My First Page</title>\n</head>\n<body>\n  <h1>Hello, World!</h1>\n  <p>This is my first HTML page.</p>\n</body>\n</html>", category: "basic", order: 0 },

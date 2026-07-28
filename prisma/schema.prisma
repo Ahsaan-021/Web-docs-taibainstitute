@@ -100,3 +100,15 @@ model Link {
   published Boolean  @default(true)
   createdAt DateTime @default(now())
 }
+
+model AccessCode {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  note      String?
+  ipAddress String?
+  used      Boolean   @default(false)
+  usedAt    DateTime?
+  usedByIp  String?
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+}

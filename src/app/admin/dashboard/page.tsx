@@ -1,10 +1,12 @@
 import { prisma } from "@/lib/prisma";
 import { AdminSidebar } from "../AdminSidebar";
+import { CodeGenerator } from "./CodeGenerator";
 import {
   Code2,
   Palette,
   Globe,
   Bot,
+  Key,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +30,8 @@ export default async function AdminDashboardPage() {
       <AdminSidebar />
       <div className="flex-1 p-8">
         <h1 className="text-2xl font-bold mb-6">Dashboard</h1>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {stats.map((stat) => (
             <div
               key={stat.label}
@@ -42,6 +45,17 @@ export default async function AdminDashboardPage() {
               </div>
             </div>
           ))}
+        </div>
+
+        <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
+          <Key className="h-5 w-5" style={{ color: "var(--color-brand-500)" }} />
+          Code Generator
+        </h2>
+        <div
+          className="rounded-xl border p-6 mb-8"
+          style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
+        >
+          <CodeGenerator />
         </div>
 
         <h2 className="text-xl font-bold mb-4">Course Agent (Groq Free)</h2>

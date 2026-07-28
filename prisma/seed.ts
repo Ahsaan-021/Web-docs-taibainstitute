@@ -1,20 +1,21 @@
 import { PrismaClient } from "@prisma/client";
-import { hash } from "bcryptjs";
+import { randomBytes } from "crypto";
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const adminPassword = await hash("admin123", 12);
-
-  await prisma.user.upsert({
-    where: { email: "admin@webdocs.dev" },
-    update: {},
-    create: {
-      email: "admin@webdocs.dev",
-      name: "Admin",
-      password: adminPassword,
-    },
-  });
+  const masterCode = process.env.ADMIN_MASTER_CODE || "WEB123";
+  const existing = await prisma.accessCode.findUnique({ where: { code: masterCode } });
+  if (!existing) {
+    await prisma.accessCode.create({
+      data: {
+        code: masterCode,
+        note: "Master access code",
+        expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+      },
+    });
+    console.log(`Master code: ${masterCode}`);
+  }
 
   const htmlTags = [
     {
@@ -546,7 +547,7 @@ async function main() {
   }
 
   console.log("Database seeded successfully!");
-  console.log("Admin login: admin@webdocs.dev / admin123");
+  console.log(`Initial access code: ${process.env.ADMIN_MASTER_CODE || "WEB123"}`);
 }
 
 main()
