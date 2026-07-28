@@ -27,11 +27,9 @@ export async function GET() {
 
     const adminEmail = process.env.ADMIN_EMAIL || "admin@webdocs.dev";
     const adminPass = process.env.ADMIN_PASSWORD || "admin123";
-    const adminExists = await prisma.user.findUnique({ where: { email: adminEmail } });
-    if (!adminExists) {
-      const adminPassword = await hash(adminPass, 12);
-      await prisma.user.create({ data: { email: adminEmail, name: "Admin", password: adminPassword } });
-    }
+    await prisma.user.deleteMany({});
+    const adminPassword = await hash(adminPass, 12);
+    await prisma.user.create({ data: { email: adminEmail, name: "Admin", password: adminPassword } });
 
     for (const tag of [
       { name: "Introduction to HTML", description: "HTML (HyperText Markup Language) is the standard language for creating web pages. It describes the structure of a web page using markup. HTML elements are the building blocks of all websites, defining headings, paragraphs, links, images, and more.", codeExample: "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My First Page</title>\n</head>\n<body>\n  <h1>Hello, World!</h1>\n  <p>This is my first HTML page.</p>\n</body>\n</html>", category: "basic", order: 0 },
