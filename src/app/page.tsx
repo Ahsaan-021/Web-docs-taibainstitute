@@ -43,18 +43,18 @@ export default function HomePage() {
 
       {/* Hero */}
       <div className="text-center mb-16 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-50/50 to-transparent dark:from-brand-950/20 rounded-3xl -mx-4 -top-8 h-[200%] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-50/50 to-transparent dark:from-brand-950/30 rounded-3xl -mx-4 -top-8 h-[200%] pointer-events-none" />
         <div className="relative">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-6" style={{ backgroundColor: "var(--color-brand-50)", color: "var(--color-brand-600)" }}>
             <Sparkles className="h-3 w-3" />
             Interactive Learning Platform
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-brand-600 to-brand-400 dark:from-brand-400 dark:to-brand-200 bg-clip-text text-transparent leading-tight">
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 leading-tight" style={{ color: "var(--color-text-primary)" }}>
             Web Development Reference
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
             A comprehensive, interactive reference for HTML tags, CSS properties, and WordPress
-            development with Elementor. All content is editable from the admin panel.
+            development with Elementor.
           </p>
           <div className="flex flex-wrap justify-center gap-3 mt-8">
             <Link href="/intro" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-medium text-white transition-all hover:opacity-90 shadow-lg shadow-brand-500/25" style={{ backgroundColor: "var(--color-brand-500)" }}>

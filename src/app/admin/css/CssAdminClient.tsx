@@ -150,19 +150,25 @@ export function CssAdminClient({ topics }: { topics: CssTopic[] }) {
                 <div className="mt-2 flex items-center gap-2">
                   <img src={form.imageUrl} alt="preview" className="h-16 w-auto rounded" />
                   <span className="text-sm" style={{ color: "var(--color-brand-500)" }}>Image uploaded</span>
+                  <button onClick={() => setForm({ ...form, imageUrl: "" })} className="px-2 py-0.5 text-xs rounded bg-red-500 text-white">Remove</button>
                 </div>
               )}
               {uploadingImage && <span className="text-sm" style={{ color: "var(--color-brand-500)" }}>Uploading...</span>}
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Video URL (YouTube embed, etc.) (optional)</label>
-              <input
-                value={form.videoUrl}
-                onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg border text-sm"
-                style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
-                placeholder="https://youtube.com/embed/..."
-              />
+              <label className="block text-sm font-medium mb-1">Video URL (YouTube / Vimeo embed) (optional)</label>
+              <div className="flex gap-2 items-start">
+                <input
+                  value={form.videoUrl}
+                  onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
+                  className="flex-1 px-3 py-2 rounded-lg border text-sm"
+                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
+                  placeholder="https://youtube.com/embed/... or https://player.vimeo.com/video/..."
+                />
+                {form.videoUrl && (
+                  <button onClick={() => setForm({ ...form, videoUrl: "" })} className="px-2 py-1 text-xs rounded bg-red-500 text-white whitespace-nowrap">Remove</button>
+                )}
+              </div>
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div>

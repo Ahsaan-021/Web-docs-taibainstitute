@@ -6,7 +6,7 @@ import { BookOpen, Sun, Moon, Menu, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
-const navLinks = [
+const fallbackLinks = [
   { href: "/intro", label: "Intro" },
   { href: "/html", label: "HTML" },
   { href: "/css", label: "CSS" },
@@ -18,8 +18,20 @@ export function Navbar() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [navLinks, setNavLinks] = useState(fallbackLinks);
 
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    fetch("/api/nav-tabs")
+      .then((res) => res.json())
+      .then((tabs) => {
+        if (tabs && tabs.length > 0) {
+          setNavLinks(tabs.map((t: any) => ({ href: t.href, label: t.label })));
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>

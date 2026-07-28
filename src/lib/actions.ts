@@ -167,3 +167,39 @@ export async function deleteMedia(id: string) {
   await prisma.media.delete({ where: { id } });
   revalidatePath("/admin/media");
 }
+
+export async function createNavTab(data: { label: string; href: string; icon?: string; order?: number; published?: boolean }) {
+  await requireAuth();
+  await prisma.navTab.create({ data });
+  revalidatePath("/admin/tabs");
+}
+
+export async function updateNavTab(id: string, data: { label?: string; href?: string; icon?: string; order?: number; published?: boolean }) {
+  await requireAuth();
+  await prisma.navTab.update({ where: { id }, data });
+  revalidatePath("/admin/tabs");
+}
+
+export async function deleteNavTab(id: string) {
+  await requireAuth();
+  await prisma.navTab.delete({ where: { id } });
+  revalidatePath("/admin/tabs");
+}
+
+export async function createLink(data: { title: string; url: string; category?: string; order?: number; published?: boolean }) {
+  await requireAuth();
+  await prisma.link.create({ data });
+  revalidatePath("/admin/links");
+}
+
+export async function updateLink(id: string, data: { title?: string; url?: string; category?: string; order?: number; published?: boolean }) {
+  await requireAuth();
+  await prisma.link.update({ where: { id }, data });
+  revalidatePath("/admin/links");
+}
+
+export async function deleteLink(id: string) {
+  await requireAuth();
+  await prisma.link.delete({ where: { id } });
+  revalidatePath("/admin/links");
+}

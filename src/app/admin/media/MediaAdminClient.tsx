@@ -56,6 +56,7 @@ export function MediaAdminClient({ media }: { media: MediaItem[] }) {
           <input
             ref={fileRef}
             type="file"
+            accept="image/*"
             required
             className="text-sm"
             style={{ color: "var(--color-text-primary)" }}
@@ -93,6 +94,7 @@ export function MediaAdminClient({ media }: { media: MediaItem[] }) {
               </div>
               <div className="p-2">
                 <p className="text-xs truncate" style={{ color: "var(--color-text-primary)" }}>{item.filename}</p>
+                {item.mimeType === "image/gif" && <span className="text-xs font-bold text-green-600">GIF</span>}
                 <div className="flex gap-1 mt-1">
                   <button
                     onClick={() => copyUrl(item.url)}

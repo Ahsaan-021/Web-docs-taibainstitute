@@ -9,6 +9,8 @@ export async function GET() {
     await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "CssTopic" ("id" TEXT PRIMARY KEY, "title" TEXT UNIQUE NOT NULL, "description" TEXT NOT NULL, "codeExample" TEXT, "category" TEXT NOT NULL DEFAULT 'basic', "order" INTEGER NOT NULL DEFAULT 0, "published" BOOLEAN NOT NULL DEFAULT true, "imageUrl" TEXT, "videoUrl" TEXT, "showInHeader" BOOLEAN NOT NULL DEFAULT false, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
     await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "WordPressTopic" ("id" TEXT PRIMARY KEY, "title" TEXT UNIQUE NOT NULL, "description" TEXT NOT NULL, "imageUrl" TEXT, "videoUrl" TEXT, "category" TEXT NOT NULL DEFAULT 'setup', "week" TEXT, "order" INTEGER NOT NULL DEFAULT 0, "published" BOOLEAN NOT NULL DEFAULT true, "showInHeader" BOOLEAN NOT NULL DEFAULT false, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
     await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "Media" ("id" TEXT PRIMARY KEY, "filename" TEXT NOT NULL, "url" TEXT NOT NULL, "mimeType" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
+    await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "NavTab" ("id" TEXT PRIMARY KEY, "label" TEXT NOT NULL, "href" TEXT NOT NULL, "icon" TEXT NOT NULL DEFAULT 'BookOpen', "order" INTEGER NOT NULL DEFAULT 0, "published" BOOLEAN NOT NULL DEFAULT true, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
+    await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "Link" ("id" TEXT PRIMARY KEY, "title" TEXT NOT NULL, "url" TEXT NOT NULL, "category" TEXT NOT NULL DEFAULT 'general', "order" INTEGER NOT NULL DEFAULT 0, "published" BOOLEAN NOT NULL DEFAULT true, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
 
     // Add missing columns for existing tables (schema migration)
     const migrations = [
@@ -94,6 +96,19 @@ export async function GET() {
       { title: "Responsive Design", description: "Mobile/tablet editing.", category: "responsive", week: "Week 4", order: 9 },
     ]) {
       await prisma.wordPressTopic.upsert({ where: { title: topic.title }, update: topic, create: topic });
+    }
+
+    const navTabs = [
+      { label: "Intro", href: "/intro", icon: "BookOpen", order: 0 },
+      { label: "HTML", href: "/html", icon: "Code2", order: 1 },
+      { label: "CSS", href: "/css", icon: "Palette", order: 2 },
+      { label: "WordPress", href: "/wordpress", icon: "Globe", order: 3 },
+    ];
+    for (const tab of navTabs) {
+      const existing = await prisma.navTab.findFirst({ where: { href: tab.href } });
+      if (!existing) {
+        await prisma.navTab.create({ data: tab });
+      }
     }
 
     return NextResponse.json({ message: "Database initialized successfully" });
