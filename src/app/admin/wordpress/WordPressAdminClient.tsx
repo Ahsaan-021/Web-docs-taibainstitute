@@ -2,45 +2,70 @@
 
 import { useState } from "react";
 import { Plus, Pencil, Trash2, ChevronDown, ChevronUp } from "lucide-react";
-import { createWordPressTopic, updateWordPressTopic, deleteWordPressTopic } from "@/lib/actions";
+import { createWordPressTopic, updateWordPressTopic, deleteWordPressTopic, uploadMedia } from "@/lib/actions";
 
 interface WordPressTopic {
   id: string;
   title: string;
   description: string;
   imageUrl: string | null;
+  videoUrl: string | null;
   category: string;
   week: string | null;
   order: number;
   published: boolean;
+  showInHeader: boolean;
 }
 
 export function WordPressAdminClient({ topics }: { topics: WordPressTopic[] }) {
   const [editing, setEditing] = useState<WordPressTopic | null>(null);
   const [creating, setCreating] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   const defaultForm = {
     title: "",
     description: "",
     imageUrl: "",
+    videoUrl: "",
     category: "setup",
     week: "",
     order: topics.length + 1,
     published: true,
+    showInHeader: false,
   };
 
   const [form, setForm] = useState(defaultForm);
 
   const handleCreate = async () => {
-    await createWordPressTopic(form);
+    await createWordPressTopic({
+      title: form.title,
+      description: form.description,
+      imageUrl: form.imageUrl || undefined,
+      videoUrl: form.videoUrl || undefined,
+      category: form.category,
+      week: form.week || undefined,
+      order: form.order,
+      published: form.published,
+      showInHeader: form.showInHeader,
+    });
     setCreating(false);
     setForm(defaultForm);
   };
 
   const handleUpdate = async () => {
     if (!editing) return;
-    await updateWordPressTopic(editing.id, form);
+    await updateWordPressTopic(editing.id, {
+      title: form.title,
+      description: form.description,
+      imageUrl: form.imageUrl || undefined,
+      videoUrl: form.videoUrl || undefined,
+      category: form.category,
+      week: form.week || undefined,
+      order: form.order,
+      published: form.published,
+      showInHeader: form.showInHeader,
+    });
     setEditing(null);
     setForm(defaultForm);
   };
@@ -55,12 +80,31 @@ export function WordPressAdminClient({ topics }: { topics: WordPressTopic[] }) {
       title: topic.title,
       description: topic.description,
       imageUrl: topic.imageUrl || "",
+      videoUrl: topic.videoUrl || "",
       category: topic.category,
       week: topic.week || "",
       order: topic.order,
       published: topic.published,
+      showInHeader: topic.showInHeader || false,
     });
     setCreating(false);
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingImage(true);
+    const formData = new FormData();
+    formData.append("file", file);
+    try {
+      const media = await uploadMedia(formData);
+      setForm({ ...form, imageUrl: media.url });
+    } catch (err) {
+      console.error("Upload failed:", err);
+      alert("Image upload failed");
+    } finally {
+      setUploadingImage(false);
+    }
   };
 
   const categories = ["setup", "elementor-basics", "homepage", "woocommerce", "responsive", "blog", "cpt-acf"];
@@ -103,13 +147,31 @@ export function WordPressAdminClient({ topics }: { topics: WordPressTopic[] }) {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Image URL (optional)</label>
+              <label className="block text-sm font-medium mb-1">Image Upload (optional)</label>
               <input
-                value={form.imageUrl}
-                onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
+                type="file"
+                accept="image/*"
+                onChange={handleImageUpload}
+                disabled={uploadingImage}
                 className="w-full px-3 py-2 rounded-lg border text-sm"
                 style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
-                placeholder="/uploads/image.png"
+              />
+              {form.imageUrl && (
+                <div className="mt-2 flex items-center gap-2">
+                  <img src={form.imageUrl} alt="preview" className="h-16 w-auto rounded" />
+                  <span className="text-sm" style={{ color: "var(--color-brand-500)" }}>Image uploaded</span>
+                </div>
+              )}
+              {uploadingImage && <span className="text-sm" style={{ color: "var(--color-brand-500)" }}>Uploading...</span>}
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Video URL (YouTube embed, etc.) (optional)</label>
+              <input
+                value={form.videoUrl}
+                onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
+                className="w-full px-3 py-2 rounded-lg border text-sm"
+                style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
+                placeholder="https://youtube.com/embed/..."
               />
             </div>
             <div className="grid grid-cols-3 gap-3">
@@ -159,6 +221,18 @@ export function WordPressAdminClient({ topics }: { topics: WordPressTopic[] }) {
                 <option value="draft">Draft</option>
               </select>
             </div>
+            <div className="flex items-center gap-2">
+              <label className="flex items-center gap-2 text-sm cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={form.showInHeader}
+                  onChange={(e) => setForm({ ...form, showInHeader: e.target.checked })}
+                  className="rounded"
+                  style={{ accentColor: "var(--color-brand-500)" }}
+                />
+                <span>Show in Header/Navbar</span>
+              </label>
+            </div>
             <div className="flex gap-2 pt-2">
               <button
                 onClick={creating ? handleCreate : handleUpdate}
@@ -191,6 +265,9 @@ export function WordPressAdminClient({ topics }: { topics: WordPressTopic[] }) {
                 {!topic.published && (
                   <span className="text-xs px-1.5 py-0.5 rounded" style={{ backgroundColor: "var(--color-surface-tertiary)", color: "var(--color-text-tertiary)" }}>Draft</span>
                 )}
+                {topic.showInHeader && (
+                  <span className="text-xs px-1.5 py-0.5 rounded" style={{ backgroundColor: "var(--color-brand-100)", color: "var(--color-brand-600)" }}>Header</span>
+                )}
                 <span className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{topic.category}</span>
                 {topic.week && <span className="text-xs" style={{ color: "var(--color-brand-500)" }}>{topic.week}</span>}
               </div>
@@ -217,6 +294,17 @@ export function WordPressAdminClient({ topics }: { topics: WordPressTopic[] }) {
                 <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>{topic.description}</p>
                 {topic.imageUrl && (
                   <img src={topic.imageUrl} alt={topic.title} className="max-h-48 rounded" />
+                )}
+                {topic.videoUrl && (
+                  <div className="aspect-video w-full rounded overflow-hidden">
+                    <iframe
+                      src={topic.videoUrl}
+                      className="w-full h-full"
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
                 )}
               </div>
             )}

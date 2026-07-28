@@ -18,6 +18,15 @@ async function main() {
 
   const htmlTags = [
     {
+      name: "Introduction to HTML",
+      description:
+        "HTML (HyperText Markup Language) is the standard language for creating web pages. It describes the structure of a web page using markup. HTML elements are the building blocks of all websites, defining headings, paragraphs, links, images, and more. Every website you visit is built with HTML as its foundation.",
+      codeExample:
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My First Page</title>\n</head>\n<body>\n  <h1>Hello, World!</h1>\n  <p>This is my first HTML page.</p>\n  <p>HTML is the foundation of all websites!</p>\n</body>\n</html>",
+      category: "basic",
+      order: 0,
+    },
+    {
       name: "<!DOCTYPE html>",
       description:
         "The <!DOCTYPE> declaration is not an HTML tag; it is an instruction to the web browser about what version of HTML the page is written in. For HTML5, the declaration is simply <!DOCTYPE html>. It must be the very first thing in your HTML document, before the <html> tag.",
@@ -197,6 +206,51 @@ async function main() {
       category: "tables",
       order: 20,
     },
+    {
+      name: "<textarea>",
+      description:
+        "The <textarea> tag defines a multi-line text input control, often used in forms to collect user input like comments or messages. The rows and columns attributes control the visible size. The textarea can hold an unlimited number of characters, and text renders in a monospace font by default.",
+      codeExample:
+        '<form>\n  <label for="message">Your Message:</label><br>\n  <textarea id="message" name="message" rows="4" cols="40" placeholder="Type your message here...">\n  </textarea>\n</form>',
+      category: "forms",
+      order: 21,
+    },
+    {
+      name: "<select>, <option>",
+      description:
+        "The <select> tag creates a dropdown list, and the <option> tags define the available options. The user can select one or more options (using the multiple attribute). Use the value attribute to define what gets submitted with the form data.",
+      codeExample:
+        '<label for="country">Select a country:</label>\n<select id="country" name="country">\n  <option value="us">United States</option>\n  <option value="uk">United Kingdom</option>\n  <option value="ca">Canada</option>\n  <option value="au">Australia</option>\n</select>',
+      category: "forms",
+      order: 22,
+    },
+    {
+      name: "<video>",
+      description:
+        "The <video> tag embeds video content in a web page. It supports multiple source files (via <source> tags) for different formats. The controls attribute adds browser-native play/pause/volume controls. Use width and height to set dimensions, and include fallback text for browsers that don't support the element.",
+      codeExample:
+        '<video controls width="480">\n  <source src="movie.mp4" type="video/mp4">\n  <source src="movie.ogg" type="video/ogg">\n  Your browser does not support the video tag.\n</video>',
+      category: "media",
+      order: 23,
+    },
+    {
+      name: "<!-- HTML Comment -->",
+      description:
+        "HTML comments are not displayed in the browser but can help document your HTML source code. Comments start with <!-- and end with -->. You can use them to explain your code, temporarily disable parts of the page, or leave notes for other developers. Comments can span multiple lines.",
+      codeExample:
+        "<!-- This is a comment -->\n<p>This text is visible.</p>\n\n<!-- Comments can be used to hide content temporarily:\n<div class=\"debug-info\">Debug output</div>\n-->\n\n<p>This text is still visible.</p>\n\n<!-- \n  Multi-line comments\n  are useful for documentation\n-->",
+      category: "comments",
+      order: 24,
+    },
+    {
+      name: "Font Awesome Icons",
+      description:
+        "Font Awesome is the most popular icon library for the web. To use it, include the CDN link in your HTML <head>, then use <i> or <span> tags with the appropriate icon classes. Font Awesome 6 offers thousands of free icons across multiple styles (solid, regular, brands). Icons are vector-based and scale with font-size.",
+      codeExample:
+        '<!-- Step 1: Add CDN link in <head> -->\n<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">\n\n<!-- Step 2: Use icons anywhere in <body> -->\n<i class="fas fa-home"></i>\n<i class="fas fa-user"></i>\n<i class="fas fa-envelope"></i>\n<i class="fab fa-twitter"></i>\n<i class="fab fa-facebook"></i>\n\n<!-- Icons with text -->\n<button><i class="fas fa-download"></i> Download</button>\n<a href="#"><i class="fas fa-arrow-right"></i> Next Page</a>',
+      category: "icons",
+      order: 25,
+    },
   ];
 
   for (const tag of htmlTags) {
@@ -208,6 +262,15 @@ async function main() {
   }
 
   const cssTopics = [
+    {
+      title: "Introduction to CSS",
+      description:
+        "CSS (Cascading Style Sheets) is a stylesheet language used to control the presentation of HTML documents. While HTML provides the structure and content, CSS controls the visual appearance — colors, fonts, spacing, layout, animations, and responsive design. CSS separates content from presentation, making websites easier to maintain, update, and style consistently across multiple pages.",
+      codeExample:
+        "/* CSS Syntax */\nselector {\n  property: value;\n}\n\n/* Example: styling a heading */\nh1 {\n  color: #2c3e50;\n  font-size: 32px;\n  text-align: center;\n  margin-bottom: 20px;\n}\n\n/* Example: styling a paragraph */\np {\n  color: #333;\n  font-size: 16px;\n  line-height: 1.6;\n}",
+      category: "basics",
+      order: 0,
+    },
     {
       title: "Adding CSS",
       description:
@@ -271,6 +334,60 @@ async function main() {
       category: "layout",
       order: 7,
     },
+    {
+      title: "Display Property",
+      description:
+        "The display property is one of the most fundamental CSS properties. It controls how an element is rendered in the layout: block (takes full width, starts new line — like <div>, <p>, <h1>), inline (flows with text, no width/height — like <span>, <a>), inline-block (flows inline but accepts dimensions), and none (hides the element completely, removing it from the layout flow).",
+      codeExample:
+        ".block {\n  display: block;\n  width: 100%;\n  margin-bottom: 10px;\n}\n\n.inline {\n  display: inline;\n  /* width and height have NO effect */\n}\n\n.inline-block {\n  display: inline-block;\n  width: 150px;  /* works! */\n  height: 50px;  /* works! */\n}\n\n.hidden {\n  display: none;\n  /* element is invisible and takes NO space */\n}",
+      category: "layout",
+      order: 8,
+    },
+    {
+      title: "Position Property",
+      description:
+        "The position property specifies the type of positioning method used for an element. static (default — follows normal document flow), relative (offset from normal position using top/left etc.), absolute (positioned relative to nearest positioned ancestor, removed from normal flow), fixed (positioned relative to the viewport, stays in place on scroll), and sticky (toggles between relative and fixed based on scroll position).",
+      codeExample:
+        ".relative-box {\n  position: relative;\n  top: 20px;\n  left: 20px;\n  background: lightblue;\n}\n\n.parent {\n  position: relative;  /* establishes positioning context */\n}\n\n.absolute-child {\n  position: absolute;\n  top: 0;\n  right: 0;\n  background: lightcoral;\n}\n\n.fixed-header {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  z-index: 1000;\n  background: white;\n  box-shadow: 0 2px 4px rgba(0,0,0,0.1);\n}\n\n.sticky-nav {\n  position: sticky;\n  top: 0;\n  background: #f0f0f0;\n}",
+      category: "layout",
+      order: 9,
+    },
+    {
+      title: "Z-Index",
+      description:
+        "The z-index property controls the stacking order of overlapping positioned elements. Elements with a higher z-index value appear in front of elements with lower values. Z-index only works on elements with a position value other than static (relative, absolute, fixed, or sticky). The default stacking order is determined by the order in the HTML (later elements appear on top).",
+      codeExample:
+        ".box-1 {\n  position: absolute;\n  top: 50px;\n  left: 50px;\n  z-index: 1;       /* bottom layer */\n  background: red;\n  width: 200px;\n  height: 200px;\n}\n\n.box-2 {\n  position: absolute;\n  top: 100px;\n  left: 100px;\n  z-index: 10;      /* middle layer */\n  background: blue;\n  width: 200px;\n  height: 200px;\n}\n\n.box-3 {\n  position: absolute;\n  top: 150px;\n  left: 150px;\n  z-index: 100;     /* top layer */\n  background: green;\n  width: 200px;\n  height: 200px;\n}",
+      category: "layout",
+      order: 10,
+    },
+    {
+      title: "Transitions & Transform",
+      description:
+        "CSS transitions allow property changes to occur smoothly over a specified duration, instead of changing instantly. The transition property requires a property name, duration, timing function, and optional delay. The transform property applies 2D/3D transformations like rotate, scale, skew, and translate. Combined, they create smooth, interactive animations.",
+      codeExample:
+        ".button {\n  background: #6366f1;\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  font-size: 16px;\n  cursor: pointer;\n  \n  /* Transition */\n  transition: all 0.3s ease;\n  \n  /* Transform */\n  transform: scale(1);\n}\n\n.button:hover {\n  background: #4f46e5;\n  transform: scale(1.05);\n  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);\n}\n\n.rotate-example {\n  transition: transform 0.5s;\n}\n.rotate-example:hover {\n  transform: rotate(180deg);\n}",
+      category: "transitions",
+      order: 11,
+    },
+    {
+      title: "Pseudo-classes (:hover, :focus, :nth-child)",
+      description:
+        "Pseudo-classes define a special state of an element. :hover applies when the user hovers over an element, :focus applies when an element is focused (e.g., clicking an input field), :first-child/:last-child select the first/last child of a parent, :nth-child() selects elements based on their position (e.g., odd/even), and :not() excludes elements matching a selector.",
+      codeExample:
+        "/* Hover state */\na:hover {\n  color: #6366f1;\n  text-decoration: underline;\n}\n\n/* Focus state (accessibility) */\ninput:focus {\n  border-color: #6366f1;\n  outline: 2px solid rgba(99, 102, 241, 0.3);\n  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);\n}\n\n/* Structural pseudo-classes */\nli:first-child {\n  font-weight: bold;\n}\n\nli:nth-child(even) {\n  background: #f8fafc;\n}\n\nli:last-child {\n  border-bottom: none;\n}\n\n/* Negation */\ninput:not([type=\"submit\"]) {\n  border: 1px solid #ccc;\n}",
+      category: "pseudo",
+      order: 12,
+    },
+    {
+      title: "Media Queries",
+      description:
+        "Media queries are a CSS feature that allow you to apply styles conditionally based on device characteristics — most commonly, the viewport width. They are the foundation of responsive web design, enabling layouts to adapt seamlessly across mobile phones, tablets, and desktop screens. Use min-width for mobile-first design or max-width for desktop-first.",
+      codeExample:
+        "/* Mobile-First Approach (recommended) */\n\n/* Base styles (mobile): */\n.grid {\n  display: block;\n}\n\n/* Tablet: 768px and up */\n@media (min-width: 768px) {\n  .grid {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 20px;\n  }\n}\n\n/* Desktop: 1024px and up */\n@media (min-width: 1024px) {\n  .grid {\n    grid-template-columns: 1fr 1fr 1fr;\n  }\n  \n  .sidebar {\n    display: block;\n  }\n}\n\n/* Dark mode preference */\n@media (prefers-color-scheme: dark) {\n  body {\n    background: #0f172a;\n    color: #f1f5f9;\n  }\n}\n\n/* Print styles */\n@media print {\n  nav, .sidebar, .ads { display: none; }\n}",
+      category: "responsive",
+      order: 13,
+    },
   ];
 
   for (const topic of cssTopics) {
@@ -282,6 +399,14 @@ async function main() {
   }
 
   const wordpressTopics = [
+    {
+      title: "Introduction to WordPress",
+      description:
+        "WordPress is the world's most popular content management system (CMS), powering over 40% of all websites. This complete course section covers everything from installation and theme setup to building professional pages with Elementor, custom post types, WooCommerce, and responsive design. Each week builds on the previous, taking you from beginner to confident WordPress developer.",
+      category: "setup",
+      week: "Week 1",
+      order: 0,
+    },
     {
       title: "WordPress Introduction",
       description:

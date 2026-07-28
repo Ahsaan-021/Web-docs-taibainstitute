@@ -32,7 +32,7 @@ export function CodeEditor({ initialCode, language = "html" }: CodeEditorProps) 
         </span>
         <button
           onClick={handlePreview}
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all duration-150 hover:opacity-90"
           style={{
             backgroundColor: "var(--color-brand-500)",
             color: "white",
@@ -59,17 +59,18 @@ export function CodeEditor({ initialCode, language = "html" }: CodeEditorProps) 
           />
         </div>
 
-        <div className="h-64">
+        <div className="h-64 preview-frame">
           {showPreview ? (
             <iframe
               srcDoc={
                 language === "html"
                   ? code
-                  : `<!DOCTYPE html><html><head><style>${code}</style></head><body><div class="demo-box">Hello from CSS!</div></body></html>`
+                  : `<!DOCTYPE html><html><head><style>body{background:#fff;color:#1e293b;font-family:sans-serif;padding:16px;margin:0}${code}</style></head><body><div class="demo-box">Hello from CSS!</div></body></html>`
               }
               className="h-full w-full border-0"
               title="Preview"
               sandbox="allow-scripts"
+              style={{ backgroundColor: "#ffffff" }}
             />
           ) : (
             <div className="flex items-center justify-center h-full text-sm" style={{ color: "var(--color-text-tertiary)" }}>

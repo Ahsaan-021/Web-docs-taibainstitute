@@ -8,6 +8,7 @@ interface WordPressTopic {
   title: string;
   description: string;
   imageUrl: string | null;
+  videoUrl: string | null;
   category: string;
   week: string | null;
   order: number;
@@ -58,7 +59,7 @@ export function WordPressClient({
                 <button
                   key={cat}
                   onClick={() => { setActiveCategory(cat); setActiveId(grouped[cat]?.[0]?.id || ""); }}
-                  className="w-full text-left px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider transition-colors"
+                  className="w-full text-left px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider transition-all duration-150 sidebar-item"
                   style={{
                     color: cat === activeCategory ? "var(--color-brand-500)" : "var(--color-text-tertiary)",
                     backgroundColor: cat === activeCategory ? "var(--color-brand-50)" : "transparent",
@@ -72,7 +73,7 @@ export function WordPressClient({
               <button
                 key={topic.id}
                 onClick={() => { setActiveId(topic.id); setSidebarOpen(false); }}
-                className="w-full text-left px-3 py-1.5 rounded-md text-sm transition-colors"
+                className="w-full text-left px-3 py-1.5 rounded-md text-sm transition-all duration-150 sidebar-item"
                 style={{
                   color: topic.id === activeId ? "var(--color-brand-500)" : "var(--color-text-secondary)",
                   backgroundColor: topic.id === activeId ? "var(--color-brand-50)" : "transparent",
@@ -115,12 +116,26 @@ export function WordPressClient({
               />
 
               {active.imageUrl && (
-                <div className="rounded-lg border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>
+                <div className="rounded-lg border overflow-hidden mb-4" style={{ borderColor: "var(--color-border)" }}>
                   <img
                     src={active.imageUrl}
                     alt={active.title}
                     className="w-full h-auto"
                   />
+                </div>
+              )}
+
+              {active.videoUrl && (
+                <div className="rounded-lg border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>
+                  <div className="aspect-video">
+                    <iframe
+                      src={active.videoUrl}
+                      className="w-full h-full"
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
                 </div>
               )}
             </div>

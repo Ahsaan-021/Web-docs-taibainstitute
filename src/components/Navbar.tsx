@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
 const navLinks = [
+  { href: "/web-design", label: "Web Design" },
   { href: "/html", label: "HTML" },
   { href: "/css", label: "CSS" },
   { href: "/wordpress", label: "WordPress" },
@@ -35,7 +36,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-1.5 rounded-md text-sm font-medium transition-colors"
+                className="px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-150 hover:opacity-80"
                 style={{
                   color: isActive ? "var(--color-brand-500)" : "var(--color-text-secondary)",
                   backgroundColor: isActive ? "var(--color-brand-50)" : "transparent",
@@ -72,7 +73,7 @@ export function Navbar() {
 
       {mobileOpen && (
         <div className="md:hidden border-t" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}>
-          <nav className="flex flex-col p-4 gap-1">
+          <nav className="flex flex-col p-4 gap-1 animate-fade-in">
             {navLinks.map((link) => {
               const isActive = pathname.startsWith(link.href);
               return (
@@ -80,7 +81,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                  className="px-3 py-2 rounded-md text-sm font-medium transition-all duration-150"
                   style={{
                     color: isActive ? "var(--color-brand-500)" : "var(--color-text-secondary)",
                     backgroundColor: isActive ? "var(--color-brand-50)" : "transparent",

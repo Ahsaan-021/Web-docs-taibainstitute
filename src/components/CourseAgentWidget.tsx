@@ -200,9 +200,11 @@ export function CourseAgentWidget() {
               ? 'bg-brand-500 text-white rounded-br-none'
               : 'bg-gray-100 text-gray-800 rounded-bl-none shadow-sm'}`}>
               {msg.role === 'assistant' ? (
-                <ReactMarkdown remarkPlugins={[remarkGfm]} className="prose prose-sm max-w-none text-gray-800">
-                  {msg.content}
-                </ReactMarkdown>
+                <div className="prose prose-sm max-w-none text-gray-800">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                    {msg.content}
+                  </ReactMarkdown>
+                </div>
               ) : (
                 <p className="whitespace-pre-wrap">{msg.content}</p>
               )}

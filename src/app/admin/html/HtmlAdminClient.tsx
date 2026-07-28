@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Pencil, Trash2, X, ChevronDown, ChevronUp } from "lucide-react";
-import { createHtmlTag, updateHtmlTag, deleteHtmlTag } from "@/lib/actions";
+import { Plus, Pencil, Trash2, X, ChevronDown, ChevronUp, Image, Film } from "lucide-react";
+import { createHtmlTag, updateHtmlTag, deleteHtmlTag, uploadMedia } from "@/lib/actions";
 
 interface HtmlTag {
   id: string;
@@ -12,12 +12,16 @@ interface HtmlTag {
   category: string;
   order: number;
   published: boolean;
+  imageUrl: string | null;
+  videoUrl: string | null;
+  showInHeader: boolean;
 }
 
 export function HtmlAdminClient({ tags }: { tags: HtmlTag[] }) {
   const [editing, setEditing] = useState<HtmlTag | null>(null);
   const [creating, setCreating] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   const defaultForm = {
     name: "",
@@ -26,6 +30,9 @@ export function HtmlAdminClient({ tags }: { tags: HtmlTag[] }) {
     category: "basic",
     order: tags.length + 1,
     published: true,
+    imageUrl: "",
+    videoUrl: "",
+    showInHeader: false,
   };
 
   const [form, setForm] = useState(defaultForm);
@@ -58,11 +65,31 @@ export function HtmlAdminClient({ tags }: { tags: HtmlTag[] }) {
       category: tag.category,
       order: tag.order,
       published: tag.published,
+      imageUrl: tag.imageUrl || "",
+      videoUrl: tag.videoUrl || "",
+      showInHeader: tag.showInHeader || false,
     });
     setCreating(false);
   };
 
-  const categories = ["basic", "document", "metadata", "text", "media", "structure", "forms", "tables"];
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingImage(true);
+    const formData = new FormData();
+    formData.append("file", file);
+    try {
+      const media = await uploadMedia(formData);
+      setForm({ ...form, imageUrl: media.url });
+    } catch (err) {
+      console.error("Upload failed:", err);
+      alert("Image upload failed");
+    } finally {
+      setUploadingImage(false);
+    }
+  };
+
+  const categories = ["basic", "document", "metadata", "text", "media", "structure", "forms", "tables", "semantic", "non-semantic", "comments", "icons"];
 
   return (
     <div className="flex-1 p-8">
@@ -111,6 +138,34 @@ export function HtmlAdminClient({ tags }: { tags: HtmlTag[] }) {
                 style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
               />
             </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Image Upload (optional)</label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleImageUpload}
+                disabled={uploadingImage}
+                className="w-full px-3 py-2 rounded-lg border text-sm"
+                style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
+              />
+              {form.imageUrl && (
+                <div className="mt-2 flex items-center gap-2">
+                  <img src={form.imageUrl} alt="preview" className="h-16 w-auto rounded" />
+                  <span className="text-sm" style={{ color: "var(--color-brand-500)" }}>Image uploaded</span>
+                </div>
+              )}
+              {uploadingImage && <span className="text-sm" style={{ color: "var(--color-brand-500)" }}>Uploading...</span>}
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Video URL (YouTube embed, etc.) (optional)</label>
+              <input
+                value={form.videoUrl}
+                onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
+                className="w-full px-3 py-2 rounded-lg border text-sm"
+                style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
+                placeholder="https://youtube.com/embed/..."
+              />
+            </div>
             <div className="grid grid-cols-3 gap-3">
               <div>
                 <label className="block text-sm font-medium mb-1">Category</label>
@@ -148,6 +203,18 @@ export function HtmlAdminClient({ tags }: { tags: HtmlTag[] }) {
                 </select>
               </div>
             </div>
+            <div className="flex items-center gap-2">
+              <label className="flex items-center gap-2 text-sm cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={form.showInHeader}
+                  onChange={(e) => setForm({ ...form, showInHeader: e.target.checked })}
+                  className="rounded"
+                  style={{ accentColor: "var(--color-brand-500)" }}
+                />
+                <span>Show in Header/Navbar</span>
+              </label>
+            </div>
             <div className="flex gap-2 pt-2">
               <button
                 onClick={creating ? handleCreate : handleUpdate}
@@ -180,6 +247,9 @@ export function HtmlAdminClient({ tags }: { tags: HtmlTag[] }) {
                 {!tag.published && (
                   <span className="text-xs px-1.5 py-0.5 rounded" style={{ backgroundColor: "var(--color-surface-tertiary)", color: "var(--color-text-tertiary)" }}>Draft</span>
                 )}
+                {tag.showInHeader && (
+                  <span className="text-xs px-1.5 py-0.5 rounded" style={{ backgroundColor: "var(--color-brand-100)", color: "var(--color-brand-600)" }}>Header</span>
+                )}
                 <span className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{tag.category}</span>
               </div>
               <div className="flex items-center gap-1">
@@ -203,6 +273,20 @@ export function HtmlAdminClient({ tags }: { tags: HtmlTag[] }) {
             {expanded === tag.id && (
               <div className="px-4 pb-3 space-y-2">
                 <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>{tag.description}</p>
+                {tag.imageUrl && (
+                  <img src={tag.imageUrl} alt={tag.name} className="max-h-48 rounded" />
+                )}
+                {tag.videoUrl && (
+                  <div className="aspect-video w-full rounded overflow-hidden">
+                    <iframe
+                      src={tag.videoUrl}
+                      className="w-full h-full"
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                )}
                 {tag.codeExample && (
                   <pre className="text-xs p-3 rounded overflow-x-auto" style={{ backgroundColor: "var(--color-surface-tertiary)", color: "var(--color-text-primary)" }}>
                     <code>{tag.codeExample}</code>

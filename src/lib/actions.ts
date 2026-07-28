@@ -16,11 +16,15 @@ export async function createHtmlTag(data: {
   category?: string;
   order?: number;
   published?: boolean;
+  imageUrl?: string;
+  videoUrl?: string;
+  showInHeader?: boolean;
 }) {
   await requireAuth();
   await prisma.htmlTag.create({ data });
   revalidatePath("/html");
   revalidatePath("/admin/html");
+  revalidatePath("/");
 }
 
 export async function updateHtmlTag(id: string, data: {
@@ -30,11 +34,15 @@ export async function updateHtmlTag(id: string, data: {
   category?: string;
   order?: number;
   published?: boolean;
+  imageUrl?: string;
+  videoUrl?: string;
+  showInHeader?: boolean;
 }) {
   await requireAuth();
   await prisma.htmlTag.update({ where: { id }, data });
   revalidatePath("/html");
   revalidatePath("/admin/html");
+  revalidatePath("/");
 }
 
 export async function deleteHtmlTag(id: string) {
@@ -42,6 +50,7 @@ export async function deleteHtmlTag(id: string) {
   await prisma.htmlTag.delete({ where: { id } });
   revalidatePath("/html");
   revalidatePath("/admin/html");
+  revalidatePath("/");
 }
 
 export async function createCssTopic(data: {
@@ -51,11 +60,15 @@ export async function createCssTopic(data: {
   category?: string;
   order?: number;
   published?: boolean;
+  imageUrl?: string;
+  videoUrl?: string;
+  showInHeader?: boolean;
 }) {
   await requireAuth();
   await prisma.cssTopic.create({ data });
   revalidatePath("/css");
   revalidatePath("/admin/css");
+  revalidatePath("/");
 }
 
 export async function updateCssTopic(id: string, data: {
@@ -65,11 +78,15 @@ export async function updateCssTopic(id: string, data: {
   category?: string;
   order?: number;
   published?: boolean;
+  imageUrl?: string;
+  videoUrl?: string;
+  showInHeader?: boolean;
 }) {
   await requireAuth();
   await prisma.cssTopic.update({ where: { id }, data });
   revalidatePath("/css");
   revalidatePath("/admin/css");
+  revalidatePath("/");
 }
 
 export async function deleteCssTopic(id: string) {
@@ -77,36 +94,43 @@ export async function deleteCssTopic(id: string) {
   await prisma.cssTopic.delete({ where: { id } });
   revalidatePath("/css");
   revalidatePath("/admin/css");
+  revalidatePath("/");
 }
 
 export async function createWordPressTopic(data: {
   title: string;
   description: string;
   imageUrl?: string;
+  videoUrl?: string;
   category?: string;
   week?: string;
   order?: number;
   published?: boolean;
+  showInHeader?: boolean;
 }) {
   await requireAuth();
   await prisma.wordPressTopic.create({ data });
   revalidatePath("/wordpress");
   revalidatePath("/admin/wordpress");
+  revalidatePath("/");
 }
 
 export async function updateWordPressTopic(id: string, data: {
   title?: string;
   description?: string;
   imageUrl?: string;
+  videoUrl?: string;
   category?: string;
   week?: string;
   order?: number;
   published?: boolean;
+  showInHeader?: boolean;
 }) {
   await requireAuth();
   await prisma.wordPressTopic.update({ where: { id }, data });
   revalidatePath("/wordpress");
   revalidatePath("/admin/wordpress");
+  revalidatePath("/");
 }
 
 export async function deleteWordPressTopic(id: string) {
@@ -114,6 +138,7 @@ export async function deleteWordPressTopic(id: string) {
   await prisma.wordPressTopic.delete({ where: { id } });
   revalidatePath("/wordpress");
   revalidatePath("/admin/wordpress");
+  revalidatePath("/");
 }
 
 export async function uploadMedia(formData: FormData) {

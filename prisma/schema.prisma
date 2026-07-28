@@ -24,6 +24,9 @@ model HtmlTag {
   category    String   @default("basic")
   order       Int      @default(0)
   published   Boolean  @default(true)
+  imageUrl    String?
+  videoUrl    String?
+  showInHeader Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
@@ -36,6 +39,9 @@ model CssTopic {
   category    String   @default("basic")
   order       Int      @default(0)
   published   Boolean  @default(true)
+  imageUrl    String?
+  videoUrl    String?
+  showInHeader Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
@@ -45,10 +51,12 @@ model WordPressTopic {
   title       String   @unique
   description String
   imageUrl    String?
+  videoUrl    String?
   category    String   @default("setup")
   week        String?
   order       Int      @default(0)
   published   Boolean  @default(true)
+  showInHeader Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }

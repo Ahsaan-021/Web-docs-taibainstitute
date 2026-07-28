@@ -12,6 +12,8 @@ interface HtmlTag {
   category: string;
   order: number;
   published: boolean;
+  imageUrl: string | null;
+  videoUrl: string | null;
 }
 
 export function HtmlClient({ tags }: { tags: HtmlTag[] }) {
@@ -52,7 +54,7 @@ export function HtmlClient({ tags }: { tags: HtmlTag[] }) {
                   <button
                     key={tag.id}
                     onClick={() => { setActiveId(tag.id); setSidebarOpen(false); }}
-                    className="w-full text-left px-3 py-1.5 rounded-md text-sm transition-colors"
+                    className="w-full text-left px-3 py-1.5 rounded-md text-sm transition-all duration-150 sidebar-item"
                     style={{
                       color: tag.id === activeId ? "var(--color-brand-500)" : "var(--color-text-secondary)",
                       backgroundColor: tag.id === activeId ? "var(--color-brand-50)" : "transparent",
@@ -78,13 +80,33 @@ export function HtmlClient({ tags }: { tags: HtmlTag[] }) {
           </button>
 
           {active && (
-            <div className="p-4 md:p-8 max-w-4xl">
+            <div className="p-4 md:p-8 max-w-4xl content-card">
               <h1 className="text-2xl md:text-3xl font-bold mb-2 font-mono" style={{ color: "var(--color-brand-500)" }}>
                 {active.name}
               </h1>
               <p className="mb-6 leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
                 {active.description}
               </p>
+
+              {active.imageUrl && (
+                <div className="mb-6 rounded-lg border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>
+                  <img src={active.imageUrl} alt={active.name} className="w-full h-auto" />
+                </div>
+              )}
+
+              {active.videoUrl && (
+                <div className="mb-6 rounded-lg border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>
+                  <div className="aspect-video">
+                    <iframe
+                      src={active.videoUrl}
+                      className="w-full h-full"
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                </div>
+              )}
 
               {active.codeExample && (
                 <div className="mb-6">
