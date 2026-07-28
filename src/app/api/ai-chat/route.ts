@@ -1,17 +1,17 @@
-import { NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 
 interface Message {
   role: 'user' | 'assistant' | 'system';
   content: string;
 }
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   try {
     const { messages, siteContext } = await req.json();
 
     const apiKey = process.env.OPENROUTER_API_KEY;
     if (!apiKey) {
-      return NextResponse.json({ error: 'OpenRouter API key not configured' }, { status: 500 });
+      return new Response(JSON.stringify({ error: 'OpenRouter API key not configured' }), { status: 500 });
     }
 
     const systemPrompt = `You are "Course Agent", an AI tutor for WebDocs - a reference site for HTML, CSS, and WordPress/Elementor development.
@@ -52,22 +52,28 @@ Guidelines:
         messages: apiMessages,
         temperature: 0.7,
         max_tokens: 2000,
-        stream: false,
+        stream: true,
       }),
     });
 
     if (!response.ok) {
       const error = await response.text();
       console.error('OpenRouter API error:', error);
-      return NextResponse.json({ error: 'AI service error' }, { status: 502 });
+      return new Response(JSON.stringify({ error: 'AI service error' }), { status: 502 });
     }
 
-    const data = await response.json();
-    const content = data.choices?.[0]?.message?.content || 'Sorry, I could not generate a response.';
+    const encoder = new TextEncoder();
+    const stream = response.body!;
 
-    return NextResponse.json({ content });
+    return new Response(stream, {
+      headers: {
+        'Content-Type': 'text/event-stream',
+        'Cache-Control': 'no-cache',
+        'Connection': 'keep-alive',
+      },
+    });
   } catch (error) {
     console.error('Chat API error:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    return new Response(JSON.stringify({ error: 'Internal server error' }), { status: 500 });
   }
 }
