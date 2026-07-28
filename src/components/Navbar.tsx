@@ -7,7 +7,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
 const navLinks = [
-  { href: "/web-design", label: "Web Design" },
+  { href: "/intro", label: "Intro" },
   { href: "/html", label: "HTML" },
   { href: "/css", label: "CSS" },
   { href: "/wordpress", label: "WordPress" },

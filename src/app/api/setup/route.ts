@@ -10,6 +10,21 @@ export async function GET() {
     await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "WordPressTopic" ("id" TEXT PRIMARY KEY, "title" TEXT UNIQUE NOT NULL, "description" TEXT NOT NULL, "imageUrl" TEXT, "videoUrl" TEXT, "category" TEXT NOT NULL DEFAULT 'setup', "week" TEXT, "order" INTEGER NOT NULL DEFAULT 0, "published" BOOLEAN NOT NULL DEFAULT true, "showInHeader" BOOLEAN NOT NULL DEFAULT false, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
     await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "Media" ("id" TEXT PRIMARY KEY, "filename" TEXT NOT NULL, "url" TEXT NOT NULL, "mimeType" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
 
+    // Add missing columns for existing tables (schema migration)
+    const migrations = [
+      `ALTER TABLE "HtmlTag" ADD COLUMN IF NOT EXISTS "imageUrl" TEXT`,
+      `ALTER TABLE "HtmlTag" ADD COLUMN IF NOT EXISTS "videoUrl" TEXT`,
+      `ALTER TABLE "HtmlTag" ADD COLUMN IF NOT EXISTS "showInHeader" BOOLEAN NOT NULL DEFAULT false`,
+      `ALTER TABLE "CssTopic" ADD COLUMN IF NOT EXISTS "imageUrl" TEXT`,
+      `ALTER TABLE "CssTopic" ADD COLUMN IF NOT EXISTS "videoUrl" TEXT`,
+      `ALTER TABLE "CssTopic" ADD COLUMN IF NOT EXISTS "showInHeader" BOOLEAN NOT NULL DEFAULT false`,
+      `ALTER TABLE "WordPressTopic" ADD COLUMN IF NOT EXISTS "videoUrl" TEXT`,
+      `ALTER TABLE "WordPressTopic" ADD COLUMN IF NOT EXISTS "showInHeader" BOOLEAN NOT NULL DEFAULT false`,
+    ];
+    for (const sql of migrations) {
+      try { await prisma.$executeRawUnsafe(sql); } catch {}
+    }
+
     const adminExists = await prisma.user.findUnique({ where: { email: "admin@webdocs.dev" } });
     if (!adminExists) {
       const adminPassword = await hash("admin123", 12);

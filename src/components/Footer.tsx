@@ -20,8 +20,8 @@ export function Footer() {
           <div>
             <h3 className="font-semibold text-sm mb-3">Topics</h3>
             <div className="flex flex-col gap-1.5">
-              <Link href="/web-design" className="text-sm transition-colors hover:opacity-80" style={{ color: "var(--color-text-secondary)" }}>
-                Web Design
+              <Link href="/intro" className="text-sm transition-colors hover:opacity-80" style={{ color: "var(--color-text-secondary)" }}>
+                Intro
               </Link>
               <Link href="/html" className="text-sm transition-colors hover:opacity-80" style={{ color: "var(--color-text-secondary)" }}>
                 HTML Tags
