@@ -68,3 +68,23 @@ model Media {
   mimeType  String
   createdAt DateTime @default(now())
 }
+
+model NavTab {
+  id        String   @id @default(cuid())
+  label     String
+  href      String
+  icon      String   @default("BookOpen")
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Link {
+  id        String   @id @default(cuid())
+  title     String
+  url       String
+  category  String   @default("general")
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
