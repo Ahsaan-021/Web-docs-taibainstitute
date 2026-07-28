@@ -39,7 +39,8 @@ export async function updateHtmlTag(id: string, data: {
   showInHeader?: boolean;
 }) {
   await requireAuth();
-  await prisma.htmlTag.update({ where: { id }, data });
+  const clean = { ...data, imageUrl: data.imageUrl || null, videoUrl: data.videoUrl || null };
+  await prisma.htmlTag.update({ where: { id }, data: clean });
   revalidatePath("/html");
   revalidatePath("/admin/html");
   revalidatePath("/");
@@ -83,7 +84,8 @@ export async function updateCssTopic(id: string, data: {
   showInHeader?: boolean;
 }) {
   await requireAuth();
-  await prisma.cssTopic.update({ where: { id }, data });
+  const clean = { ...data, imageUrl: data.imageUrl || null, videoUrl: data.videoUrl || null };
+  await prisma.cssTopic.update({ where: { id }, data: clean });
   revalidatePath("/css");
   revalidatePath("/admin/css");
   revalidatePath("/");
@@ -127,7 +129,8 @@ export async function updateWordPressTopic(id: string, data: {
   showInHeader?: boolean;
 }) {
   await requireAuth();
-  await prisma.wordPressTopic.update({ where: { id }, data });
+  const clean = { ...data, imageUrl: data.imageUrl || null, videoUrl: data.videoUrl || null };
+  await prisma.wordPressTopic.update({ where: { id }, data: clean });
   revalidatePath("/wordpress");
   revalidatePath("/admin/wordpress");
   revalidatePath("/");

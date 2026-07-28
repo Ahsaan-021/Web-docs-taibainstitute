@@ -92,8 +92,8 @@ export function TabsAdminClient({ tabs }: { tabs: NavTab[] }) {
               <div>
                 <label className="block text-sm font-medium mb-1">Status</label>
                 <select value={form.published ? "published" : "draft"} onChange={(e) => setForm({ ...form, published: e.target.value === "published" })} className="w-full px-3 py-2 rounded-lg border text-sm" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}>
-                  <option value="published">Published</option>
-                  <option value="draft">Draft</option>
+                  <option value="published">Visible (Show on site)</option>
+                  <option value="draft">Hide from frontend</option>
                 </select>
               </div>
             </div>

@@ -223,8 +223,8 @@ export function WordPressAdminClient({ topics }: { topics: WordPressTopic[] }) {
                 className="w-full px-3 py-2 rounded-lg border text-sm"
                 style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
               >
-                <option value="published">Published</option>
-                <option value="draft">Draft</option>
+                  <option value="published">Visible (Show on site)</option>
+                  <option value="draft">Hide from frontend</option>
               </select>
             </div>
             <div className="flex items-center gap-2">

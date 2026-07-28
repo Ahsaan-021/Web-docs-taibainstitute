@@ -77,9 +77,7 @@ export function CssClient({ topics }: { topics: CssTopic[] }) {
               <h1 className="text-2xl md:text-3xl font-bold mb-2" style={{ color: "var(--color-brand-500)" }}>
                 {active.title}
               </h1>
-              <p className="mb-6 leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
-                {active.description}
-              </p>
+              <div className="mb-6 leading-relaxed" style={{ color: "var(--color-text-secondary)" }} dangerouslySetInnerHTML={{ __html: active.description }} />
 
               {active.imageUrl && (
                 <div className="mb-6 rounded-lg border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>

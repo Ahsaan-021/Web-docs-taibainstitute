@@ -36,9 +36,12 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-2 font-bold text-lg" style={{ color: "var(--color-text-primary)" }}>
+        <Link href="/" className="flex items-center gap-2" style={{ color: "var(--color-text-primary)" }}>
           <BookOpen className="h-6 w-6" style={{ color: "var(--color-brand-500)" }} />
-          <span>WebDocs</span>
+          <div>
+            <div className="font-bold text-lg leading-tight">WebDocs</div>
+            <div className="text-[10px] leading-tight" style={{ color: "var(--color-text-tertiary)" }}>By Ahsaan Yousaf</div>
+          </div>
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">

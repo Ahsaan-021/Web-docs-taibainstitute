@@ -204,8 +204,8 @@ export function HtmlAdminClient({ tags }: { tags: HtmlTag[] }) {
                   className="w-full px-3 py-2 rounded-lg border text-sm"
                   style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
                 >
-                  <option value="published">Published</option>
-                  <option value="draft">Draft</option>
+                  <option value="published">Visible (Show on site)</option>
+                  <option value="draft">Hide from frontend</option>
                 </select>
               </div>
             </div>
@@ -251,7 +251,7 @@ export function HtmlAdminClient({ tags }: { tags: HtmlTag[] }) {
               <div className="flex items-center gap-3">
                 <span className="font-mono text-sm font-medium">{tag.name}</span>
                 {!tag.published && (
-                  <span className="text-xs px-1.5 py-0.5 rounded" style={{ backgroundColor: "var(--color-surface-tertiary)", color: "var(--color-text-tertiary)" }}>Draft</span>
+                  <span className="text-xs px-1.5 py-0.5 rounded" style={{ backgroundColor: "var(--color-surface-tertiary)", color: "var(--color-text-tertiary)" }}>Hidden</span>
                 )}
                 {tag.showInHeader && (
                   <span className="text-xs px-1.5 py-0.5 rounded" style={{ backgroundColor: "var(--color-brand-100)", color: "var(--color-brand-600)" }}>Header</span>

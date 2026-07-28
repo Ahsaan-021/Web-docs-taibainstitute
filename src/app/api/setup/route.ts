@@ -102,7 +102,9 @@ export async function GET() {
       { label: "Intro", href: "/intro", icon: "BookOpen", order: 0 },
       { label: "HTML", href: "/html", icon: "Code2", order: 1 },
       { label: "CSS", href: "/css", icon: "Palette", order: 2 },
-      { label: "WordPress", href: "/wordpress", icon: "Globe", order: 3 },
+      { label: "Tailwind", href: "/tailwind", icon: "Palette", order: 3, published: false },
+      { label: "WordPress", href: "/wordpress", icon: "Globe", order: 4 },
+      { label: "Mentor", href: "/mentor", icon: "BookOpen", order: 5 },
     ];
     for (const tab of navTabs) {
       const existing = await prisma.navTab.findFirst({ where: { href: tab.href } });
