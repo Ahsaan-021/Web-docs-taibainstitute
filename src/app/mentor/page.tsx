@@ -11,9 +11,12 @@ export default function MentorPage() {
       </div>
 
       <div className="rounded-2xl border p-8 md:p-12 text-center" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}>
-        <div className="w-24 h-24 rounded-full bg-gradient-to-br from-brand-500 to-brand-300 flex items-center justify-center mx-auto mb-6">
-          <span className="text-3xl font-bold text-white">AY</span>
-        </div>
+        <img
+          src="https://res.cloudinary.com/akvujdr3/image/upload/v1785224163/mentor_xwwhtf.png"
+          alt="Ahsaan Yousaf"
+          className="w-32 h-32 rounded-full object-cover mx-auto mb-6 border-4"
+          style={{ borderColor: "var(--color-brand-200)" }}
+        />
 
         <h1 className="text-3xl md:text-4xl font-bold mb-2">Ahsaan Yousaf</h1>
         <p className="text-lg mb-6" style={{ color: "var(--color-brand-500)" }}>Web Developer & Instructor</p>

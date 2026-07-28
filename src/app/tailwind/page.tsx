@@ -1,10 +1,22 @@
-export default function TailwindPage() {
-  return (
-    <div className="mx-auto max-w-4xl px-4 py-12 md:py-20">
-      <h1 className="text-3xl md:text-4xl font-bold mb-4">Tailwind CSS</h1>
-      <p style={{ color: "var(--color-text-secondary)" }}>
-        Content coming soon.
-      </p>
-    </div>
-  );
+import { prisma } from "@/lib/prisma";
+import { TailwindClient } from "./TailwindClient";
+
+export const dynamic = "force-dynamic";
+
+export default async function TailwindPage() {
+  let topics: any[] = [];
+  try {
+    topics = await prisma.tailwindTopic.findMany({
+      where: { published: true },
+      orderBy: { order: "asc" },
+    });
+  } catch {}
+
+  const serialized = topics.map((t) => ({
+    ...t,
+    createdAt: t.createdAt instanceof Date ? t.createdAt.toISOString() : t.createdAt,
+    updatedAt: t.updatedAt instanceof Date ? t.updatedAt.toISOString() : t.updatedAt,
+  }));
+
+  return <TailwindClient topics={serialized} />;
 }

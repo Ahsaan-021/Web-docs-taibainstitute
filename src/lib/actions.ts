@@ -206,3 +206,21 @@ export async function deleteLink(id: string) {
   await prisma.link.delete({ where: { id } });
   revalidatePath("/admin/links");
 }
+
+export async function createTailwindTopic(data: { title: string; description: string; codeExample?: string; category?: string; order?: number; published?: boolean }) {
+  await requireAuth();
+  await prisma.tailwindTopic.create({ data });
+  revalidatePath("/tailwind"); revalidatePath("/admin/tailwind"); revalidatePath("/");
+}
+
+export async function updateTailwindTopic(id: string, data: { title?: string; description?: string; codeExample?: string; category?: string; order?: number; published?: boolean }) {
+  await requireAuth();
+  await prisma.tailwindTopic.update({ where: { id }, data });
+  revalidatePath("/tailwind"); revalidatePath("/admin/tailwind"); revalidatePath("/");
+}
+
+export async function deleteTailwindTopic(id: string) {
+  await requireAuth();
+  await prisma.tailwindTopic.delete({ where: { id } });
+  revalidatePath("/tailwind"); revalidatePath("/admin/tailwind"); revalidatePath("/");
+}

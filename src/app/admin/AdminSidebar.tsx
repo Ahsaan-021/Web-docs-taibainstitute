@@ -22,6 +22,7 @@ const defaultLinks = [
   { href: "/admin/dashboard", label: "Dashboard", icon: "LayoutDashboard" },
   { href: "/admin/html", label: "HTML Tags", icon: "Code2" },
   { href: "/admin/css", label: "CSS Topics", icon: "Palette" },
+  { href: "/admin/tailwind", label: "Tailwind CSS", icon: "Palette" },
   { href: "/admin/wordpress", label: "WordPress Topics", icon: "Globe" },
   { href: "/admin/media", label: "Media", icon: "Image" },
 ];
