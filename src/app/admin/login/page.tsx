@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { BookOpen } from "lucide-react";
 
 export default function AdminLoginPage() {
-  const [email, setEmail] = useState("admin@webdocs.dev");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -88,10 +88,6 @@ export default function AdminLoginPage() {
           >
             {loading ? "Signing in..." : "Sign In"}
           </button>
-
-          <p className="text-xs text-center" style={{ color: "var(--color-text-tertiary)" }}>
-            Default: admin@webdocs.dev / admin123
-          </p>
         </form>
       </div>
     </div>

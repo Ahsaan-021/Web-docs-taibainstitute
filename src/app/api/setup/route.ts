@@ -25,10 +25,12 @@ export async function GET() {
       try { await prisma.$executeRawUnsafe(sql); } catch {}
     }
 
-    const adminExists = await prisma.user.findUnique({ where: { email: "admin@webdocs.dev" } });
+    const adminEmail = process.env.ADMIN_EMAIL || "admin@webdocs.dev";
+    const adminPass = process.env.ADMIN_PASSWORD || "admin123";
+    const adminExists = await prisma.user.findUnique({ where: { email: adminEmail } });
     if (!adminExists) {
-      const adminPassword = await hash("admin123", 12);
-      await prisma.user.create({ data: { email: "admin@webdocs.dev", name: "Admin", password: adminPassword } });
+      const adminPassword = await hash(adminPass, 12);
+      await prisma.user.create({ data: { email: adminEmail, name: "Admin", password: adminPassword } });
     }
 
     for (const tag of [
@@ -96,7 +98,7 @@ export async function GET() {
       await prisma.wordPressTopic.upsert({ where: { title: topic.title }, update: topic, create: topic });
     }
 
-    return NextResponse.json({ message: "Database initialized successfully", admin: { email: "admin@webdocs.dev", password: "admin123" } });
+    return NextResponse.json({ message: "Database initialized successfully" });
   } catch (error: any) {
     return NextResponse.json({ error: "Setup failed", message: error.message }, { status: 500 });
   }
