@@ -19,6 +19,12 @@ export const metadata: Metadata = {
   title: "WebDocs - HTML, CSS & WordPress Reference",
   description:
     "A comprehensive reference site for HTML tags, CSS properties, and WordPress/Elementor development.",
+  keywords: ["HTML", "CSS", "WordPress", "Elementor", "web development", "coding", "tutorial"],
+  openGraph: {
+    title: "WebDocs - HTML, CSS & WordPress Reference",
+    description: "A comprehensive reference site for HTML tags, CSS properties, and WordPress/Elementor development.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

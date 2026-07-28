@@ -4,6 +4,7 @@ import {
   Code2,
   Palette,
   Globe,
+  Bot,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -27,7 +28,7 @@ export default async function AdminDashboardPage() {
       <AdminSidebar />
       <div className="flex-1 p-8">
         <h1 className="text-2xl font-bold mb-6">Dashboard</h1>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {stats.map((stat) => (
             <div
               key={stat.label}
@@ -41,6 +42,21 @@ export default async function AdminDashboardPage() {
               </div>
             </div>
           ))}
+        </div>
+
+        <h2 className="text-xl font-bold mb-4">Course Agent (OpenRouter Free)</h2>
+        <div
+          className="rounded-xl border p-6"
+          style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
+        >
+          <Bot className="h-8 w-8 mb-3" style={{ color: "var(--color-brand-500)" }} />
+          <div className="space-y-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
+            <p><strong>Model:</strong> openrouter/free (auto-router)</p>
+            <p><strong>Rate Limit:</strong> 20 requests per minute</p>
+            <p><strong>Daily Limit:</strong> 50 requests/day (1,000/day after $10 top-up)</p>
+            <p><strong>Tokens:</strong> No token limit — completely free, rate-limited only</p>
+            <p><strong>Status:</strong> Active</p>
+          </div>
         </div>
       </div>
     </div>
