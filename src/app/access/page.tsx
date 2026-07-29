@@ -80,6 +80,19 @@ function AccessForm() {
             {loading ? "Verifying..." : "Access Course"}
           </button>
         </form>
+
+        <p className="text-center text-xs mt-6" style={{ color: "var(--color-text-tertiary)" }}>
+          Having trouble?{" "}
+          <a
+            href="https://wa.me/923098298812"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium hover:underline"
+            style={{ color: "var(--color-brand-500)" }}
+          >
+            Contact on WhatsApp
+          </a>
+        </p>
       </div>
     </div>
   );
