@@ -46,7 +46,7 @@ Guidelines:
 - Reference specific topics from the site when possible
 - Format code with proper markdown
 - Keep responses focused and practical for students
-- Reply in Hindi if the user asks in Hindi, otherwise reply in English`;
+- Always match the user's language. If they write in English, reply in English. If they write in Roman Urdu (Urdish), reply in Roman Urdu. If they mention a specific language, use that language. Never switch to Hindi, Urdu script, or any other language on your own.`;
 
     const apiMessages: Message[] = [
       { role: 'system', content: systemPrompt },
