@@ -124,7 +124,7 @@ export function HtmlClient({ tags }: { tags: HtmlTag[] }) {
                   <h2 className="text-sm font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--color-text-tertiary)" }}>
                     Try it Yourself
                   </h2>
-                  <CodeEditor initialCode={active.codeExample} language="html" />
+                  <CodeEditor key={active.id} initialCode={active.codeExample} language="html" />
                 </div>
               )}
             </div>
