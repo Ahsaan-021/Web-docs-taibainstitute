@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Shield } from "lucide-react";
 
 export default function AdminLoginPage() {
-  const [code, setCode] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -16,17 +16,17 @@ export default function AdminLoginPage() {
     setLoading(true);
 
     try {
-      const res = await fetch("/api/admin/verify-code", {
+      const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code }),
+        body: JSON.stringify({ password }),
       });
 
       if (res.ok) {
         router.push("/admin/dashboard");
       } else {
         const data = await res.json();
-        setError(data.error || "Invalid code");
+        setError(data.error || "Invalid password");
       }
     } catch {
       setError("Something went wrong");
@@ -40,8 +40,8 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-sm mx-4">
         <div className="text-center mb-8">
           <Shield className="h-10 w-10 mx-auto mb-3" style={{ color: "var(--color-brand-500)" }} />
-          <h1 className="text-2xl font-bold">Admin Access</h1>
-          <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>Enter your one-time access code</p>
+          <h1 className="text-2xl font-bold">Admin Login</h1>
+          <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>Enter admin password</p>
         </div>
 
         <form
@@ -50,15 +50,15 @@ export default function AdminLoginPage() {
           style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
         >
           <div>
-            <label className="block text-sm font-medium mb-1">Access Code</label>
+            <label className="block text-sm font-medium mb-1">Password</label>
             <input
-              type="text"
-              value={code}
-              onChange={(e) => setCode(e.target.value.toUpperCase())}
-              placeholder="e.g. A1B2C3D4"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-3 py-2 rounded-lg border text-sm tracking-widest font-mono text-center"
+              className="w-full px-3 py-2 rounded-lg border text-sm"
               style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
+              autoFocus
             />
           </div>
 
@@ -72,7 +72,7 @@ export default function AdminLoginPage() {
             className="w-full py-2 rounded-lg text-sm font-medium text-white transition-all duration-150 disabled:opacity-50 hover:opacity-90"
             style={{ backgroundColor: "var(--color-brand-500)" }}
           >
-            {loading ? "Verifying..." : "Access Admin"}
+            {loading ? "Signing in..." : "Sign In"}
           </button>
         </form>
       </div>

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { createSession } from '@/lib/jwt';
+import { createSiteSession } from '@/lib/jwt';
 
 export async function POST(request: NextRequest) {
   const { code } = await request.json();
@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
 
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '127.0.0.1';
 
-  const record = await prisma.accessCode.findUnique({ where: { code: code.trim() } });
+  const record = await prisma.accessCode.findUnique({ where: { code: code.trim().toUpperCase() } });
 
   if (!record) {
     return NextResponse.json({ error: 'Invalid code' }, { status: 401 });
@@ -33,10 +33,10 @@ export async function POST(request: NextRequest) {
     data: { used: true, usedAt: new Date(), usedByIp: ip },
   });
 
-  const token = await createSession(ip);
+  const token = await createSiteSession(ip);
 
   const response = NextResponse.json({ ok: true });
-  response.cookies.set('admin_session', token, {
+  response.cookies.set('site_access', token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
