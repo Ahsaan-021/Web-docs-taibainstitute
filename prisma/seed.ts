@@ -10,7 +10,7 @@ async function main() {
     await prisma.accessCode.create({
       data: {
         code: masterCode,
-        studentName: "Master access code",
+        adminNote: "Master access code",
         expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
       },
     });

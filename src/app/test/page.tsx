@@ -20,7 +20,7 @@ export default async function TestPage() {
     if (codeCount === 0) {
       logs.push("Creating initial access code...");
       await prisma.accessCode.create({
-        data: { code: "WEB123", studentName: "Initial code", expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000) },
+        data: { code: "WEB123", adminNote: "Initial code", expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000) },
       });
       logs.push("Initial code created: WEB123");
     } else {

@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const { studentName, ipAddress, expiresInHours } = await request.json();
+  const { adminNote, ipAddress, expiresInHours } = await request.json();
 
   const code = randomBytes(4).toString('hex').toUpperCase();
   const expiresAt = new Date(Date.now() + (expiresInHours || 24) * 60 * 60 * 1000);
@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
   const record = await prisma.accessCode.create({
     data: {
       code,
-      studentName: studentName || null,
+      adminNote: adminNote || null,
       ipAddress: ipAddress || null,
       expiresAt,
     },
