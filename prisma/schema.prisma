@@ -102,13 +102,13 @@ model Link {
 }
 
 model AccessCode {
-  id        String    @id @default(cuid())
-  code      String    @unique
-  note      String?
-  ipAddress String?
-  used      Boolean   @default(false)
-  usedAt    DateTime?
-  usedByIp  String?
-  expiresAt DateTime
-  createdAt DateTime  @default(now())
+  id          String    @id @default(cuid())
+  code        String    @unique
+  studentName String?
+  ipAddress   String?
+  used        Boolean   @default(false)
+  usedAt      DateTime?
+  usedByIp    String?
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
 }

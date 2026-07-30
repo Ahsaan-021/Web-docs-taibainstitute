@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Copy, Check, RefreshCw, Trash2, Clock } from "lucide-react";
+import { Copy, Check, RefreshCw, Trash2, Clock, User } from "lucide-react";
 
 interface AccessCode {
   id: string;
   code: string;
-  note: string | null;
+  studentName: string | null;
   ipAddress: string | null;
   used: boolean;
   usedAt: string | null;
@@ -20,7 +20,7 @@ export function CodeGenerator() {
   const [newCode, setNewCode] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [note, setNote] = useState("");
+  const [studentName, setStudentName] = useState("");
   const [expiryHours, setExpiryHours] = useState(24);
 
   const fetchCodes = async () => {
@@ -38,16 +38,24 @@ export function CodeGenerator() {
       const res = await fetch("/api/admin/generate-code", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ note: note || undefined, expiresInHours: expiryHours }),
+        body: JSON.stringify({ studentName: studentName || undefined, expiresInHours: expiryHours }),
       });
       if (res.ok) {
         const data = await res.json();
         setNewCode(data.code);
-        setNote("");
+        setStudentName("");
         fetchCodes();
       }
     } catch {}
     setLoading(false);
+  };
+
+  const deleteCode = async (id: string) => {
+    if (!confirm("Delete this code?")) return;
+    try {
+      const res = await fetch(`/api/admin/codes/${id}`, { method: "DELETE" });
+      if (res.ok) fetchCodes();
+    } catch {}
   };
 
   const copyCode = (code: string) => {
@@ -62,12 +70,12 @@ export function CodeGenerator() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end gap-4">
         <div className="flex-1 min-w-[200px]">
-          <label className="block text-xs font-medium mb-1" style={{ color: "var(--color-text-secondary)" }}>Note (optional)</label>
+          <label className="block text-xs font-medium mb-1" style={{ color: "var(--color-text-secondary)" }}>Student Name</label>
           <input
             type="text"
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder="e.g. For client review"
+            value={studentName}
+            onChange={(e) => setStudentName(e.target.value)}
+            placeholder="e.g. Ali Khan"
             className="w-full px-3 py-2 rounded-lg border text-sm"
             style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
           />
@@ -129,15 +137,22 @@ export function CodeGenerator() {
                   opacity: c.used ? 0.6 : 1,
                 }}
               >
-                <div className="flex items-center gap-4">
-                  <span className="font-mono font-semibold tracking-wider">{c.code}</span>
-                  {c.note && <span className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{c.note}</span>}
-                  <span className="text-xs flex items-center gap-1" style={{ color: "var(--color-text-tertiary)" }}>
-                    <Clock className="h-3 w-3" />
-                    {isExpired(c.expiresAt) ? "Expired" : `${Math.round((new Date(c.expiresAt).getTime() - Date.now()) / 3600000)}h left`}
-                  </span>
+                <div className="flex items-center gap-4 min-w-0">
+                  <span className="font-mono font-semibold tracking-wider shrink-0">{c.code}</span>
+                  <div className="flex items-center gap-3 text-xs truncate" style={{ color: "var(--color-text-tertiary)" }}>
+                    {c.studentName && (
+                      <span className="flex items-center gap-1">
+                        <User className="h-3 w-3" />
+                        {c.studentName}
+                      </span>
+                    )}
+                    <span className="flex items-center gap-1">
+                      <Clock className="h-3 w-3" />
+                      {isExpired(c.expiresAt) ? "Expired" : `${Math.round((new Date(c.expiresAt).getTime() - Date.now()) / 3600000)}h left`}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 shrink-0">
                   {c.used ? (
                     <span className="text-xs text-red-500">Used{c.usedByIp ? ` (${c.usedByIp})` : ""}</span>
                   ) : isExpired(c.expiresAt) ? (
@@ -145,8 +160,11 @@ export function CodeGenerator() {
                   ) : (
                     <span className="text-xs text-green-600">Active</span>
                   )}
-                  <button onClick={() => copyCode(c.code)} className="hover:opacity-70">
+                  <button onClick={() => copyCode(c.code)} className="hover:opacity-70 p-1">
                     <Copy className="h-3.5 w-3.5" />
+                  </button>
+                  <button onClick={() => deleteCode(c.id)} className="hover:opacity-70 p-1 text-red-500">
+                    <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
