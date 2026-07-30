@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getEmbedUrl } from "@/lib/video";
 import { Menu } from "lucide-react";
 
 interface WordPressTopic {
@@ -129,7 +130,7 @@ export function WordPressClient({
                 <div className="rounded-lg border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>
                   <div className="aspect-video">
                     <iframe
-                      src={active.videoUrl}
+                      src={getEmbedUrl(active.videoUrl)}
                       className="w-full h-full"
                       frameBorder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

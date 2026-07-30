@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CodeEditor } from "@/components/CodeEditor";
 import { Menu } from "lucide-react";
+import { getEmbedUrl } from "@/lib/video";
 
 interface CssTopic {
   id: string;
@@ -89,7 +90,7 @@ export function CssClient({ topics }: { topics: CssTopic[] }) {
                 <div className="mb-6 rounded-lg border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>
                   <div className="aspect-video">
                     <iframe
-                      src={active.videoUrl}
+                      src={getEmbedUrl(active.videoUrl)}
                       className="w-full h-full"
                       frameBorder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
