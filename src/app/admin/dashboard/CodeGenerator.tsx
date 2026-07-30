@@ -139,22 +139,20 @@ export function CodeGenerator() {
               >
                 <div className="flex items-center gap-4 min-w-0">
                   <span className="font-mono font-semibold tracking-wider shrink-0">{c.code}</span>
-                  <div className="flex items-center gap-3 text-xs truncate" style={{ color: "var(--color-text-tertiary)" }}>
-                    {c.studentName && (
-                      <span className="flex items-center gap-1">
-                        <User className="h-3 w-3" />
-                        {c.studentName}
-                      </span>
-                    )}
-                    <span className="flex items-center gap-1">
-                      <Clock className="h-3 w-3" />
-                      {isExpired(c.expiresAt) ? "Expired" : `${Math.round((new Date(c.expiresAt).getTime() - Date.now()) / 3600000)}h left`}
-                    </span>
-                  </div>
+                  <span className="flex items-center gap-1 text-xs" style={{ color: "var(--color-text-tertiary)" }}>
+                    <Clock className="h-3 w-3" />
+                    {isExpired(c.expiresAt) ? "Expired" : `${Math.round((new Date(c.expiresAt).getTime() - Date.now()) / 3600000)}h left`}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
+                  {c.studentName && (
+                    <span className="flex items-center gap-1 text-xs" style={{ color: c.used ? "var(--color-text-tertiary)" : "var(--color-text-secondary)" }}>
+                      <User className="h-3 w-3" />
+                      {c.studentName}
+                    </span>
+                  )}
                   {c.used ? (
-                    <span className="text-xs text-red-500">Used{c.usedByIp ? ` (${c.usedByIp})` : ""}</span>
+                    <span className="text-xs text-red-500">{c.usedByIp || "Used"}</span>
                   ) : isExpired(c.expiresAt) ? (
                     <span className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>Expired</span>
                   ) : (
