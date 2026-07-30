@@ -9,5 +9,13 @@ export function getEmbedUrl(url: string): string {
     return `https://www.youtube.com/embed/${ytMatch[1]}`;
   }
 
+  // Vimeo -> player embed
+  const vimeoMatch = url.match(
+    /(?:vimeo\.com\/|player\.vimeo\.com\/video\/)(\d+)/
+  );
+  if (vimeoMatch) {
+    return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+  }
+
   return url;
 }

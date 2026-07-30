@@ -157,14 +157,14 @@ export function CssAdminClient({ topics }: { topics: CssTopic[] }) {
               {uploadingImage && <span className="text-sm" style={{ color: "var(--color-brand-500)" }}>Uploading...</span>}
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Video URL (YouTube — link or embed) (optional)</label>
+              <label className="block text-sm font-medium mb-1">Video URL (YouTube or Vimeo) (optional)</label>
               <div className="flex gap-2 items-start">
                 <input
                   value={form.videoUrl}
                   onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
                   className="flex-1 px-3 py-2 rounded-lg border text-sm"
                   style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
-                  placeholder="https://youtube.com/watch?v=... or https://youtube.com/embed/..."
+                  placeholder="https://youtube.com/watch?v=... or https://vimeo.com/..."
                 />
                 {form.videoUrl && (
                   <button onClick={() => setForm({ ...form, videoUrl: "" })} className="px-2 py-1 text-xs rounded bg-red-500 text-white whitespace-nowrap">Remove</button>
