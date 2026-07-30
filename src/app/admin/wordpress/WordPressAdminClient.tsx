@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Plus, Pencil, Trash2, ChevronDown, ChevronUp } from "lucide-react";
 import { createWordPressTopic, updateWordPressTopic, deleteWordPressTopic, uploadMedia } from "@/lib/actions";
-import { getEmbedUrl } from "@/lib/video";
+import { getEmbedUrl, isVimeoUrl } from "@/lib/video";
+import { ExternalLink } from "lucide-react";
 
 interface WordPressTopic {
   id: string;
@@ -312,6 +313,14 @@ export function WordPressAdminClient({ topics }: { topics: WordPressTopic[] }) {
                       allowFullScreen
                     />
                   </div>
+                )}
+                {topic.videoUrl && isVimeoUrl(topic.videoUrl) && (
+                  <a href={topic.videoUrl} target="_blank" rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 py-1.5 text-xs font-medium transition-colors hover:opacity-80 rounded"
+                    style={{ backgroundColor: "var(--color-brand-500)", color: "#fff" }}>
+                    <ExternalLink className="h-3 w-3" />
+                    Watch on Vimeo
+                  </a>
                 )}
               </div>
             )}

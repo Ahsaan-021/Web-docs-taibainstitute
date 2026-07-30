@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { CodeEditor } from "@/components/CodeEditor";
-import { ChevronRight, ChevronDown, Menu } from "lucide-react";
-import { getEmbedUrl } from "@/lib/video";
+import { ChevronRight, ChevronDown, Menu, ExternalLink } from "lucide-react";
+import { getEmbedUrl, isVimeoUrl } from "@/lib/video";
 
 interface HtmlTag {
   id: string;
@@ -104,6 +104,14 @@ export function HtmlClient({ tags }: { tags: HtmlTag[] }) {
                       allowFullScreen
                     />
                   </div>
+                  {isVimeoUrl(active.videoUrl) && (
+                    <a href={active.videoUrl} target="_blank" rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 py-2 text-sm font-medium transition-colors hover:opacity-80"
+                      style={{ backgroundColor: "var(--color-brand-500)", color: "#fff" }}>
+                      <ExternalLink className="h-4 w-4" />
+                      Watch on Vimeo
+                    </a>
+                  )}
                 </div>
               )}
 

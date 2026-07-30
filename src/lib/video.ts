@@ -19,3 +19,7 @@ export function getEmbedUrl(url: string): string {
 
   return url;
 }
+
+export function isVimeoUrl(url: string): boolean {
+  return /vimeo\.com\//.test(url);
+}

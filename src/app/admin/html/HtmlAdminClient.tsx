@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Plus, Pencil, Trash2, X, ChevronDown, ChevronUp, Image, Film } from "lucide-react";
 import { createHtmlTag, updateHtmlTag, deleteHtmlTag, uploadMedia } from "@/lib/actions";
-import { getEmbedUrl } from "@/lib/video";
+import { getEmbedUrl, isVimeoUrl } from "@/lib/video";
+import { ExternalLink } from "lucide-react";
 
 interface HtmlTag {
   id: string;
@@ -293,6 +294,14 @@ export function HtmlAdminClient({ tags }: { tags: HtmlTag[] }) {
                       allowFullScreen
                     />
                   </div>
+                )}
+                {tag.videoUrl && isVimeoUrl(tag.videoUrl) && (
+                  <a href={tag.videoUrl} target="_blank" rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 py-1.5 text-xs font-medium transition-colors hover:opacity-80 rounded"
+                    style={{ backgroundColor: "var(--color-brand-500)", color: "#fff" }}>
+                    <ExternalLink className="h-3 w-3" />
+                    Watch on Vimeo
+                  </a>
                 )}
                 {tag.codeExample && (
                   <pre className="text-xs p-3 rounded overflow-x-auto" style={{ backgroundColor: "var(--color-surface-tertiary)", color: "var(--color-text-primary)" }}>
