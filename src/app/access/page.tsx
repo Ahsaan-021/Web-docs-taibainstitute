@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Shield } from "lucide-react";
 
 function AccessForm() {
+  const [name, setName] = useState("");
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -13,6 +14,7 @@ function AccessForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!name.trim()) { setError("Please enter your name"); return; }
     setError("");
     setLoading(true);
 
@@ -20,7 +22,7 @@ function AccessForm() {
       const res = await fetch("/api/verify-access", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code }),
+        body: JSON.stringify({ name: name.trim(), code }),
       });
 
       if (res.ok) {
@@ -53,6 +55,18 @@ function AccessForm() {
           className="rounded-xl border p-6 space-y-4"
           style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
         >
+          <div>
+            <label className="block text-sm font-medium mb-1">Your Name</label>
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g. Ali Khan"
+              required
+              className="w-full px-3 py-2.5 rounded-lg border text-sm"
+              style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
+            />
+          </div>
           <div>
             <label className="block text-sm font-medium mb-1">Access Code</label>
             <input

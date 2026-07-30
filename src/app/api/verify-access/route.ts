@@ -3,7 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { createSiteSession } from '@/lib/jwt';
 
 export async function POST(request: NextRequest) {
-  const { code } = await request.json();
+  const { name, code } = await request.json();
   if (!code || typeof code !== 'string') {
     return NextResponse.json({ error: 'Code is required' }, { status: 400 });
   }
@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
 
   await prisma.accessCode.update({
     where: { id: record.id },
-    data: { used: true, usedAt: new Date(), usedByIp: ip },
+    data: { used: true, usedAt: new Date(), usedByIp: ip, studentName: name || null },
   });
 
   const token = await createSiteSession(ip);
