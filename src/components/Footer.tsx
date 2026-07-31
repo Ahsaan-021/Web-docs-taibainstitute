@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, ArrowUp, GitBranch, User } from "lucide-react";
+import { BookOpen, ArrowUp, User } from "lucide-react";
 
 export function Footer() {
   return (
@@ -49,10 +49,6 @@ export function Footer() {
                 <User className="h-3.5 w-3.5" />
                 Your Mentor
               </Link>
-              <a href="https://github.com/Ahsaan-021/Web-docs-taibainstitute" target="_blank" rel="noopener noreferrer" className="nav-link inline-flex items-center gap-2 text-sm rounded px-1.5 py-0.5 w-fit transition-colors" style={{ color: "var(--color-text-secondary)" }}>
-                <GitBranch className="h-3.5 w-3.5" />
-                GitHub
-              </a>
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="nav-link inline-flex items-center gap-2 text-sm rounded px-1.5 py-0.5 w-fit transition-colors"
