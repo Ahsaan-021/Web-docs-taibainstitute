@@ -425,9 +425,9 @@ function TopicDiagram({ index }: { index: number }) {
     case 2:
       return (
         <div className="space-y-6">
-          <TechStackDiagram />
+          <HouseExampleDiagram />
           <div className="border-t pt-5" style={{ borderColor: "var(--color-border)" }}>
-            <HouseExampleDiagram />
+            <TechStackDiagram />
           </div>
         </div>
       );
