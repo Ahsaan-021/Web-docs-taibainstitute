@@ -348,7 +348,7 @@ export default function MentorPage() {
               >
                 Contact on WhatsApp <ArrowRight className="h-4 w-4" />
               </a>
-              <Link href="/html" className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold border-2 transition-all hover:bg-white hover:text-brand-600" style={{ borderColor: "rgba(255,255,255,0.6)", color: "#ffffff" }}>
+              <Link href="/html" className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold border-2 transition-all hover:bg-black hover:text-white" style={{ borderColor: "rgba(255,255,255,0.6)", color: "#ffffff" }}>
                 Explore Courses
               </Link>
             </div>
