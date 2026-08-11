@@ -9,7 +9,7 @@ const WHATSAPP_URL = "https://wa.me/9230988298812";
 
 const marqueeLogos = [
   { name: "HTML", src: "https://cdn.simpleicons.org/html5/E34F26", color: "#E34F26" },
-  { name: "CSS", src: "https://cdn.simpleicons.org/css3/1572B6", color: "#1572B6" },
+  { name: "CSS", src: "https://cdn.simpleicons.org/css/1572B6", color: "#1572B6" },
   { name: "WordPress", src: "https://cdn.simpleicons.org/wordpress/21759B", color: "#21759B" },
   { name: "Shopify", src: "https://cdn.simpleicons.org/shopify/7AB55C", color: "#7AB55C" },
   { name: "Framer", src: "https://cdn.simpleicons.org/framer/0055FF", color: "#0055FF" },

@@ -10,8 +10,10 @@ import {
 
 const rotatingLogos = [
   { name: "HTML", color: "#E34F26", src: "https://cdn.simpleicons.org/html5/E34F26" },
-  { name: "CSS", color: "#1572B6", src: "https://cdn.simpleicons.org/css3/1572B6" },
+  { name: "CSS", color: "#1572B6", src: "https://cdn.simpleicons.org/css/1572B6" },
   { name: "WordPress", color: "#21759B", src: "https://cdn.simpleicons.org/wordpress/21759B" },
+  { name: "Elementor", color: "#92003B", src: "https://cdn.simpleicons.org/elementor/92003B" },
+  { name: "JavaScript", color: "#F7DF1E", src: "https://cdn.simpleicons.org/javascript/F7DF1E" },
 ];
 
 const valueCards = [
@@ -39,7 +41,7 @@ const valueCards = [
 
 const languages = [
   { name: "HTML5", sub: "Semantic Markup", src: "https://cdn.simpleicons.org/html5/E34F26", color: "#E34F26" },
-  { name: "CSS3", sub: "Styling & Layout", src: "https://cdn.simpleicons.org/css3/1572B6", color: "#1572B6" },
+  { name: "CSS3", sub: "Styling & Layout", src: "https://cdn.simpleicons.org/css/1572B6", color: "#1572B6" },
 ];
 
 const cmsList = [
@@ -226,8 +228,8 @@ export default function HomePage() {
                 {current.name}
               </span>
             </div>
-            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 text-xs font-semibold text-white bg-white/15 px-3 py-1.5 rounded-full">
-              HTML → CSS → WordPress
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 text-xs font-semibold text-white bg-white/15 px-3 py-1.5 rounded-full whitespace-nowrap">
+              HTML → CSS → WordPress → Elementor → JS
             </div>
           </div>
         </div>

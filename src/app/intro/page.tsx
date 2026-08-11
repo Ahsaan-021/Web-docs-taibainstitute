@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import {
-  BookOpen, Monitor, Globe, Code2, ArrowRight, ArrowDown, Check,
+  BookOpen, Monitor, Globe, Code2, ArrowRight, ArrowDown, Check, Search,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -35,6 +35,78 @@ const topics = [
     badge: "from-emerald-500 to-teal-600",
   },
 ];
+
+/* ===== Diagram: Google search → dummy website ===== */
+function GoogleSearchDiagram() {
+  return (
+    <div className="flex flex-col items-center gap-5">
+      {/* Google-style search */}
+      <div className="w-full max-w-md flex flex-col items-center gap-3">
+        <div className="text-3xl font-extrabold tracking-tight">
+          <span style={{ color: "#4285F4" }}>G</span>
+          <span style={{ color: "#EA4335" }}>o</span>
+          <span style={{ color: "#FBBC05" }}>o</span>
+          <span style={{ color: "#4285F4" }}>g</span>
+          <span style={{ color: "#34A853" }}>l</span>
+          <span style={{ color: "#EA4335" }}>e</span>
+        </div>
+        <div className="w-full flex items-center gap-3 rounded-full border px-4 py-2.5 shadow-sm" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
+          <Search className="h-4 w-4 shrink-0" style={{ color: "var(--color-text-tertiary)" }} />
+          <span className="text-sm font-semibold">www.website.com</span>
+        </div>
+        <button
+          className="inline-flex items-center gap-1.5 px-5 py-2 rounded text-xs font-semibold text-white transition-opacity"
+          style={{ backgroundColor: "#4285F4" }}
+        >
+          <Search className="h-3 w-3" />
+          Search
+        </button>
+      </div>
+
+      {/* Dummy website preview */}
+      <div className="w-full max-w-md rounded-xl overflow-hidden border shadow-lg" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
+        {/* Browser chrome */}
+        <div className="flex items-center gap-1.5 px-3 py-2 border-b" style={{ backgroundColor: "var(--color-surface-secondary)", borderColor: "var(--color-border)" }}>
+          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: "#FF5F57" }} />
+          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: "#FEBC2E" }} />
+          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: "#28C840" }} />
+          <span className="flex-1 mx-2 rounded-full bg-white border px-3 py-0.5 text-[10px] font-medium" style={{ color: "var(--color-text-tertiary)", borderColor: "var(--color-border)" }}>
+            www.website.com
+          </span>
+        </div>
+        {/* Site blocks */}
+        <div className="p-3 space-y-2">
+          <div className="flex items-center justify-between rounded-lg px-3 py-1.5" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 8%, transparent)" }}>
+            <span className="text-[10px] font-extrabold" style={{ color: "var(--color-brand-500)" }}>My Website</span>
+            <div className="flex gap-2">
+              {["Home", "About", "Contact"].map((l) => (
+                <span key={l} className="text-[9px] font-medium" style={{ color: "var(--color-text-secondary)" }}>{l}</span>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-lg p-4" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 15%, transparent)" }}>
+            <div className="h-2 w-1/2 rounded-full mb-1.5" style={{ backgroundColor: "var(--color-brand-400)" }} />
+            <div className="h-1.5 w-2/3 rounded-full" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-400) 50%, transparent)" }} />
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {[...Array(3)].map((_, i) => (
+              <div key={i} className="rounded-lg h-12 flex items-end p-1.5" style={{ backgroundColor: "var(--color-surface-secondary)" }}>
+                <div className="h-1 w-3/4 rounded-full" style={{ backgroundColor: "var(--color-text-tertiary)" }} />
+              </div>
+            ))}
+          </div>
+          <div className="rounded-lg px-3 py-2 text-center" style={{ backgroundColor: "var(--color-brand-600)" }}>
+            <span className="text-[9px] font-semibold text-white">© My Website — all rights reserved</span>
+          </div>
+        </div>
+      </div>
+
+      <p className="text-xs text-center font-medium" style={{ color: "var(--color-text-tertiary)" }}>
+        Type a website&apos;s address in the search bar — the site appears in the browser
+      </p>
+    </div>
+  );
+}
 
 /* ===== Diagram: Website anatomy (browser → internet → server) ===== */
 function WebsiteDiagram() {
@@ -234,14 +306,84 @@ function PathDiagram() {
   );
 }
 
+/* ===== Diagram: HTML house → CSS styled house ===== */
+function HouseExampleDiagram() {
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center gap-2 justify-center">
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide" style={{ backgroundColor: "color-mix(in srgb, var(--color-accent-500) 12%, transparent)", color: "var(--color-accent-600)" }}>
+          Example
+        </span>
+        <span className="text-xs font-semibold" style={{ color: "var(--color-text-secondary)" }}>
+          Building a House — HTML gives the structure, CSS adds the styling
+        </span>
+      </div>
+
+      <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+        <div className="flex-1 flex flex-col items-center p-4 rounded-xl border" style={{ backgroundColor: "var(--color-surface-secondary)", borderColor: "var(--color-border)" }}>
+          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold mb-2 self-start" style={{ color: "#E34F26" }}>
+            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[10px] text-white" style={{ backgroundColor: "#E34F26" }}>1</span>
+            HTML — Building Structure
+          </span>
+          <svg viewBox="0 0 120 100" className="w-full max-w-[200px] h-auto">
+            <line x1="8" y1="88" x2="112" y2="88" stroke="#cbd5e0" strokeWidth="2" strokeDasharray="4 3" />
+            <path d="M14 42 L60 12 L106 42" fill="none" stroke="#cbd5e0" strokeWidth="2" strokeDasharray="5 4" />
+            <rect x="25" y="38" width="70" height="50" fill="none" stroke="#cbd5e0" strokeWidth="2" strokeDasharray="5 4" />
+            <rect x="32" y="48" width="14" height="12" fill="none" stroke="#cbd5e0" strokeWidth="2" strokeDasharray="4 3" />
+            <rect x="74" y="48" width="14" height="12" fill="none" stroke="#cbd5e0" strokeWidth="2" strokeDasharray="4 3" />
+            <rect x="52" y="58" width="16" height="30" fill="none" stroke="#cbd5e0" strokeWidth="2" strokeDasharray="4 3" />
+          </svg>
+        </div>
+
+        <ArrowRight className="hidden md:block shrink-0 h-5 w-5" style={{ color: "var(--color-brand-400)" }} />
+        <ArrowDown className="md:hidden shrink-0 h-4 w-4 mx-auto" style={{ color: "var(--color-brand-400)" }} />
+
+        <div className="flex-1 flex flex-col items-center p-4 rounded-xl border" style={{ backgroundColor: "var(--color-surface-secondary)", borderColor: "var(--color-border)" }}>
+          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold mb-2 self-start" style={{ color: "#1572B6" }}>
+            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[10px] text-white" style={{ backgroundColor: "#1572B6" }}>2</span>
+            CSS — Styling
+          </span>
+          <svg viewBox="0 0 120 100" className="w-full max-w-[200px] h-auto">
+            <rect x="8" y="86" width="104" height="6" rx="3" fill="#86efac" opacity="0.6" />
+            <path d="M14 42 L60 12 L106 42 Z" fill="#E34F26" stroke="#c2410c" strokeWidth="2" strokeLinejoin="round" />
+            <rect x="25" y="38" width="70" height="48" fill="#fef3c7" stroke="#f59e0b" strokeWidth="2" />
+            <rect x="32" y="48" width="14" height="12" fill="#93c5fd" stroke="#1d4ed8" strokeWidth="1.5" rx="1" />
+            <line x1="39" y1="48" x2="39" y2="60" stroke="#1d4ed8" strokeWidth="1" />
+            <line x1="32" y1="54" x2="46" y2="54" stroke="#1d4ed8" strokeWidth="1" />
+            <rect x="74" y="48" width="14" height="12" fill="#93c5fd" stroke="#1d4ed8" strokeWidth="1.5" rx="1" />
+            <line x1="81" y1="48" x2="81" y2="60" stroke="#1d4ed8" strokeWidth="1" />
+            <line x1="74" y1="54" x2="88" y2="54" stroke="#1d4ed8" strokeWidth="1" />
+            <rect x="52" y="58" width="16" height="28" fill="#7c3aed" rx="2" />
+            <circle cx="64" cy="73" r="1.5" fill="#ffffff" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function TopicDiagram({ index }: { index: number }) {
   switch (index) {
     case 0:
-      return <WebsiteDiagram />;
+      return <GoogleSearchDiagram />;
     case 1:
-      return <WebFlowDiagram />;
+      return (
+        <div className="space-y-6">
+          <WebsiteDiagram />
+          <div className="border-t pt-5" style={{ borderColor: "var(--color-border)" }}>
+            <WebFlowDiagram />
+          </div>
+        </div>
+      );
     case 2:
-      return <TechStackDiagram />;
+      return (
+        <div className="space-y-6">
+          <TechStackDiagram />
+          <div className="border-t pt-5" style={{ borderColor: "var(--color-border)" }}>
+            <HouseExampleDiagram />
+          </div>
+        </div>
+      );
     default:
       return <PathDiagram />;
   }
