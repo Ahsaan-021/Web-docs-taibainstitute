@@ -199,6 +199,47 @@ function WebFlowDiagram() {
 }
 
 /* ===== Diagram: HTML / CSS / WordPress layers ===== */
+function WordPressDashboardSvg() {
+  return (
+    <svg viewBox="0 0 560 270" className="w-full h-auto" role="img" aria-label="WordPress admin dashboard mockup">
+      {/* Admin bar */}
+      <rect x="4" y="4" width="552" height="28" rx="5" fill="#23282d" />
+      <circle cx="24" cy="18" r="7" fill="#21759B" />
+      <text x="38" y="22" fontSize="11" fontWeight="700" fill="#ffffff">My Website</text>
+      <circle cx="532" cy="18" r="4" fill="#a7aaad" />
+      <circle cx="516" cy="18" r="4" fill="#a7aaad" />
+
+      {/* Sidebar */}
+      <rect x="4" y="32" width="112" height="234" rx="0" fill="#1d2327" />
+      <text x="18" y="54" fontSize="10" fontWeight="700" fill="#00d4ff">Dashboard</text>
+      {["Posts", "Pages", "Media", "Comments", "Appearance", "Plugins", "Users", "Settings"].map((m, i) => (
+        <text key={m} x="18" y={80 + i * 22} fontSize="10" fill="#a7aaad">{m}</text>
+      ))}
+
+      {/* Content */}
+      <rect x="116" y="32" width="440" height="234" fill="#f1f1f1" />
+      {/* Welcome panel */}
+      <rect x="132" y="46" width="408" height="62" rx="4" fill="#ffffff" stroke="#e2e4e7" />
+      <text x="148" y="66" fontSize="12" fontWeight="700" fill="#23282d">Welcome to WordPress!</text>
+      <text x="148" y="84" fontSize="9" fill="#72777c">Write your first post, pick a theme, and launch your website.</text>
+      <rect x="148" y="92" width="58" height="10" rx="3" fill="#21759B" />
+      {/* Widgets */}
+      <rect x="132" y="118" width="198" height="82" rx="4" fill="#ffffff" stroke="#e2e4e7" />
+      <text x="146" y="136" fontSize="10" fontWeight="700" fill="#23282d">Traffic</text>
+      {[50, 74, 42, 88, 64].map((h, i) => (
+        <rect key={i} x={146 + i * 30} y={196 - h} width="18" height={h} rx="2" fill="#00a0d2" opacity={0.55 + i * 0.09} />
+      ))}
+      <text x="146" y="188" fontSize="8" fill="#72777c">Site visits</text>
+      <rect x="342" y="118" width="198" height="82" rx="4" fill="#ffffff" stroke="#e2e4e7" />
+      <text x="356" y="136" fontSize="10" fontWeight="700" fill="#23282d">Quick Draft</text>
+      <rect x="356" y="146" width="170" height="10" rx="2" fill="#e2e4e7" />
+      <rect x="356" y="162" width="170" height="10" rx="2" fill="#f7f7f7" />
+      <rect x="356" y="178" width="120" height="10" rx="2" fill="#f7f7f7" />
+      <rect x="470" y="190" width="56" height="10" rx="3" fill="#21759B" />
+    </svg>
+  );
+}
+
 function TechStackDiagram() {
   const boxes = [
     {
@@ -269,6 +310,17 @@ function TechStackDiagram() {
       <div className="md:hidden inline-flex items-center gap-2">
         <span className="inline-flex text-lg font-extrabold" style={{ color: "var(--color-cta-500)" }}>=</span>
         <span className="text-xs font-bold" style={{ color: "var(--color-text-secondary)" }}>Your Website</span>
+      </div>
+
+      {/* WordPress dashboard block */}
+      <div className="rounded-xl border p-4 md:p-5" style={{ backgroundColor: "color-mix(in srgb, var(--color-accent-500) 5%, var(--color-surface))", borderColor: "color-mix(in srgb, var(--color-accent-500) 25%, var(--color-border))" }}>
+        <div className="flex items-center justify-center gap-2 mb-3">
+          <span className="text-xs font-extrabold" style={{ color: "#21759B" }}>WordPress Dashboard</span>
+          <span className="text-[10px] font-medium px-2 py-0.5 rounded-full" style={{ backgroundColor: "color-mix(in srgb, var(--color-accent-500) 12%, transparent)", color: "var(--color-accent-600)" }}>
+            wp-admin
+          </span>
+        </div>
+        <WordPressDashboardSvg />
       </div>
     </div>
   );

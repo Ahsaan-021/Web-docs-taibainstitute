@@ -39,14 +39,11 @@ const valueCards = [
   },
 ];
 
-const languages = [
-  { name: "HTML5", sub: "Semantic Markup", src: "https://cdn.simpleicons.org/html5/E34F26", color: "#E34F26" },
-  { name: "CSS3", sub: "Styling & Layout", src: "https://cdn.simpleicons.org/css/1572B6", color: "#1572B6" },
-];
-
-const cmsList = [
-  { name: "WordPress", sub: "CMS Platform", src: "https://cdn.simpleicons.org/wordpress/21759B", color: "#21759B" },
-  { name: "Elementor", sub: "Visual Builder", src: "https://cdn.simpleicons.org/elementor/92003B", color: "#92003B" },
+const techStack = [
+  { name: "HTML5", sub: "Markup Language", src: "https://cdn.simpleicons.org/html5/E34F26", color: "#E34F26", tag: "Language", tagBg: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)", tagColor: "var(--color-brand-600)" },
+  { name: "CSS3", sub: "Styling & Layout", src: "https://cdn.simpleicons.org/css/1572B6", color: "#1572B6", tag: "Language", tagBg: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)", tagColor: "var(--color-brand-600)" },
+  { name: "WordPress", sub: "CMS Platform", src: "https://cdn.simpleicons.org/wordpress/21759B", color: "#21759B", tag: "CMS", tagBg: "color-mix(in srgb, var(--color-accent-500) 12%, transparent)", tagColor: "var(--color-accent-600)" },
+  { name: "Elementor", sub: "Visual Builder", src: "https://cdn.simpleicons.org/elementor/92003B", color: "#92003B", tag: "Page Builder", tagBg: "color-mix(in srgb, var(--color-cta-500) 12%, transparent)", tagColor: "var(--color-cta-600)" },
 ];
 
 const curriculum = [
@@ -260,46 +257,19 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto space-y-10">
-            <div>
-              <div className="flex items-center gap-2 mb-5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)", color: "var(--color-brand-600)" }}>
-                  <Code2 className="h-3 w-3" />
-                  Languages
+          <div className="mx-auto max-w-5xl grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {techStack.map((tech) => (
+              <div key={tech.name} className="group relative flex flex-col items-center gap-2 p-6 rounded-xl border transition-all duration-300 hover:-translate-y-1" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
+                <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ backgroundColor: tech.tagBg, color: tech.tagColor }}>
+                  {tech.tag}
                 </span>
+                <div className="p-3 rounded-xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-3" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)" }}>
+                  <img src={tech.src} alt={tech.name} className="h-8 w-8" loading="lazy" />
+                </div>
+                <div className="text-sm font-bold">{tech.name}</div>
+                <div className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{tech.sub}</div>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                {languages.map((tech) => (
-                  <div key={tech.name} className="group flex flex-col items-center gap-2 p-6 rounded-xl border transition-all duration-300 hover:-translate-y-1" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
-                    <div className="p-3 rounded-xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-3" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)" }}>
-                      <img src={tech.src} alt={tech.name} className="h-8 w-8" loading="lazy" />
-                    </div>
-                    <div className="text-sm font-bold">{tech.name}</div>
-                    <div className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{tech.sub}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center gap-2 mb-5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold" style={{ backgroundColor: "color-mix(in srgb, var(--color-accent-500) 12%, transparent)", color: "var(--color-accent-600)" }}>
-                  <Globe className="h-3 w-3" />
-                  CMS
-                </span>
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                {cmsList.map((tech) => (
-                  <div key={tech.name} className="group flex flex-col items-center gap-2 p-6 rounded-xl border transition-all duration-300 hover:-translate-y-1" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
-                    <div className="p-3 rounded-xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-3" style={{ backgroundColor: "color-mix(in srgb, var(--color-accent-500) 10%, transparent)" }}>
-                      <img src={tech.src} alt={tech.name} className="h-8 w-8" loading="lazy" />
-                    </div>
-                    <div className="text-sm font-bold">{tech.name}</div>
-                    <div className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{tech.sub}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>

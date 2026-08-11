@@ -1,7 +1,7 @@
 import {
-  BookOpen, Users, Globe, Award, Sparkles, Code2, Layout, ShoppingCart, Palette,
-  Target, Lightbulb, Briefcase, MessageCircle, Mail, Contact, Star, BadgeCheck, Video,
-  Check, ArrowRight, Quote, Gauge, GitBranch,
+  Users, Globe, Award, Sparkles, Code2, Layout, ShoppingCart, Palette,
+  Target, Lightbulb, Briefcase, Star, BadgeCheck, Video,
+  Check, ArrowRight, Quote,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -103,13 +103,6 @@ const successStories = [
     before: "Student → Frontend Developer",
     quote: "HTML and CSS finally made sense. The live code examples and patient explanations changed everything for me.",
   },
-];
-
-const contactMethods = [
-  { icon: Contact, label: "LinkedIn", text: "Connect on LinkedIn", href: "https://linkedin.com" },
-  { icon: MessageCircle, label: "WhatsApp", text: "Direct Message", href: "https://wa.me/9230988298812" },
-  { icon: Mail, label: "Email", text: "Send Email", href: "mailto:meahsaanyousaf@gmail.com" },
-  { icon: GitBranch, label: "GitHub", text: "Code Projects", href: "https://github.com/Ahsaan-021" },
 ];
 
 export default function MentorPage() {
@@ -335,27 +328,6 @@ export default function MentorPage() {
         </div>
       </section>
 
-      {/* ===== CONTACT ===== */}
-      <section className="py-16 md:py-20" style={{ backgroundColor: "var(--color-surface-secondary)" }}>
-        <div className="mx-auto max-w-4xl px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-extrabold mb-3 tracking-tight">Let's Connect</h2>
-            <p style={{ color: "var(--color-text-secondary)" }}>Reach out on your preferred platform</p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {contactMethods.map((c) => (
-              <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center gap-3 p-6 rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:border-brand-500" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
-                <div className="p-3 rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)" }}>
-                  <c.icon className="h-6 w-6" style={{ color: "var(--color-brand-500)" }} />
-                </div>
-                <div className="text-sm font-bold">{c.label}</div>
-                <div className="text-xs text-center" style={{ color: "var(--color-brand-500)" }}>{c.text}</div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ===== CTA ===== */}
       <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
         <div className="relative overflow-hidden rounded-2xl p-10 md:p-16 text-center" style={{ backgroundColor: "var(--color-brand-600)" }}>
@@ -380,10 +352,10 @@ export default function MentorPage() {
                 Explore Courses
               </Link>
             </div>
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 mt-6 text-sm" style={{ color: "rgba(255,255,255,0.8)" }}>
-              <span className="inline-flex items-center gap-1.5"><Gauge className="h-4 w-4" /> 4+ Years Experience</span>
-              <span className="inline-flex items-center gap-1.5"><Users className="h-4 w-4" /> 75+ Students</span>
-              <span className="inline-flex items-center gap-1.5"><BookOpen className="h-4 w-4" /> Lifetime Access</span>
+            <div className="flex flex-wrap justify-center gap-x-8 gap-y-1 mt-6 text-sm" style={{ color: "rgba(255,255,255,0.9)" }}>
+              <span>4+ Years Experience</span>
+              <span>75+ Students</span>
+              <span>Lifetime Access</span>
             </div>
           </div>
         </div>
