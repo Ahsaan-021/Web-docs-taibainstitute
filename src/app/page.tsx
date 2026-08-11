@@ -1,206 +1,513 @@
-import Link from "next/link";
-import { Code2, Palette, Globe, BookOpen, ArrowRight, Monitor, Smartphone, Zap, Layers, Sparkles } from "lucide-react";
+"use client";
 
-const features = [
+import { useState } from "react";
+import Link from "next/link";
+import {
+  Code2, Palette, Globe, BookOpen, ArrowRight, Monitor, Smartphone, Zap, Sparkles,
+  Award, Users, MessageCircle, Rocket, Star, Check, ChevronDown, GraduationCap,
+  Wrench, ShoppingCart, Braces, Gauge, Layout,
+} from "lucide-react";
+
+const WORKSHOP_URL = "https://wa.me/9230988298812?text=Hi%2C%20I%20want%20to%20join%20the%20free%20workshop";
+
+const valueCards = [
   {
-    href: "/html",
-    title: "HTML Reference",
-    description: "Explore all essential HTML tags with usage explanations and live code examples.",
     icon: Code2,
-    badge: "from-blue-500 to-indigo-600",
-    iconColor: "text-blue-500 dark:text-blue-400",
-    hoverGlow: "group-hover:shadow-blue-500/20",
+    title: "Learn by Doing",
+    description: "Interactive code examples with instant live preview. Write code, see results immediately.",
   },
   {
-    href: "/css",
-    title: "CSS Reference",
-    description: "Learn CSS properties, selectors, flexbox, and more with interactive examples.",
-    icon: Palette,
-    badge: "from-purple-500 to-fuchsia-600",
-    iconColor: "text-purple-500 dark:text-purple-400",
-    hoverGlow: "group-hover:shadow-purple-500/20",
+    icon: GraduationCap,
+    title: "Expert Guidance",
+    description: "4+ years professional experience. Real-world techniques and industry best practices.",
   },
   {
-    href: "/wordpress",
-    title: "WordPress & Elementor",
-    description: "Step-by-step guide to building sites with WordPress and the Elementor page builder.",
-    icon: Globe,
-    badge: "from-emerald-500 to-teal-600",
-    iconColor: "text-emerald-500 dark:text-emerald-400",
-    hoverGlow: "group-hover:shadow-emerald-500/20",
+    icon: Wrench,
+    title: "Real Tools & Tech",
+    description: "HTML, CSS, WordPress, Elementor, Shopify. Technologies used by professionals worldwide.",
+  },
+  {
+    icon: Award,
+    title: "Career Ready",
+    description: "Portfolio-building projects. Job-ready skills. Professional development pathway.",
   },
 ];
 
-const highlights = [
-  { icon: Monitor, text: "Learn HTML structure & tags" },
-  { icon: Palette, text: "Style with CSS properties" },
-  { icon: Smartphone, text: "Build responsive layouts" },
-  { icon: Zap, text: "Live code previews" },
-  { icon: Globe, text: "WordPress + Elementor" },
-  { icon: Layers, text: "Step-by-step tutorials" },
+const techStack = [
+  { icon: Code2, label: "HTML5", sub: "Semantic Markup" },
+  { icon: Palette, label: "CSS3", sub: "Styling & Layout" },
+  { icon: Monitor, label: "Responsive", sub: "Mobile First" },
+  { icon: Globe, label: "WordPress", sub: "CMS Platform" },
+  { icon: Layout, label: "Elementor", sub: "Visual Builder" },
+  { icon: ShoppingCart, label: "Shopify", sub: "E-commerce" },
+  { icon: Braces, label: "JavaScript", sub: "Interactivity" },
+  { icon: Gauge, label: "Performance", sub: "Speed & SEO" },
+];
+
+const curriculum = [
+  {
+    icon: BookOpen,
+    badge: "Level 1",
+    title: "Foundation",
+    subtitle: "HTML & CSS Basics",
+    timeline: "4 Weeks",
+    bg: "color-mix(in srgb, var(--color-brand-500) 6%, var(--color-surface))",
+    badgeBg: "color-mix(in srgb, var(--color-brand-500) 14%, transparent)",
+    href: "/html",
+    modules: [
+      "Introduction to HTML",
+      "HTML Elements & Structure",
+      "Introduction to CSS",
+      "Styling & Layouts",
+    ],
+  },
+  {
+    icon: Rocket,
+    badge: "Level 2",
+    title: "Intermediate",
+    subtitle: "WordPress & Design",
+    timeline: "6 Weeks",
+    bg: "color-mix(in srgb, var(--color-accent-500) 6%, var(--color-surface))",
+    badgeBg: "color-mix(in srgb, var(--color-accent-500) 14%, transparent)",
+    href: "/wordpress",
+    modules: [
+      "WordPress Basics",
+      "Installing Themes",
+      "Elementor Page Builder",
+      "Responsive Layouts",
+      "WooCommerce Intro",
+    ],
+  },
+  {
+    icon: Star,
+    badge: "Level 3",
+    title: "Advanced",
+    subtitle: "Professional Development",
+    timeline: "4 Weeks",
+    bg: "color-mix(in srgb, var(--color-cta-500) 6%, var(--color-surface))",
+    badgeBg: "color-mix(in srgb, var(--color-cta-500) 14%, transparent)",
+    href: "/wordpress",
+    modules: [
+      "Advanced WordPress",
+      "Custom Plugins",
+      "Performance Optimization",
+      "Professional Workflow",
+    ],
+  },
+];
+
+const testimonials = [
+  {
+    name: "Ali Raza",
+    role: "Beginner → Web Developer",
+    quote: "This course changed my career! I learned exactly what I needed and now I'm building websites for clients.",
+  },
+  {
+    name: "Fatima Khan",
+    role: "Student",
+    quote: "The instructor explains everything so clearly. The live code examples made learning HTML and CSS actually fun.",
+  },
+  {
+    name: "Usman Tariq",
+    role: "Freelancer",
+    quote: "Elementor section alone was worth it. I built my first client website with WordPress after just a few weeks.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What level is this course suitable for?",
+    a: "This course is designed for complete beginners. No prior web development experience is needed.",
+  },
+  {
+    q: "How long will it take to complete?",
+    a: "Depending on your pace, most students complete the course in 8-10 weeks with 5-7 hours per week.",
+  },
+  {
+    q: "Do I get lifetime access?",
+    a: "Yes! Once enrolled, you have lifetime access to all course materials and future updates.",
+  },
+  {
+    q: "Can I interact with the instructor?",
+    a: "Absolutely! You have access to Q&A sessions, WhatsApp support, and 1-on-1 mentoring opportunities.",
+  },
+  {
+    q: "Is there a money-back guarantee?",
+    a: "Yes, we offer a 30-day money-back guarantee if you're not completely satisfied.",
+  },
+];
+
+const trustBadges = [
+  { icon: Award, text: "4+ Years Teaching Experience" },
+  { icon: Users, text: "75+ Satisfied Students Worldwide" },
+  { icon: Zap, text: "Real-world Projects & Mentorship" },
 ];
 
 export default function HomePage() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 md:py-16">
+    <div>
+      {/* ===== HERO ===== */}
+      <section className="relative overflow-hidden" style={{ backgroundColor: "var(--color-brand-600)" }}>
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-600 via-brand-500 to-accent-500" />
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.6) 1px, transparent 0)",
+            backgroundSize: "32px 32px",
+          }}
+        />
+        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full blur-3xl opacity-30" style={{ backgroundColor: "#00d4ff" }} />
+        <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full blur-3xl opacity-20" style={{ backgroundColor: "#ffffff" }} />
 
-      {/* Hero */}
-      <div className="relative text-center mb-20 md:mb-24">
-        <div className="absolute inset-0 -z-10 rounded-3xl overflow-hidden pointer-events-none">
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-500/10 via-transparent to-transparent" />
-          <div
-            className="absolute inset-0 opacity-40"
-            style={{
-              backgroundImage: "radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--color-brand-500) 25%, transparent) 1px, transparent 0)",
-              backgroundSize: "28px 28px",
-              maskImage: "radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 100%)",
-              WebkitMaskImage: "radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 100%)",
-            }}
-          />
-          <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-72 w-[38rem] rounded-full blur-3xl opacity-30" style={{ backgroundColor: "var(--color-brand-400)" }} />
-        </div>
-        <div className="relative">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-6 border shadow-sm" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)", color: "var(--color-brand-500)", borderColor: "color-mix(in srgb, var(--color-brand-500) 20%, transparent)" }}>
-            <Sparkles className="h-3 w-3" />
-            Interactive Learning Platform
-          </div>
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-4 leading-[1.1] tracking-tight" style={{ color: "var(--color-text-primary)" }}>
-            Web Development Reference
-          </h1>
-          <p className="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
-            A comprehensive, interactive reference for HTML tags, CSS properties, and WordPress
-            development with Elementor.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3 mt-8">
-            <Link href="/intro" className="inline-flex items-center gap-1.5 px-6 py-3 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-lg shadow-brand-500/30" style={{ backgroundColor: "var(--color-brand-500)" }}>
-              Start Learning <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link href="/html" className="inline-flex items-center gap-1.5 px-6 py-3 rounded-lg text-sm font-semibold transition-all hover:opacity-90 hover:-translate-y-0.5 border" style={{ color: "var(--color-text-secondary)", backgroundColor: "var(--color-surface)" }}>
-              Browse HTML Tags
-            </Link>
-          </div>
-        </div>
-      </div>
+        <div className="relative mx-auto max-w-7xl px-4 py-20 md:py-28 grid md:grid-cols-[3fr_2fr] gap-12 items-center">
+          <div className="text-center md:text-left">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6" style={{ backgroundColor: "rgba(255,255,255,0.15)", color: "#ffffff" }}>
+              <Sparkles className="h-3 w-3" />
+              Master Web Development
+            </div>
+            <h1 className="text-4xl md:text-6xl font-extrabold leading-[1.1] tracking-tight text-white mb-5">
+              Learn Web Development Like a Pro
+            </h1>
+            <p className="text-lg md:text-xl max-w-xl mx-auto md:mx-0 leading-relaxed" style={{ color: "rgba(255,255,255,0.9)" }}>
+              Industry-ready skills in HTML, CSS, WordPress & Modern Web Technologies
+            </p>
 
-      {/* What You'll Learn */}
-      <div className="mb-20">
-        <h2 className="text-2xl md:text-3xl font-bold text-center mb-3 tracking-tight">What You'll Learn</h2>
-        <p className="text-center mb-10" style={{ color: "var(--color-text-secondary)" }}>
-          Everything you need to go from beginner to confident developer
-        </p>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {highlights.map((item) => (
-            <div key={item.text} className="card-lift flex items-center gap-3 p-4 md:p-5 rounded-xl border" style={{ backgroundColor: "var(--color-surface)" }}>
-              <div className="shrink-0 p-2.5 rounded-lg shadow-sm" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)" }}>
-                <item.icon className="h-4 w-4" style={{ color: "var(--color-brand-500)" }} />
+            <div className="flex flex-wrap justify-center md:justify-start gap-2 mt-6">
+              {trustBadges.map((b) => (
+                <span key={b.text} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium" style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff" }}>
+                  <b.icon className="h-3 w-3" />
+                  {b.text}
+                </span>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-8">
+              <a
+                href={WORKSHOP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-6 py-3 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-xl shadow-cta-500/40"
+                style={{ backgroundColor: "var(--color-cta-500)" }}
+              >
+                Start Free Workshop <ArrowRight className="h-4 w-4" />
+              </a>
+              <Link
+                href="/intro"
+                className="inline-flex items-center gap-1.5 px-6 py-3 rounded-lg text-sm font-semibold text-white border-2 transition-all hover:bg-white hover:text-brand-600"
+                style={{ borderColor: "rgba(255,255,255,0.6)" }}
+              >
+                View Curriculum
+              </Link>
+            </div>
+          </div>
+
+          {/* Floating tech icons visual */}
+          <div className="hidden md:flex relative h-80 items-center justify-center">
+            <div className="absolute h-56 w-56 rounded-full bg-white/10 backdrop-blur-sm border border-white/20" />
+            <div className="animate-float absolute p-5 rounded-2xl bg-white shadow-2xl" style={{ top: "8%", left: "6%" }}>
+              <Code2 className="h-9 w-9" style={{ color: "var(--color-brand-500)" }} />
+            </div>
+            <div className="animate-float-delay absolute p-5 rounded-2xl bg-white shadow-2xl" style={{ top: "16%", right: "8%" }}>
+              <Palette className="h-9 w-9" style={{ color: "var(--color-accent-600)" }} />
+            </div>
+            <div className="animate-float absolute p-5 rounded-2xl bg-white shadow-2xl" style={{ bottom: "10%", left: "14%" }}>
+              <Globe className="h-9 w-9" style={{ color: "var(--color-cta-500)" }} />
+            </div>
+            <div className="animate-float-delay absolute p-5 rounded-2xl bg-white shadow-2xl" style={{ bottom: "6%", right: "18%" }}>
+              <Smartphone className="h-9 w-9" style={{ color: "var(--color-brand-500)" }} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== VALUE CARDS ===== */}
+      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {valueCards.map((card) => (
+            <div key={card.title} className="card-lift p-7 rounded-xl border" style={{ backgroundColor: "var(--color-surface)" }}>
+              <div className="inline-flex p-3 rounded-xl mb-5 shadow-md shadow-brand-500/15" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)" }}>
+                <card.icon className="h-6 w-6" style={{ color: "var(--color-brand-500)" }} />
               </div>
-              <span className="text-sm font-medium">{item.text}</span>
+              <h3 className="text-lg font-bold mb-2 tracking-tight">{card.title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>{card.description}</p>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* Image Banner */}
-      <div className="mb-20 rounded-2xl overflow-hidden relative shadow-xl shadow-brand-500/5" style={{ backgroundColor: "var(--color-surface-secondary)" }}>
-        <div className="grid md:grid-cols-2">
-          <div className="p-8 md:p-12 flex flex-col justify-center">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium mb-4 w-fit" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)", color: "var(--color-brand-500)" }}>
-              <Zap className="h-3 w-3" />
-              Interactive Examples
-            </span>
-            <h2 className="text-2xl md:text-3xl font-bold mb-3 tracking-tight">Learn by Doing</h2>
-            <p className="mb-5 leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
-              Every code example comes with a live "Try it Yourself" editor. Write code, run it, and see the result instantly — no setup required.
+      {/* ===== TECH STACK ===== */}
+      <section className="py-16 md:py-20" style={{ backgroundColor: "var(--color-surface-secondary)" }}>
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl md:text-4xl font-extrabold mb-3 tracking-tight">Master These Technologies</h2>
+            <p className="max-w-xl mx-auto" style={{ color: "var(--color-text-secondary)" }}>
+              Industry-standard tools used by professional developers
             </p>
-            <Link href="/html" className="inline-flex items-center gap-1.5 text-sm font-semibold group w-fit" style={{ color: "var(--color-brand-500)" }}>
-              Try an example <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </Link>
           </div>
-          <div className="hidden md:block relative min-h-[260px]">
-            <img
-              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=900&auto=format&fit=crop"
-              alt="Developer writing code on a laptop"
-              className="absolute inset-0 w-full h-full object-cover"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-tr from-brand-500/25 via-brand-500/5 to-transparent" />
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
+            {techStack.map((tech) => (
+              <div key={tech.label} className="group flex flex-col items-center gap-2 p-6 rounded-xl border transition-all duration-300 hover:-translate-y-1" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
+                <div className="p-3 rounded-xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-3" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)" }}>
+                  <tech.icon className="h-8 w-8" style={{ color: "var(--color-brand-500)" }} />
+                </div>
+                <div className="text-sm font-bold">{tech.label}</div>
+                <div className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{tech.sub}</div>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
-        {features.map((feature) => (
-          <Link
-            key={feature.href}
-            href={feature.href}
-            className="group card-lift relative overflow-hidden rounded-2xl border p-7"
-            style={{ backgroundColor: "var(--color-surface)" }}
-          >
-            <div className="relative">
-              <div className={`inline-flex p-3 rounded-xl mb-5 bg-gradient-to-br ${feature.badge} shadow-lg ${feature.hoverGlow} transition-transform duration-200 group-hover:scale-110`}>
-                <feature.icon className="h-6 w-6 text-white" />
-              </div>
-              <h2 className="text-xl font-bold mb-2 tracking-tight">{feature.title}</h2>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>{feature.description}</p>
-              <div className="flex items-center gap-1.5 mt-4 text-sm font-semibold" style={{ color: "var(--color-brand-500)" }}>
-                Explore <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-              </div>
-            </div>
-          </Link>
-        ))}
-      </div>
-
-      {/* Image Banner 2 */}
-      <div className="mb-20 rounded-2xl overflow-hidden relative shadow-xl shadow-emerald-500/5" style={{ backgroundColor: "var(--color-surface-secondary)" }}>
-        <div className="grid md:grid-cols-2">
-          <div className="hidden md:block relative min-h-[260px]">
-            <img
-              src="https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=900&auto=format&fit=crop"
-              alt="Web design workspace with laptop and tools"
-              className="absolute inset-0 w-full h-full object-cover"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-tl from-emerald-500/25 via-emerald-500/5 to-transparent" />
-          </div>
-          <div className="p-8 md:p-12 flex flex-col justify-center">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium mb-4 w-fit" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)", color: "var(--color-brand-500)" }}>
-              <Globe className="h-3 w-3" />
-              WordPress + Elementor
-            </span>
-            <h2 className="text-2xl md:text-3xl font-bold mb-3 tracking-tight">Built with WordPress & Elementor</h2>
-            <p className="mb-5 leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
-              Our WordPress section covers real-world workflow — from installing the Astra theme to building complete pages with Elementor, custom post types, WooCommerce, and responsive design.
-            </p>
-            <Link href="/wordpress" className="inline-flex items-center gap-1.5 text-sm font-semibold group w-fit" style={{ color: "var(--color-brand-500)" }}>
-              Explore WordPress <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* CTA */}
-      <div className="relative overflow-hidden rounded-2xl border p-10 md:p-14 text-center" style={{ borderColor: "color-mix(in srgb, var(--color-brand-500) 15%, var(--color-border))" }}>
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-500/10 via-transparent to-brand-600/10" />
-        <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full blur-3xl opacity-25 pointer-events-none" style={{ backgroundColor: "var(--color-brand-400)" }} />
-        <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full blur-3xl opacity-20 pointer-events-none" style={{ backgroundColor: "var(--color-brand-500)" }} />
-        <div className="relative">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 tracking-tight">Ready to Start?</h2>
-          <p className="max-w-xl mx-auto leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
-            Browse through detailed documentation, try code examples live, and explore
-            WordPress/Elementor workflows — all in one place.
+      {/* ===== CURRICULUM ===== */}
+      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+        <div className="text-center mb-12">
+          <h2 className="text-2xl md:text-4xl font-extrabold mb-3 tracking-tight">Your Learning Path</h2>
+          <p className="max-w-xl mx-auto" style={{ color: "var(--color-text-secondary)" }}>
+            Structured journey from beginner to professional
           </p>
-          <div className="flex flex-wrap justify-center gap-3 mt-7">
-            <Link href="/html" className="inline-flex items-center gap-1.5 px-6 py-3 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-lg shadow-brand-500/30" style={{ backgroundColor: "var(--color-brand-500)" }}>
-              Get Started with HTML <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-            <Link href="/intro" className="inline-flex items-center gap-1.5 px-6 py-3 rounded-lg text-sm font-semibold transition-all hover:opacity-90 border" style={{ color: "var(--color-brand-500)", backgroundColor: "color-mix(in srgb, var(--color-brand-500) 8%, transparent)", borderColor: "color-mix(in srgb, var(--color-brand-500) 20%, transparent)" }}>
-              <BookOpen className="h-3.5 w-3.5" />
-              Read the Intro
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {curriculum.map((level) => (
+            <div key={level.title} className="card-lift flex flex-col p-8 rounded-xl border" style={{ backgroundColor: level.bg }}>
+              <div className="flex items-center justify-between mb-6">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold" style={{ backgroundColor: level.badgeBg, color: "var(--color-text-primary)" }}>
+                  {level.badge}
+                </span>
+                <span className="text-xs font-medium" style={{ color: "var(--color-text-tertiary)" }}>{level.timeline}</span>
+              </div>
+              <div className="inline-flex p-3 rounded-xl mb-4 w-fit shadow-md" style={{ backgroundColor: "var(--color-surface)" }}>
+                <level.icon className="h-6 w-6" style={{ color: "var(--color-brand-500)" }} />
+              </div>
+              <h3 className="text-xl font-bold tracking-tight mb-1">{level.title}</h3>
+              <p className="text-sm mb-6" style={{ color: "var(--color-text-secondary)" }}>{level.subtitle}</p>
+              <div className="flex flex-col gap-2.5 mb-8 flex-1">
+                {level.modules.map((m) => (
+                  <div key={m} className="flex items-center gap-2.5 text-sm">
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full shrink-0" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 15%, transparent)" }}>
+                      <Check className="h-3 w-3" style={{ color: "var(--color-brand-500)" }} />
+                    </span>
+                    {m}
+                  </div>
+                ))}
+              </div>
+              <Link href={level.href} className="inline-flex items-center gap-1.5 text-sm font-bold group w-fit" style={{ color: "var(--color-brand-500)" }}>
+                Explore <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== LEARNING METHOD ===== */}
+      <section className="py-16 md:py-20" style={{ backgroundColor: "var(--color-surface-secondary)" }}>
+        <div className="mx-auto max-w-7xl px-4 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h2 className="text-2xl md:text-4xl font-extrabold mb-3 tracking-tight">How You'll Learn</h2>
+            <p className="mb-6 leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
+              Every concept comes with live code examples. You'll write code and see results instantly.
+              No setup required, start coding immediately.
+            </p>
+            <ul className="space-y-3 mb-8">
+              {["Interactive code editor", "Live preview", "Immediate feedback", "Hands-on projects"].map((item) => (
+                <li key={item} className="flex items-center gap-3 text-sm font-medium">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full shrink-0" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 15%, transparent)" }}>
+                    <Check className="h-3.5 w-3.5" style={{ color: "var(--color-brand-500)" }} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <Link href="/html" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 shadow-lg shadow-brand-500/25" style={{ backgroundColor: "var(--color-brand-500)" }}>
+              Try an Example <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
+          <div className="relative rounded-xl overflow-hidden shadow-xl min-h-[260px]">
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1000&auto=format&fit=crop"
+              alt="Developer writing code"
+              className="absolute inset-0 w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-tr from-brand-600/30 via-transparent to-transparent" />
+          </div>
         </div>
-      </div>
+      </section>
+
+      {/* ===== INSTRUCTOR PREVIEW ===== */}
+      <section className="mx-auto max-w-4xl px-4 py-16 md:py-20 text-center">
+        <h2 className="text-2xl md:text-4xl font-extrabold mb-3 tracking-tight">Your Instructor</h2>
+        <p className="mb-10" style={{ color: "var(--color-text-secondary)" }}>
+          Learn from a professional with real-world experience
+        </p>
+        <div className="card-lift rounded-2xl border p-8 md:p-12" style={{ backgroundColor: "var(--color-surface)" }}>
+          <div className="relative inline-block mb-6">
+            <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-brand-400 to-accent-500 opacity-40 blur-md" />
+            <img
+              src="https://res.cloudinary.com/akvujdr3/image/upload/v1785224163/mentor_xwwhtf.png"
+              alt="Ahsaan Yousaf"
+              className="relative w-32 h-32 rounded-full object-cover border-4 shadow-xl"
+              style={{ borderColor: "var(--color-surface)" }}
+            />
+          </div>
+          <h3 className="text-2xl md:text-3xl font-extrabold mb-1 tracking-tight">Ahsaan Yousaf</h3>
+          <p className="text-base font-medium mb-5" style={{ color: "var(--color-brand-500)" }}>Web Developer & Technical Instructor</p>
+          <p className="max-w-2xl mx-auto leading-relaxed mb-8" style={{ color: "var(--color-text-secondary)" }}>
+            With over 4 years of hands-on experience in web development and 75+ satisfied students worldwide,
+            I bring real-world expertise to every lesson. From HTML and CSS to WordPress and Elementor,
+            my goal is to make web development accessible and practical for everyone.
+          </p>
+          <div className="grid grid-cols-3 gap-4 max-w-lg mx-auto mb-8">
+            {[
+              { icon: Award, value: "4+", label: "Years Experience" },
+              { icon: Users, value: "75+", label: "Students" },
+              { icon: Globe, value: "World", label: "Global Reach" },
+            ].map((s) => (
+              <div key={s.label} className="p-4 rounded-xl border" style={{ backgroundColor: "var(--color-surface-secondary)" }}>
+                <s.icon className="h-5 w-5 mx-auto mb-1.5" style={{ color: "var(--color-brand-500)" }} />
+                <div className="text-xl font-extrabold tracking-tight">{s.value}</div>
+                <div className="text-xs" style={{ color: "var(--color-text-secondary)" }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+          <Link href="/mentor" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 shadow-lg shadow-brand-500/25" style={{ backgroundColor: "var(--color-brand-500)" }}>
+            Meet Your Instructor <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
+      {/* ===== TESTIMONIALS ===== */}
+      <section className="py-16 md:py-20" style={{ backgroundColor: "var(--color-surface-secondary)" }}>
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl md:text-4xl font-extrabold mb-3 tracking-tight">What Students Say</h2>
+            <p className="max-w-xl mx-auto" style={{ color: "var(--color-text-secondary)" }}>
+              Success stories from our learners
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((t) => (
+              <div key={t.name} className="card-lift p-7 rounded-xl border" style={{ backgroundColor: "var(--color-surface)" }}>
+                <div className="flex items-center gap-1 mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <p className="text-sm italic leading-relaxed mb-6" style={{ color: "var(--color-text-secondary)" }}>
+                  "{t.quote}"
+                </p>
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white text-sm font-bold">
+                    {t.name.charAt(0)}
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold">{t.name}</div>
+                    <div className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{t.role}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== FREE WORKSHOP ===== */}
+      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+        <div className="relative overflow-hidden rounded-2xl p-8 md:p-14 text-center" style={{ backgroundColor: "var(--color-brand-600)" }}>
+          <div className="absolute inset-0 bg-gradient-to-r from-brand-600 to-accent-500" />
+          <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full blur-3xl opacity-25" style={{ backgroundColor: "#ffffff" }} />
+          <div className="relative">
+            <h2 className="text-2xl md:text-4xl font-extrabold text-white mb-4 tracking-tight">Join Our Free Workshop</h2>
+            <p className="max-w-xl mx-auto mb-8" style={{ color: "rgba(255,255,255,0.9)" }}>
+              Get access to a free HTML & CSS fundamentals course. Learn directly from an industry professional.
+            </p>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-8">
+              {["Free lifetime access to course materials", "Live Q&A sessions with instructor", "Interactive code examples", "Certificate upon completion"].map((b) => (
+                <span key={b} className="inline-flex items-center gap-1.5 text-sm font-medium text-white">
+                  <Check className="h-4 w-4" />
+                  {b}
+                </span>
+              ))}
+            </div>
+            <a
+              href={WORKSHOP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-xl shadow-cta-500/40"
+              style={{ backgroundColor: "var(--color-cta-500)" }}
+            >
+              Register for Free Workshop <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== FAQ ===== */}
+      <section className="pb-16 md:pb-20">
+        <div className="mx-auto max-w-3xl px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl md:text-4xl font-extrabold mb-3 tracking-tight">Frequently Asked Questions</h2>
+          </div>
+          <div className="space-y-3">
+            {faqs.map((faq, i) => (
+              <div key={faq.q} className="rounded-xl border overflow-hidden" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
+                <button
+                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                  className="w-full flex items-center justify-between gap-4 p-5 text-left"
+                >
+                  <span className="text-sm font-bold">{faq.q}</span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${openFaq === i ? "rotate-180" : ""}`}
+                    style={{ color: "var(--color-brand-500)" }}
+                  />
+                </button>
+                {openFaq === i && (
+                  <div className="px-5 pb-5 animate-fade-in text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
+                    {faq.a}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== FINAL CTA ===== */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 md:pb-24">
+        <div className="relative overflow-hidden rounded-2xl border p-10 md:p-16 text-center" style={{ backgroundColor: "var(--color-surface-secondary)" }}>
+          <div className="absolute inset-0 bg-gradient-to-br from-brand-500/10 via-transparent to-accent-500/10" />
+          <div className="relative">
+            <h2 className="text-2xl md:text-4xl font-extrabold mb-4 tracking-tight">Ready to Start Your Web Development Journey?</h2>
+            <p className="max-w-xl mx-auto mb-8" style={{ color: "var(--color-text-secondary)" }}>
+              Join hundreds of students who've successfully learned with us
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 mb-6">
+              <a
+                href={WORKSHOP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-xl shadow-cta-500/30"
+                style={{ backgroundColor: "var(--color-cta-500)" }}
+              >
+                Enroll Now & Get Started <ArrowRight className="h-4 w-4" />
+              </a>
+              <Link
+                href="/intro"
+                className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold transition-all hover:opacity-90 border-2"
+                style={{ borderColor: "var(--color-brand-500)", color: "var(--color-brand-500)" }}
+              >
+                Browse All Courses
+              </Link>
+            </div>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm" style={{ color: "var(--color-text-tertiary)" }}>
+              <span>Money-back guarantee</span>
+              <span>Lifetime access</span>
+              <span>Free updates</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
