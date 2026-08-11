@@ -225,9 +225,6 @@ export default function HomePage() {
                 {current.name}
               </span>
             </div>
-            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 text-xs font-semibold text-white bg-white/15 px-3 py-1.5 rounded-full whitespace-nowrap">
-              HTML → CSS → WordPress → Elementor → JS
-            </div>
           </div>
         </div>
       </section>
