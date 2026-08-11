@@ -14,7 +14,16 @@ interface SiteContext {
   html: string;
   css: string;
   wordpress: string;
+  intro: string;
 }
+
+const STORAGE_KEY = 'webdocs-chat-history';
+
+const INTRO_CONTENT = `INTRO TO WEB DEVELOPMENT (from the site's intro page):
+- What is a Website?: A website is a collection of web pages hosted on a server and accessed via the internet. Each page is a document written in HTML with text, images, videos and links. Websites have domain names (like google.com) and are stored on web servers that deliver pages to your browser.
+- How the Web Works: You type a URL -> DNS finds the server's IP address -> browser requests the page -> server sends HTML, CSS and files -> browser renders them into a visual page. This client-server model is the foundation of the internet.
+- HTML, CSS & WordPress: HTML provides structure and content. CSS controls how it looks (colors, layout, fonts). WordPress lets you build websites visually without code, using themes and drag-and-drop builders like Elementor. Most modern sites use a combination of all three.
+- Getting Started: Learn basic HTML tags, then add CSS to style pages. Once comfortable, explore WordPress to build complete sites faster.`;
 
 export function CourseAgentWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,6 +40,40 @@ export function CourseAgentWidget() {
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          const valid = parsed.filter(
+            (m: Message) =>
+              m &&
+              (m.role === 'user' || m.role === 'assistant') &&
+              typeof m.content === 'string' &&
+              m.content.trim().length > 0
+          );
+          setMessages(valid);
+        }
+      }
+    } catch {
+      // ignore corrupted history
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      const toSave = messages.filter((m) => m.content && m.content.trim().length > 0);
+      if (toSave.length > 0) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
   }, [messages]);
 
   useEffect(() => {
@@ -65,10 +108,10 @@ export function CourseAgentWidget() {
       const res = await fetch('/api/site-content');
       if (res.ok) {
         const data = await res.json();
-        const htmlStr = data.htmlTags?.map((t: any) => `# ${t.name}\n${t.description}\nCategory: ${t.category || 'General'}`).join('\n\n') || '';
-        const cssStr = data.cssTopics?.map((t: any) => `# ${t.title}\n${t.description}\nCategory: ${t.category || 'General'}`).join('\n\n') || '';
-        const wpStr = data.wpTopics?.map((t: any) => `# ${t.title}\n${t.description}\nCategory: ${t.category || 'General'}`).join('\n\n') || '';
-        setSiteContext({ html: htmlStr, css: cssStr, wordpress: wpStr });
+        const htmlStr = data.htmlTags?.map((t: any) => `# ${t.name}\n${t.description}\n${t.codeExample ? `Example:\n${t.codeExample}` : ''}\nCategory: ${t.category || 'General'}`).join('\n\n') || '';
+        const cssStr = data.cssTopics?.map((t: any) => `# ${t.title}\n${t.description}\n${t.codeExample ? `Example:\n${t.codeExample}` : ''}\nCategory: ${t.category || 'General'}`).join('\n\n') || '';
+        const wpStr = data.wpTopics?.map((t: any) => `# ${t.title}\n${t.description}\n${t.week ? `Week: ${t.week}` : ''}\nCategory: ${t.category || 'General'}`).join('\n\n') || '';
+        setSiteContext({ html: htmlStr, css: cssStr, wordpress: wpStr, intro: INTRO_CONTENT });
       }
     } catch (e) {
       console.error('Failed to load site context:', e);
@@ -149,6 +192,9 @@ export function CourseAgentWidget() {
   const clearChat = () => {
     setMessages([]);
     setSiteContext(null);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {}
     fetchSiteContext();
   };
 
