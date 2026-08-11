@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { BookOpen, ArrowUp, User, MessageCircle, Mail } from "lucide-react";
 
-const WORKSHOP_URL = "https://wa.me/9230988298812?text=Hi%2C%20I%20want%20to%20join%20the%20free%20workshop";
+const EMAIL = "meahsaanyousaf@gmail.com";
+const WHATSAPP_URL = "https://wa.me/9230988298812";
 
 export function Footer() {
   return (
@@ -54,11 +55,11 @@ export function Footer() {
                 <User className="h-4 w-4" style={{ color: "#7d9dff" }} />
                 Your Mentor
               </Link>
-              <a href={WORKSHOP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-sm w-fit transition-colors hover:text-white" style={{ color: "#cbd5e0" }}>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-sm w-fit transition-colors hover:text-white" style={{ color: "#cbd5e0" }}>
                 <MessageCircle className="h-4 w-4" style={{ color: "#7d9dff" }} />
-                Join Free Workshop
+                Contact on WhatsApp
               </a>
-              <a href="mailto:ahsaanyousaf.dev@gmail.com" className="inline-flex items-center gap-2.5 text-sm w-fit transition-colors hover:text-white" style={{ color: "#cbd5e0" }}>
+              <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2.5 text-sm w-fit transition-colors hover:text-white" style={{ color: "#cbd5e0" }}>
                 <Mail className="h-4 w-4" style={{ color: "#7d9dff" }} />
                 Email Me
               </a>
@@ -79,7 +80,7 @@ export function Footer() {
             &copy; {new Date().getFullYear()} WebDocs. Built for learning and reference.
           </div>
           <div className="text-sm" style={{ color: "#a0aec0" }}>
-            Instructor-led · Interactive · Career-ready
+            Developed by <span style={{ color: "#7d9dff" }}>Ahsaan Yousaf</span>
           </div>
         </div>
       </div>

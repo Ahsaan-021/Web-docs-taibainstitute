@@ -1,14 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Code2, Palette, Globe, BookOpen, ArrowRight, Monitor, Smartphone, Zap, Sparkles,
-  Award, Users, MessageCircle, Rocket, Star, Check, ChevronDown, GraduationCap,
-  Wrench, ShoppingCart, Braces, Gauge, Layout,
+  Code2, Globe, BookOpen, ArrowRight, Monitor, Zap, Sparkles,
+  Award, Users, Star, Check, ChevronDown, GraduationCap,
+  Wrench, Rocket, Layout,
 } from "lucide-react";
 
-const WORKSHOP_URL = "https://wa.me/9230988298812?text=Hi%2C%20I%20want%20to%20join%20the%20free%20workshop";
+const rotatingLogos = [
+  { name: "HTML", color: "#E34F26", src: "https://cdn.simpleicons.org/html5/E34F26" },
+  { name: "CSS", color: "#1572B6", src: "https://cdn.simpleicons.org/css3/1572B6" },
+  { name: "WordPress", color: "#21759B", src: "https://cdn.simpleicons.org/wordpress/21759B" },
+];
 
 const valueCards = [
   {
@@ -24,7 +28,7 @@ const valueCards = [
   {
     icon: Wrench,
     title: "Real Tools & Tech",
-    description: "HTML, CSS, WordPress, Elementor, Shopify. Technologies used by professionals worldwide.",
+    description: "HTML, CSS, WordPress and Elementor. Technologies used by professionals worldwide.",
   },
   {
     icon: Award,
@@ -33,15 +37,14 @@ const valueCards = [
   },
 ];
 
-const techStack = [
-  { icon: Code2, label: "HTML5", sub: "Semantic Markup" },
-  { icon: Palette, label: "CSS3", sub: "Styling & Layout" },
-  { icon: Monitor, label: "Responsive", sub: "Mobile First" },
-  { icon: Globe, label: "WordPress", sub: "CMS Platform" },
-  { icon: Layout, label: "Elementor", sub: "Visual Builder" },
-  { icon: ShoppingCart, label: "Shopify", sub: "E-commerce" },
-  { icon: Braces, label: "JavaScript", sub: "Interactivity" },
-  { icon: Gauge, label: "Performance", sub: "Speed & SEO" },
+const languages = [
+  { name: "HTML5", sub: "Semantic Markup", src: "https://cdn.simpleicons.org/html5/E34F26", color: "#E34F26" },
+  { name: "CSS3", sub: "Styling & Layout", src: "https://cdn.simpleicons.org/css3/1572B6", color: "#1572B6" },
+];
+
+const cmsList = [
+  { name: "WordPress", sub: "CMS Platform", src: "https://cdn.simpleicons.org/wordpress/21759B", color: "#21759B" },
+  { name: "Elementor", sub: "Visual Builder", src: "https://cdn.simpleicons.org/elementor/92003B", color: "#92003B" },
 ];
 
 const curriculum = [
@@ -110,7 +113,7 @@ const testimonials = [
   {
     name: "Usman Tariq",
     role: "Freelancer",
-    quote: "Elementor section alone was worth it. I built my first client website with WordPress after just a few weeks.",
+    quote: "The Elementor section alone was worth it. I built my first client website with WordPress after just a few weeks.",
   },
 ];
 
@@ -145,6 +148,16 @@ const trustBadges = [
 
 export default function HomePage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [logoIndex, setLogoIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setLogoIndex((i) => (i + 1) % rotatingLogos.length);
+    }, 2500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const current = rotatingLogos[logoIndex];
 
   return (
     <div>
@@ -184,17 +197,15 @@ export default function HomePage() {
             </div>
 
             <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-8">
-              <a
-                href={WORKSHOP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/intro"
                 className="inline-flex items-center gap-1.5 px-6 py-3 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-xl shadow-cta-500/40"
                 style={{ backgroundColor: "var(--color-cta-500)" }}
               >
-                Start Free Workshop <ArrowRight className="h-4 w-4" />
-              </a>
+                Start Learning <ArrowRight className="h-4 w-4" />
+              </Link>
               <Link
-                href="/intro"
+                href="/html"
                 className="inline-flex items-center gap-1.5 px-6 py-3 rounded-lg text-sm font-semibold text-white border-2 transition-all hover:bg-white hover:text-brand-600"
                 style={{ borderColor: "rgba(255,255,255,0.6)" }}
               >
@@ -203,20 +214,20 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Floating tech icons visual */}
+          {/* Rotating official logo circle */}
           <div className="hidden md:flex relative h-80 items-center justify-center">
-            <div className="absolute h-56 w-56 rounded-full bg-white/10 backdrop-blur-sm border border-white/20" />
-            <div className="animate-float absolute p-5 rounded-2xl bg-white shadow-2xl" style={{ top: "8%", left: "6%" }}>
-              <Code2 className="h-9 w-9" style={{ color: "var(--color-brand-500)" }} />
+            <div className="absolute h-64 w-64 rounded-full bg-white/10 backdrop-blur-sm border border-white/20" />
+            <div
+              key={logoIndex}
+              className="animate-fade-in absolute h-44 w-44 rounded-full bg-white shadow-2xl flex flex-col items-center justify-center gap-3"
+            >
+              <img src={current.src} alt={current.name} className="h-20 w-20" loading="lazy" />
+              <span className="text-sm font-extrabold tracking-wide" style={{ color: current.color }}>
+                {current.name}
+              </span>
             </div>
-            <div className="animate-float-delay absolute p-5 rounded-2xl bg-white shadow-2xl" style={{ top: "16%", right: "8%" }}>
-              <Palette className="h-9 w-9" style={{ color: "var(--color-accent-600)" }} />
-            </div>
-            <div className="animate-float absolute p-5 rounded-2xl bg-white shadow-2xl" style={{ bottom: "10%", left: "14%" }}>
-              <Globe className="h-9 w-9" style={{ color: "var(--color-cta-500)" }} />
-            </div>
-            <div className="animate-float-delay absolute p-5 rounded-2xl bg-white shadow-2xl" style={{ bottom: "6%", right: "18%" }}>
-              <Smartphone className="h-9 w-9" style={{ color: "var(--color-brand-500)" }} />
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 text-xs font-semibold text-white bg-white/15 px-3 py-1.5 rounded-full">
+              HTML → CSS → WordPress
             </div>
           </div>
         </div>
@@ -246,16 +257,47 @@ export default function HomePage() {
               Industry-standard tools used by professional developers
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            {techStack.map((tech) => (
-              <div key={tech.label} className="group flex flex-col items-center gap-2 p-6 rounded-xl border transition-all duration-300 hover:-translate-y-1" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
-                <div className="p-3 rounded-xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-3" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)" }}>
-                  <tech.icon className="h-8 w-8" style={{ color: "var(--color-brand-500)" }} />
-                </div>
-                <div className="text-sm font-bold">{tech.label}</div>
-                <div className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{tech.sub}</div>
+
+          <div className="max-w-4xl mx-auto space-y-10">
+            <div>
+              <div className="flex items-center gap-2 mb-5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)", color: "var(--color-brand-600)" }}>
+                  <Code2 className="h-3 w-3" />
+                  Languages
+                </span>
               </div>
-            ))}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                {languages.map((tech) => (
+                  <div key={tech.name} className="group flex flex-col items-center gap-2 p-6 rounded-xl border transition-all duration-300 hover:-translate-y-1" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
+                    <div className="p-3 rounded-xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-3" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)" }}>
+                      <img src={tech.src} alt={tech.name} className="h-8 w-8" loading="lazy" />
+                    </div>
+                    <div className="text-sm font-bold">{tech.name}</div>
+                    <div className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{tech.sub}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center gap-2 mb-5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold" style={{ backgroundColor: "color-mix(in srgb, var(--color-accent-500) 12%, transparent)", color: "var(--color-accent-600)" }}>
+                  <Globe className="h-3 w-3" />
+                  CMS
+                </span>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                {cmsList.map((tech) => (
+                  <div key={tech.name} className="group flex flex-col items-center gap-2 p-6 rounded-xl border transition-all duration-300 hover:-translate-y-1" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
+                    <div className="p-3 rounded-xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-3" style={{ backgroundColor: "color-mix(in srgb, var(--color-accent-500) 10%, transparent)" }}>
+                      <img src={tech.src} alt={tech.name} className="h-8 w-8" loading="lazy" />
+                    </div>
+                    <div className="text-sm font-bold">{tech.name}</div>
+                    <div className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{tech.sub}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -412,39 +454,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ===== FREE WORKSHOP ===== */}
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
-        <div className="relative overflow-hidden rounded-2xl p-8 md:p-14 text-center" style={{ backgroundColor: "var(--color-brand-600)" }}>
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-600 to-accent-500" />
-          <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full blur-3xl opacity-25" style={{ backgroundColor: "#ffffff" }} />
-          <div className="relative">
-            <h2 className="text-2xl md:text-4xl font-extrabold text-white mb-4 tracking-tight">Join Our Free Workshop</h2>
-            <p className="max-w-xl mx-auto mb-8" style={{ color: "rgba(255,255,255,0.9)" }}>
-              Get access to a free HTML & CSS fundamentals course. Learn directly from an industry professional.
-            </p>
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-8">
-              {["Free lifetime access to course materials", "Live Q&A sessions with instructor", "Interactive code examples", "Certificate upon completion"].map((b) => (
-                <span key={b} className="inline-flex items-center gap-1.5 text-sm font-medium text-white">
-                  <Check className="h-4 w-4" />
-                  {b}
-                </span>
-              ))}
-            </div>
-            <a
-              href={WORKSHOP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-xl shadow-cta-500/40"
-              style={{ backgroundColor: "var(--color-cta-500)" }}
-            >
-              Register for Free Workshop <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-        </div>
-      </section>
-
       {/* ===== FAQ ===== */}
-      <section className="pb-16 md:pb-20">
+      <section className="py-16 md:py-20">
         <div className="mx-auto max-w-3xl px-4">
           <div className="text-center mb-12">
             <h2 className="text-2xl md:text-4xl font-extrabold mb-3 tracking-tight">Frequently Asked Questions</h2>
@@ -483,17 +494,15 @@ export default function HomePage() {
               Join hundreds of students who've successfully learned with us
             </p>
             <div className="flex flex-wrap justify-center gap-3 mb-6">
-              <a
-                href={WORKSHOP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/intro"
                 className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-xl shadow-cta-500/30"
                 style={{ backgroundColor: "var(--color-cta-500)" }}
               >
-                Enroll Now & Get Started <ArrowRight className="h-4 w-4" />
-              </a>
+                Get Started Now <ArrowRight className="h-4 w-4" />
+              </Link>
               <Link
-                href="/intro"
+                href="/html"
                 className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold transition-all hover:opacity-90 border-2"
                 style={{ borderColor: "var(--color-brand-500)", color: "var(--color-brand-500)" }}
               >
@@ -501,9 +510,9 @@ export default function HomePage() {
               </Link>
             </div>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm" style={{ color: "var(--color-text-tertiary)" }}>
-              <span>Money-back guarantee</span>
               <span>Lifetime access</span>
               <span>Free updates</span>
+              <span>Practical projects</span>
             </div>
           </div>
         </div>

@@ -1,11 +1,20 @@
 import {
   BookOpen, Users, Globe, Award, Sparkles, Code2, Layout, ShoppingCart, Palette,
-  Target, Lightbulb, Briefcase, Clock, MessageCircle, Video, Mail, Contact,
+  Target, Lightbulb, Briefcase, MessageCircle, Mail, Contact,
   Star, Check, ArrowRight, Quote, Gauge, GitBranch,
 } from "lucide-react";
 import Link from "next/link";
 
-const WORKSHOP_URL = "https://wa.me/9230988298812?text=Hi%2C%20I%20want%20to%20book%20a%20consultation";
+const WHATSAPP_URL = "https://wa.me/9230988298812";
+
+const marqueeLogos = [
+  { name: "HTML", src: "https://cdn.simpleicons.org/html5/E34F26", color: "#E34F26" },
+  { name: "CSS", src: "https://cdn.simpleicons.org/css3/1572B6", color: "#1572B6" },
+  { name: "WordPress", src: "https://cdn.simpleicons.org/wordpress/21759B", color: "#21759B" },
+  { name: "Shopify", src: "https://cdn.simpleicons.org/shopify/7AB55C", color: "#7AB55C" },
+  { name: "Framer", src: "https://cdn.simpleicons.org/framer/0055FF", color: "#0055FF" },
+  { name: "Webflow", src: "https://cdn.simpleicons.org/webflow/4353FF", color: "#4353FF" },
+];
 
 const stats = [
   { icon: Award, value: "4+", label: "Years Experience" },
@@ -96,37 +105,10 @@ const successStories = [
   },
 ];
 
-const availability = [
-  {
-    icon: Clock,
-    title: "Office Hours",
-    detail: "Mon-Fri: 2-5 PM PST",
-    sub: "Live Q&A sessions every week",
-    cta: "View Schedule",
-    href: WORKSHOP_URL,
-  },
-  {
-    icon: MessageCircle,
-    title: "Quick Response",
-    detail: "24-Hour Response Time",
-    sub: "Direct support when you need it",
-    cta: "Contact Me",
-    href: WORKSHOP_URL,
-  },
-  {
-    icon: Video,
-    title: "1-on-1 Mentoring",
-    detail: "Personalized Guidance",
-    sub: "Book a free consultation",
-    cta: "Book Now",
-    href: WORKSHOP_URL,
-  },
-];
-
 const contactMethods = [
   { icon: Contact, label: "LinkedIn", text: "Connect on LinkedIn", href: "https://linkedin.com" },
   { icon: MessageCircle, label: "WhatsApp", text: "Direct Message", href: "https://wa.me/9230988298812" },
-  { icon: Mail, label: "Email", text: "Send Email", href: "mailto:ahsaanyousaf.dev@gmail.com" },
+  { icon: Mail, label: "Email", text: "Send Email", href: "mailto:meahsaanyousaf@gmail.com" },
   { icon: GitBranch, label: "GitHub", text: "Code Projects", href: "https://github.com/Ahsaan-021" },
 ];
 
@@ -171,6 +153,25 @@ export default function MentorPage() {
                 <s.icon className="h-5 w-5 mx-auto mb-1.5" style={{ color: "#00d4ff" }} />
                 <div className="text-2xl font-extrabold text-white tracking-tight">{s.value}</div>
                 <div className="text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.75)" }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== LOGO MARQUEE ===== */}
+      <section className="py-10 border-b" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
+        <div className="mx-auto max-w-7xl px-4 mb-6 text-center">
+          <p className="text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--color-text-tertiary)" }}>
+            Working with industry-standard tools
+          </p>
+        </div>
+        <div className="overflow-hidden" style={{ maskImage: "linear-gradient(to right, transparent, black 12%, black 88%, transparent)" }}>
+          <div className="animate-marquee flex w-max items-center gap-14">
+            {[...marqueeLogos, ...marqueeLogos, ...marqueeLogos].map((logo, i) => (
+              <div key={`${logo.name}-${i}`} className="flex items-center gap-3 shrink-0">
+                <img src={logo.src} alt={logo.name} className="h-8 w-8" loading="lazy" />
+                <span className="text-lg font-extrabold tracking-tight" style={{ color: logo.color }}>{logo.name}</span>
               </div>
             ))}
           </div>
@@ -311,29 +312,6 @@ export default function MentorPage() {
         </div>
       </section>
 
-      {/* ===== AVAILABILITY ===== */}
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
-        <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-3xl font-extrabold mb-3 tracking-tight">Ready to Help You Succeed</h2>
-          <p style={{ color: "var(--color-text-secondary)" }}>Support whenever you need it</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {availability.map((a) => (
-            <div key={a.title} className="card-lift p-8 rounded-xl border text-center" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 4%, var(--color-surface))" }}>
-              <div className="inline-flex p-3.5 rounded-xl mb-4 shadow-md" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)" }}>
-                <a.icon className="h-6 w-6" style={{ color: "var(--color-brand-500)" }} />
-              </div>
-              <h3 className="font-bold mb-1 tracking-tight">{a.title}</h3>
-              <div className="text-sm font-semibold mb-1" style={{ color: "var(--color-text-primary)" }}>{a.detail}</div>
-              <div className="text-xs mb-5" style={{ color: "var(--color-text-tertiary)" }}>{a.sub}</div>
-              <a href={a.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold border-2 transition-all hover:opacity-90" style={{ borderColor: "var(--color-brand-500)", color: "var(--color-brand-500)" }}>
-                {a.cta} <ArrowRight className="h-3 w-3" />
-              </a>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* ===== CONTACT ===== */}
       <section className="py-16 md:py-20" style={{ backgroundColor: "var(--color-surface-secondary)" }}>
         <div className="mx-auto max-w-4xl px-4">
@@ -367,13 +345,13 @@ export default function MentorPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <a
-                href={WORKSHOP_URL}
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-xl shadow-cta-500/40"
                 style={{ backgroundColor: "var(--color-cta-500)" }}
               >
-                Join Free Workshop <ArrowRight className="h-4 w-4" />
+                Contact on WhatsApp <ArrowRight className="h-4 w-4" />
               </a>
               <Link href="/html" className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold border-2 transition-all hover:bg-white hover:text-brand-600" style={{ borderColor: "rgba(255,255,255,0.6)", color: "#ffffff" }}>
                 Explore Courses

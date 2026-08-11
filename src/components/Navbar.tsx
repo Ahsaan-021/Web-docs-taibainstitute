@@ -14,8 +14,6 @@ const fallbackLinks = [
   { href: "/mentor", label: "Mentor" },
 ];
 
-const WORKSHOP_URL = "https://wa.me/9230988298812?text=Hi%2C%20I%20want%20to%20join%20the%20free%20workshop";
-
 export function Navbar() {
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
@@ -85,16 +83,6 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={WORKSHOP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-lg shadow-cta-500/30"
-            style={{ backgroundColor: "var(--color-cta-500)" }}
-          >
-            Free Workshop
-          </a>
-
           {mounted && (
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -137,15 +125,6 @@ export function Navbar() {
                 </Link>
               );
             })}
-            <a
-              href={WORKSHOP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold text-white shadow-lg shadow-cta-500/30"
-              style={{ backgroundColor: "var(--color-cta-500)" }}
-            >
-              Free Workshop
-            </a>
           </nav>
         </div>
       )}

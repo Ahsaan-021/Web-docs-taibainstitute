@@ -1,4 +1,7 @@
-import { BookOpen, Monitor, Globe, Code2, ArrowRight } from "lucide-react";
+import { Fragment } from "react";
+import {
+  BookOpen, Monitor, Globe, Code2, ArrowRight, ArrowDown, Check,
+} from "lucide-react";
 import Link from "next/link";
 
 export const metadata = {
@@ -32,6 +35,217 @@ const topics = [
     badge: "from-emerald-500 to-teal-600",
   },
 ];
+
+/* ===== Diagram: Website anatomy (browser → internet → server) ===== */
+function WebsiteDiagram() {
+  return (
+    <svg viewBox="0 0 560 250" className="w-full h-auto" role="img" aria-label="Browser, internet and server connected by request and response arrows">
+      <defs>
+        <marker id="arr-blue" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0 0 L9 4.5 L0 9 Z" fill="#5B7DFF" />
+        </marker>
+      </defs>
+
+      {/* Browser */}
+      <g>
+        <rect x="10" y="40" width="150" height="130" rx="10" fill="#f7fafc" stroke="#5B7DFF" strokeWidth="2.5" />
+        <rect x="10" y="40" width="150" height="26" rx="10" fill="#5B7DFF" />
+        <rect x="10" y="55" width="150" height="11" fill="#5B7DFF" />
+        <circle cx="27" cy="53" r="4" fill="#ffffff" opacity="0.7" />
+        <circle cx="41" cy="53" r="4" fill="#ffffff" opacity="0.7" />
+        <circle cx="55" cy="53" r="4" fill="#ffffff" opacity="0.7" />
+        <rect x="24" y="82" width="72" height="9" rx="4.5" fill="#E34F26" opacity="0.9" />
+        <rect x="24" y="100" width="104" height="9" rx="4.5" fill="#cbd5e0" />
+        <rect x="24" y="118" width="84" height="9" rx="4.5" fill="#cbd5e0" />
+        <rect x="24" y="136" width="112" height="9" rx="4.5" fill="#cbd5e0" />
+        <text x="85" y="160" textAnchor="middle" fontSize="13" fontWeight="700" fill="#2d3748">Your Browser</text>
+      </g>
+
+      {/* Internet cloud */}
+      <g>
+        <circle cx="280" cy="105" r="42" fill="#00D4FF" opacity="0.15" />
+        <circle cx="280" cy="105" r="30" fill="#00D4FF" opacity="0.35" />
+        <text x="280" y="110" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0e7490">Internet</text>
+      </g>
+
+      {/* Server */}
+      <g>
+        <rect x="400" y="40" width="150" height="130" rx="10" fill="#f7fafc" stroke="#21759B" strokeWidth="2.5" />
+        <rect x="400" y="40" width="150" height="26" rx="10" fill="#21759B" />
+        <rect x="400" y="55" width="150" height="11" fill="#21759B" />
+        <rect x="414" y="82" width="44" height="12" rx="3" fill="#21759B" opacity="0.8" />
+        <rect x="414" y="102" width="60" height="12" rx="3" fill="#21759B" opacity="0.5" />
+        <rect x="414" y="122" width="50" height="12" rx="3" fill="#21759B" opacity="0.3" />
+        <text x="475" y="160" textAnchor="middle" fontSize="13" fontWeight="700" fill="#2d3748">Web Server</text>
+      </g>
+
+      {/* Request arrows (top) */}
+      <path d="M164 76 C 195 56, 215 56, 240 76" fill="none" stroke="#5B7DFF" strokeWidth="2.5" markerEnd="url(#arr-blue)" />
+      <path d="M318 76 C 340 56, 362 56, 396 76" fill="none" stroke="#5B7DFF" strokeWidth="2.5" markerEnd="url(#arr-blue)" />
+
+      {/* Response arrow (bottom) */}
+      <path d="M396 176 C 300 200, 260 200, 164 176" fill="none" stroke="#5B7DFF" strokeWidth="2.5" markerEnd="url(#arr-blue)" />
+
+      <text x="203" y="50" textAnchor="middle" fontSize="12" fontWeight="700" fill="#5B7DFF">1. Request</text>
+      <text x="357" y="50" textAnchor="middle" fontSize="12" fontWeight="700" fill="#5B7DFF">2. Find server</text>
+      <text x="280" y="218" textAnchor="middle" fontSize="12" fontWeight="700" fill="#5B7DFF">3. Response (HTML & CSS files)</text>
+    </svg>
+  );
+}
+
+/* ===== Diagram: 4-step flow (how the web works) ===== */
+function WebFlowDiagram() {
+  const steps = [
+    { title: "Type a URL", detail: "You enter example.com in the browser" },
+    { title: "DNS Lookup", detail: "Browser finds the server's IP address" },
+    { title: "Server Sends Files", detail: "HTML, CSS & images travel back" },
+    { title: "Browser Renders", detail: "Files turn into a visual page" },
+  ];
+  return (
+    <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+      {steps.map((s, i) => (
+        <Fragment key={s.title}>
+          <div className="flex-1 flex items-start gap-3 p-4 rounded-xl border" style={{ backgroundColor: "color-mix(in srgb, var(--color-surface-secondary) 60%, transparent)", borderColor: "var(--color-border)" }}>
+            <span className="shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-extrabold text-white" style={{ backgroundColor: "var(--color-brand-500)" }}>
+              {i + 1}
+            </span>
+            <div>
+              <div className="text-sm font-bold">{s.title}</div>
+              <div className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>{s.detail}</div>
+            </div>
+          </div>
+          {i < steps.length - 1 && (
+            <>
+              <ArrowRight className="hidden md:block shrink-0 h-5 w-5" style={{ color: "var(--color-brand-400)" }} />
+              <ArrowDown className="md:hidden shrink-0 h-4 w-4 mx-auto" style={{ color: "var(--color-brand-400)" }} />
+            </>
+          )}
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
+/* ===== Diagram: HTML / CSS / WordPress layers ===== */
+function TechStackDiagram() {
+  const boxes = [
+    {
+      name: "HTML",
+      label: "Structure",
+      color: "#E34F26",
+      svg: (
+        <svg viewBox="0 0 120 92" className="w-full h-auto">
+          <rect x="4" y="4" width="112" height="84" rx="7" fill="#f7fafc" stroke="#cbd5e0" strokeWidth="2" strokeDasharray="5 4" />
+          <rect x="16" y="16" width="42" height="15" rx="3" fill="none" stroke="#cbd5e0" strokeWidth="2" strokeDasharray="4 3" />
+          <rect x="16" y="40" width="30" height="9" rx="2" fill="none" stroke="#cbd5e0" strokeWidth="2" strokeDasharray="4 3" />
+          <rect x="16" y="55" width="56" height="9" rx="2" fill="none" stroke="#cbd5e0" strokeWidth="2" strokeDasharray="4 3" />
+          <rect x="16" y="70" width="46" height="9" rx="2" fill="none" stroke="#cbd5e0" strokeWidth="2" strokeDasharray="4 3" />
+        </svg>
+      ),
+    },
+    {
+      name: "CSS",
+      label: "Style",
+      color: "#1572B6",
+      svg: (
+        <svg viewBox="0 0 120 92" className="w-full h-auto">
+          <rect x="4" y="4" width="112" height="84" rx="7" fill="#ffffff" stroke="#cbd5e0" strokeWidth="2" />
+          <rect x="16" y="16" width="42" height="15" rx="3" fill="#1572B6" />
+          <rect x="16" y="40" width="30" height="9" rx="2" fill="#FF6B6B" />
+          <rect x="16" y="55" width="56" height="9" rx="2" fill="#E34F26" />
+          <rect x="16" y="70" width="46" height="9" rx="2" fill="#00D4FF" />
+        </svg>
+      ),
+    },
+    {
+      name: "WordPress",
+      label: "Manage",
+      color: "#21759B",
+      svg: (
+        <svg viewBox="0 0 120 92" className="w-full h-auto">
+          <rect x="4" y="4" width="112" height="84" rx="7" fill="#ffffff" stroke="#21759B" strokeWidth="2" />
+          <rect x="4" y="4" width="26" height="84" rx="7" fill="#21759B" />
+          <rect x="40" y="16" width="46" height="10" rx="3" fill="#cbd5e0" />
+          <rect x="40" y="36" width="68" height="8" rx="2" fill="#21759B" opacity="0.4" />
+          <rect x="40" y="50" width="60" height="8" rx="2" fill="#21759B" opacity="0.3" />
+          <rect x="40" y="64" width="54" height="8" rx="2" fill="#21759B" opacity="0.2" />
+        </svg>
+      ),
+    },
+  ];
+
+  return (
+    <div className="flex flex-col md:flex-row items-center gap-3">
+      {boxes.map((b, i) => (
+        <Fragment key={b.name}>
+          <div className="flex-1 w-full p-4 rounded-xl border" style={{ backgroundColor: "var(--color-surface-secondary)", borderColor: "var(--color-border)" }}>
+            {b.svg}
+            <div className="flex items-center justify-center gap-2 mt-3">
+              <span className="text-sm font-extrabold" style={{ color: b.color }}>{b.name}</span>
+              <span className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{b.label}</span>
+            </div>
+          </div>
+          {i < boxes.length - 1 && (
+            <>
+              <span className="hidden md:inline-flex text-xl font-extrabold" style={{ color: "var(--color-brand-400)" }}>+</span>
+              <span className="md:hidden inline-flex text-lg font-extrabold" style={{ color: "var(--color-brand-400)" }}>+</span>
+            </>
+          )}
+        </Fragment>
+      ))}
+      <span className="hidden md:inline-flex text-xl font-extrabold" style={{ color: "var(--color-cta-500)" }}>=</span>
+      <div className="md:hidden inline-flex items-center gap-2">
+        <span className="inline-flex text-lg font-extrabold" style={{ color: "var(--color-cta-500)" }}>=</span>
+        <span className="text-xs font-bold" style={{ color: "var(--color-text-secondary)" }}>Your Website</span>
+      </div>
+    </div>
+  );
+}
+
+/* ===== Diagram: learning path ===== */
+function PathDiagram() {
+  const steps = [
+    { title: "Learn HTML", detail: "Build your first page with tags & elements", color: "#E34F26" },
+    { title: "Add CSS", detail: "Style colors, fonts & layouts", color: "#1572B6" },
+    { title: "Explore WordPress", detail: "Build complete sites visually with Elementor", color: "#21759B" },
+  ];
+  return (
+    <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+      {steps.map((s, i) => (
+        <Fragment key={s.title}>
+          <div className="flex-1 flex items-start gap-3 p-4 rounded-xl border" style={{ backgroundColor: "color-mix(in srgb, var(--color-surface-secondary) 60%, transparent)", borderColor: "var(--color-border)" }}>
+            <span className="shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full" style={{ backgroundColor: "color-mix(in srgb, " + s.color + " 15%, transparent)" }}>
+              <Check className="h-4 w-4" style={{ color: s.color }} />
+            </span>
+            <div>
+              <div className="text-sm font-bold">{s.title}</div>
+              <div className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>{s.detail}</div>
+            </div>
+          </div>
+          {i < steps.length - 1 && (
+            <>
+              <ArrowRight className="hidden md:block shrink-0 h-5 w-5" style={{ color: "var(--color-brand-400)" }} />
+              <ArrowDown className="md:hidden shrink-0 h-4 w-4 mx-auto" style={{ color: "var(--color-brand-400)" }} />
+            </>
+          )}
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
+function TopicDiagram({ index }: { index: number }) {
+  switch (index) {
+    case 0:
+      return <WebsiteDiagram />;
+    case 1:
+      return <WebFlowDiagram />;
+    case 2:
+      return <TechStackDiagram />;
+    default:
+      return <PathDiagram />;
+  }
+}
 
 export default function IntroPage() {
   return (
@@ -79,6 +293,10 @@ export default function IntroPage() {
                   </div>
                 </div>
               )}
+
+              <div className="mt-7 rounded-xl border p-4 md:p-6" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 4%, var(--color-surface))", borderColor: "var(--color-border)" }}>
+                <TopicDiagram index={i} />
+              </div>
             </div>
           );
         })}
