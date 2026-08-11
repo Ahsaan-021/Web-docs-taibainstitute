@@ -270,57 +270,52 @@ function TechStackDiagram() {
         </svg>
       ),
     },
-    {
-      name: "WordPress",
-      label: "Manage",
-      color: "#21759B",
-      svg: (
-        <svg viewBox="0 0 120 92" className="w-full h-auto">
-          <rect x="4" y="4" width="112" height="84" rx="7" fill="#ffffff" stroke="#21759B" strokeWidth="2" />
-          <rect x="4" y="4" width="26" height="84" rx="7" fill="#21759B" />
-          <rect x="40" y="16" width="46" height="10" rx="3" fill="#cbd5e0" />
-          <rect x="40" y="36" width="68" height="8" rx="2" fill="#21759B" opacity="0.4" />
-          <rect x="40" y="50" width="60" height="8" rx="2" fill="#21759B" opacity="0.3" />
-          <rect x="40" y="64" width="54" height="8" rx="2" fill="#21759B" opacity="0.2" />
-        </svg>
-      ),
-    },
   ];
 
   return (
-    <div className="flex flex-col md:flex-row items-center gap-3">
-      {boxes.map((b, i) => (
-        <Fragment key={b.name}>
-          <div className="flex-1 w-full p-4 rounded-xl border" style={{ backgroundColor: "var(--color-surface-secondary)", borderColor: "var(--color-border)" }}>
-            {b.svg}
-            <div className="flex items-center justify-center gap-2 mt-3">
-              <span className="text-sm font-extrabold" style={{ color: b.color }}>{b.name}</span>
-              <span className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{b.label}</span>
+    <div className="space-y-4">
+      {/* HTML + CSS row */}
+      <div className="flex flex-col md:flex-row items-center gap-3">
+        {boxes.map((b, i) => (
+          <Fragment key={b.name}>
+            <div className="flex-1 w-full p-4 rounded-xl border" style={{ backgroundColor: "var(--color-surface-secondary)", borderColor: "var(--color-border)" }}>
+              {b.svg}
+              <div className="flex items-center justify-center gap-2 mt-3">
+                <span className="text-sm font-extrabold" style={{ color: b.color }}>{b.name}</span>
+                <span className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{b.label}</span>
+              </div>
             </div>
-          </div>
-          {i < boxes.length - 1 && (
-            <>
-              <span className="hidden md:inline-flex text-xl font-extrabold" style={{ color: "var(--color-brand-400)" }}>+</span>
-              <span className="md:hidden inline-flex text-lg font-extrabold" style={{ color: "var(--color-brand-400)" }}>+</span>
-            </>
-          )}
-        </Fragment>
-      ))}
-      <span className="hidden md:inline-flex text-xl font-extrabold" style={{ color: "var(--color-cta-500)" }}>=</span>
-      <div className="md:hidden inline-flex items-center gap-2">
-        <span className="inline-flex text-lg font-extrabold" style={{ color: "var(--color-cta-500)" }}>=</span>
-        <span className="text-xs font-bold" style={{ color: "var(--color-text-secondary)" }}>Your Website</span>
+            {i < boxes.length - 1 && (
+              <>
+                <span className="hidden md:inline-flex text-xl font-extrabold" style={{ color: "var(--color-brand-400)" }}>+</span>
+                <span className="md:hidden inline-flex text-lg font-extrabold" style={{ color: "var(--color-brand-400)" }}>+</span>
+              </>
+            )}
+          </Fragment>
+        ))}
+        <span className="hidden md:inline-flex text-xl font-extrabold" style={{ color: "var(--color-cta-500)" }}>=</span>
+        <div className="md:hidden inline-flex items-center gap-2">
+          <span className="inline-flex text-lg font-extrabold" style={{ color: "var(--color-cta-500)" }}>=</span>
+          <span className="text-xs font-bold" style={{ color: "var(--color-text-secondary)" }}>Your Website</span>
+        </div>
       </div>
 
-      {/* WordPress dashboard block */}
+      {/* WordPress separate block */}
       <div className="rounded-xl border p-4 md:p-5" style={{ backgroundColor: "color-mix(in srgb, var(--color-accent-500) 5%, var(--color-surface))", borderColor: "color-mix(in srgb, var(--color-accent-500) 25%, var(--color-border))" }}>
-        <div className="flex items-center justify-center gap-2 mb-3">
-          <span className="text-xs font-extrabold" style={{ color: "#21759B" }}>WordPress Dashboard</span>
+        <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 mb-3">
+          <img src="https://cdn.simpleicons.org/wordpress/21759B" alt="WordPress logo" className="h-5 w-5" loading="lazy" />
+          <span className="text-sm font-extrabold" style={{ color: "#21759B" }}>WordPress</span>
+          <span className="text-[10px] font-medium px-2 py-0.5 rounded-full" style={{ backgroundColor: "color-mix(in srgb, var(--color-accent-500) 12%, transparent)", color: "var(--color-accent-600)" }}>
+            CMS Platform
+          </span>
           <span className="text-[10px] font-medium px-2 py-0.5 rounded-full" style={{ backgroundColor: "color-mix(in srgb, var(--color-accent-500) 12%, transparent)", color: "var(--color-accent-600)" }}>
             wp-admin
           </span>
         </div>
         <WordPressDashboardSvg />
+        <p className="text-xs text-center mt-3" style={{ color: "var(--color-text-tertiary)" }}>
+          WordPress gives you a dashboard to manage content and build pages visually — no coding needed
+        </p>
       </div>
     </div>
   );
