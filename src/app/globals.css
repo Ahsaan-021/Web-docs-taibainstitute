@@ -41,6 +41,14 @@
   --color-text-tertiary: #64748b;
 }
 
+.mentor-hero {
+  background: linear-gradient(125deg, #3b4fc4 0%, #4a63e8 35%, #5b7dff 70%, #00a8cc 100%);
+}
+
+.dark .mentor-hero {
+  background: linear-gradient(125deg, #1e2452 0%, #2b387b 40%, #3b4fc4 75%, #0e7490 100%);
+}
+
 body {
   background-color: var(--color-surface);
   color: var(--color-text-primary);

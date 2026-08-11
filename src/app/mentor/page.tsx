@@ -1,7 +1,7 @@
 import {
   BookOpen, Users, Globe, Award, Sparkles, Code2, Layout, ShoppingCart, Palette,
-  Target, Lightbulb, Briefcase, MessageCircle, Mail, Contact,
-  Star, Check, ArrowRight, Quote, Gauge, GitBranch,
+  Target, Lightbulb, Briefcase, MessageCircle, Mail, Contact, Star, BadgeCheck, Video,
+  Check, ArrowRight, Quote, Gauge, GitBranch,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -116,43 +116,66 @@ export default function MentorPage() {
   return (
     <div>
       {/* ===== HERO PROFILE ===== */}
-      <section className="relative overflow-hidden" style={{ backgroundColor: "var(--color-brand-600)" }}>
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-600 via-brand-500 to-accent-500" />
+      <section className="mentor-hero relative overflow-hidden">
         <div
-          className="absolute inset-0 opacity-20"
+          className="absolute inset-0 opacity-15"
           style={{
             backgroundImage: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.6) 1px, transparent 0)",
             backgroundSize: "32px 32px",
           }}
         />
-        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full blur-3xl opacity-30" style={{ backgroundColor: "#00d4ff" }} />
+        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full blur-3xl opacity-40" style={{ backgroundColor: "#00d4ff" }} />
+        <div className="absolute -bottom-32 -left-24 h-80 w-80 rounded-full blur-3xl opacity-25" style={{ backgroundColor: "#ffffff" }} />
+        <div className="absolute inset-x-0 bottom-0 h-20" style={{ background: "linear-gradient(to top, var(--color-surface), transparent)" }} />
 
         <div className="relative mx-auto max-w-4xl px-4 py-16 md:py-20 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-7" style={{ backgroundColor: "rgba(255,255,255,0.15)", color: "#ffffff" }}>
-            <Sparkles className="h-3 w-3" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-7" style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.25)" }}>
+            <Sparkles className="h-3 w-3" style={{ color: "#00d4ff" }} />
             Your Instructor
           </div>
 
           <div className="relative inline-block mb-6">
-            <div className="absolute -inset-2 rounded-full bg-white/20 blur-md" />
+            <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-accent-400 to-brand-400 opacity-50 blur-md" />
             <img
               src="https://res.cloudinary.com/akvujdr3/image/upload/v1785224163/mentor_xwwhtf.png"
               alt="Ahsaan Yousaf"
-              className="relative w-40 h-40 md:w-48 md:h-48 rounded-full object-cover border-4 border-white shadow-2xl"
+              className="relative w-40 h-40 md:w-48 md:h-48 rounded-full object-cover border-4 shadow-2xl"
+              style={{ borderColor: "rgba(255,255,255,0.25)" }}
             />
+            <span className="absolute bottom-1 right-1 inline-flex h-10 w-10 items-center justify-center rounded-full border-2 shadow-lg" style={{ backgroundColor: "#00d4ff", borderColor: "var(--color-surface)" }}>
+              <BadgeCheck className="h-5 w-5 text-white" />
+            </span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-3 tracking-tight">Ahsaan Yousaf</h1>
-          <p className="text-xl md:text-2xl font-medium mb-8" style={{ color: "#00d4ff" }}>
-            Web Developer & Technical Instructor
+          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-3 tracking-tight" style={{ textShadow: "0 2px 24px rgba(0,0,0,0.3)" }}>
+            Ahsaan Yousaf
+          </h1>
+          <p className="text-lg md:text-xl font-semibold mb-5" style={{ color: "rgba(255,255,255,0.95)" }}>
+            Web Developer &amp; Technical Instructor
           </p>
+          <div className="mx-auto h-1 w-24 rounded-full mb-8" style={{ backgroundColor: "#00d4ff", boxShadow: "0 0 18px rgba(0,212,255,0.9)" }} />
+
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold" style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.2)" }}>
+              <Star className="h-3.5 w-3.5 fill-yellow-300 text-yellow-300" />
+              4.9 Student Rating
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold" style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.2)" }}>
+              <BadgeCheck className="h-3.5 w-3.5" style={{ color: "#00d4ff" }} />
+              Verified Instructor
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold" style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.2)" }}>
+              <Video className="h-3.5 w-3.5" style={{ color: "#00d4ff" }} />
+              1-on-1 Mentoring
+            </span>
+          </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
             {stats.map((s) => (
-              <div key={s.label} className="p-4 rounded-xl" style={{ backgroundColor: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.15)" }}>
+              <div key={s.label} className="p-4 rounded-xl backdrop-blur-sm transition-transform duration-200 hover:-translate-y-0.5" style={{ backgroundColor: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.18)" }}>
                 <s.icon className="h-5 w-5 mx-auto mb-1.5" style={{ color: "#00d4ff" }} />
                 <div className="text-2xl font-extrabold text-white tracking-tight">{s.value}</div>
-                <div className="text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.75)" }}>{s.label}</div>
+                <div className="text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.8)" }}>{s.label}</div>
               </div>
             ))}
           </div>
