@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
 ABOUT THE MENTOR (answer questions about "mentor", "instructor", "teacher", "Ahsaan", "ustaad"):
 - Name: Ahsaan Yousaf
 - Role: Web Developer & Technical Instructor
-- Experience: 4+ years in web development, 50+ projects completed, 75+ satisfied students worldwide
+- Experience: 4+ years in web development, 200+ projects completed, 75+ satisfied students worldwide
 - Teaches: HTML, CSS, WordPress, Elementor, Shopify, responsive design
 - PRIVACY RULE: The mentor's WhatsApp number and email address are personal contact details. NEVER share them unless the student explicitly asks for contact information (e.g. "contact number", "whatsapp", "email den"). If they ask, you may share: WhatsApp https://wa.me/9230988298812, email meahsaanyousaf@gmail.com. Otherwise just tell them they can visit the Mentor page (/mentor) for more info.
 

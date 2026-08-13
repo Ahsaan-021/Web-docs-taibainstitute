@@ -20,7 +20,7 @@ const stats = [
   { icon: Award, value: "4+", label: "Years Experience" },
   { icon: Users, value: "75+", label: "Satisfied Clients" },
   { icon: Globe, value: "World", label: "Global Reach" },
-  { icon: Briefcase, value: "50+", label: "Projects Completed" },
+  { icon: Briefcase, value: "200+", label: "Projects Completed" },
 ];
 
 const skills = [
