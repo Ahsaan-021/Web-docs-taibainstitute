@@ -90,8 +90,8 @@ LANGUAGE RULES (very important - students often write in Roman Urdu):
 
     if (!response.ok) {
       const error = await response.text();
-      console.error('Groq API error:', error);
-      return new Response(JSON.stringify({ error: 'AI service error' }), { status: 502 });
+      console.error('Groq API error:', response.status, error.slice(0, 500));
+      return new Response(JSON.stringify({ error: 'AI service error', detail: error.slice(0, 500) }), { status: 502 });
     }
 
     return new Response(response.body, {

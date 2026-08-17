@@ -120,6 +120,44 @@ export function CourseAgentWidget() {
     }
   };
 
+  const streamResponse = async (res: Response) => {
+    let assistantContent = '';
+    setMessages(prev => [...prev, { role: 'assistant', content: '' }]);
+
+    const reader = res.body?.getReader();
+    const decoder = new TextDecoder();
+
+    if (reader) {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const chunk = decoder.decode(value);
+        const lines = chunk.split('\n').filter(l => l.trim());
+        for (const line of lines) {
+          if (line.startsWith('data: ')) {
+            const data = line.slice(6);
+            if (data === '[DONE]') continue;
+            try {
+              const parsed = JSON.parse(data);
+              if (parsed.choices?.[0]?.delta?.content) {
+                assistantContent += parsed.choices[0].delta.content;
+                setMessages(prev => {
+                  const newMessages = [...prev];
+                  const lastIdx = newMessages.length - 1;
+                  if (newMessages[lastIdx]?.role === 'assistant') {
+                    newMessages[lastIdx] = { ...newMessages[lastIdx], content: assistantContent };
+                  }
+                  return newMessages;
+                });
+                setProgress(prev => Math.min(prev + 1, 99));
+              }
+            } catch {}
+          }
+        }
+      }
+    }
+  };
+
   const sendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || loading) return;
@@ -136,48 +174,30 @@ export function CourseAgentWidget() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          messages: [...messages, userMessage],
+          messages: [...messages, userMessage].slice(-20),
           siteContext,
         }),
       });
 
-      if (!res.ok) throw new Error('Chat request failed');
-
-      let assistantContent = '';
-      setMessages(prev => [...prev, { role: 'assistant', content: '' }]);
-
-      const reader = res.body?.getReader();
-      const decoder = new TextDecoder();
-
-      if (reader) {
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          const chunk = decoder.decode(value);
-          const lines = chunk.split('\n').filter(l => l.trim());
-          for (const line of lines) {
-            if (line.startsWith('data: ')) {
-              const data = line.slice(6);
-              if (data === '[DONE]') continue;
-              try {
-                const parsed = JSON.parse(data);
-                if (parsed.choices?.[0]?.delta?.content) {
-                  assistantContent += parsed.choices[0].delta.content;
-                  setMessages(prev => {
-                    const newMessages = [...prev];
-                    const lastIdx = newMessages.length - 1;
-                    if (newMessages[lastIdx]?.role === 'assistant') {
-                      newMessages[lastIdx] = { ...newMessages[lastIdx], content: assistantContent };
-                    }
-                    return newMessages;
-                  });
-                  setProgress(prev => Math.min(prev + 1, 99));
-                }
-              } catch {}
-            }
-          }
-        }
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => '');
+        console.error('Chat request failed:', res.status, errBody.slice(0, 300));
+        await new Promise((r) => setTimeout(r, 1000));
+        const retry = await fetch('/api/ai-chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages: [...messages, userMessage].slice(-20),
+            siteContext,
+          }),
+        });
+        if (!retry.ok) throw new Error('Chat request failed');
+        await streamResponse(retry);
+        completeProgress();
+        return;
       }
+
+      await streamResponse(res);
       completeProgress();
     } catch (err) {
       console.error('Chat error:', err);
