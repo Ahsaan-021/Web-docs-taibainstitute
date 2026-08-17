@@ -181,7 +181,13 @@ export function CourseAgentWidget() {
       completeProgress();
     } catch (err) {
       console.error('Chat error:', err);
-      setMessages(prev => prev.slice(0, -1));
+      setMessages(prev => {
+        const next = [...prev];
+        if (next.length && next[next.length - 1].role === 'assistant' && next[next.length - 1].content === '') {
+          next.pop();
+        }
+        return [...next, { role: 'assistant', content: 'Sorry, kuch ghalat ho gaya. Dobara try karein.' }];
+      });
       completeProgress();
     } finally {
       setLoading(false);
