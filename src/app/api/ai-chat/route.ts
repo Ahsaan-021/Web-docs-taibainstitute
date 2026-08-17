@@ -18,13 +18,13 @@ export async function POST(req: NextRequest) {
     if (siteContext) {
       try {
         const parsed = typeof siteContext === 'string' ? JSON.parse(siteContext) : siteContext;
-        const intro = parsed.intro ? parsed.intro.substring(0, 3000) : '';
-        const html = parsed.html ? parsed.html.substring(0, 6000) : '';
-        const css = parsed.css ? parsed.css.substring(0, 6000) : '';
-        const wp = parsed.wordpress ? parsed.wordpress.substring(0, 6000) : '';
+        const intro = parsed.intro ? parsed.intro.substring(0, 1200) : '';
+        const html = parsed.html ? parsed.html.substring(0, 2000) : '';
+        const css = parsed.css ? parsed.css.substring(0, 2000) : '';
+        const wp = parsed.wordpress ? parsed.wordpress.substring(0, 1500) : '';
         contextStr = [intro, html, css, wp].filter(Boolean).join('\n\n---\n\n');
       } catch {
-        contextStr = siteContext.substring(0, 8000);
+        contextStr = siteContext.substring(0, 6000);
       }
     }
 
@@ -83,7 +83,7 @@ LANGUAGE RULES (very important - students often write in Roman Urdu):
         model: 'openai/gpt-oss-120b',
         messages: apiMessages,
         temperature: 0.7,
-        max_tokens: 2000,
+        max_tokens: 1200,
         stream: true,
       }),
     });
@@ -91,6 +91,9 @@ LANGUAGE RULES (very important - students often write in Roman Urdu):
     if (!response.ok) {
       const error = await response.text();
       console.error('Groq API error:', response.status, error.slice(0, 500));
+      if (response.status === 429 || error.includes('rate_limit')) {
+        return new Response(JSON.stringify({ error: 'AI is busy, please wait a moment and try again' }), { status: 429 });
+      }
       return new Response(JSON.stringify({ error: 'AI service error', detail: error.slice(0, 500) }), { status: 502 });
     }
 

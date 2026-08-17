@@ -120,6 +120,14 @@ export function CourseAgentWidget() {
     }
   };
 
+  const buildHistory = (msgs: Message[], current: Message) => {
+    const all = [...msgs, current];
+    return all.slice(-10).map((m) => ({
+      role: m.role,
+      content: m.content.length > 1200 ? m.content.slice(0, 1200) : m.content,
+    }));
+  };
+
   const streamResponse = async (res: Response) => {
     let assistantContent = '';
     setMessages(prev => [...prev, { role: 'assistant', content: '' }]);
@@ -174,7 +182,7 @@ export function CourseAgentWidget() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          messages: [...messages, userMessage].slice(-20),
+          messages: buildHistory(messages, userMessage),
           siteContext,
         }),
       });
@@ -182,16 +190,27 @@ export function CourseAgentWidget() {
       if (!res.ok) {
         const errBody = await res.text().catch(() => '');
         console.error('Chat request failed:', res.status, errBody.slice(0, 300));
-        await new Promise((r) => setTimeout(r, 1000));
+        const isRateLimit = res.status === 429;
+        await new Promise((r) => setTimeout(r, isRateLimit ? 4000 : 1500));
         const retry = await fetch('/api/ai-chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            messages: [...messages, userMessage].slice(-20),
+            messages: buildHistory(messages, userMessage),
             siteContext,
           }),
         });
-        if (!retry.ok) throw new Error('Chat request failed');
+        if (!retry.ok) {
+          if (retry.status === 429 || isRateLimit) {
+            setMessages(prev => [
+              ...prev,
+              { role: 'assistant', content: 'AI abhi thora busy hai (rate limit). 30 second ruk kar dobara try karein.' },
+            ]);
+            completeProgress();
+            return;
+          }
+          throw new Error('Chat request failed');
+        }
         await streamResponse(retry);
         completeProgress();
         return;
