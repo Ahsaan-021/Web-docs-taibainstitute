@@ -10,9 +10,7 @@ import {
   Layout,
   LayoutTemplate,
   MoveRight,
-  Newspaper,
   Navigation,
-  Palette,
   PenTool,
   Puzzle,
   Rocket,
@@ -26,7 +24,7 @@ import {
 export const metadata: Metadata = {
   title: "WordPress Complete Course — WebDocs",
   description:
-    "WordPress ka complete course: installation, themes, Elementor, plugins, WooCommerce, custom post types aur website migration — 12 modules.",
+    "WordPress ka complete course: installation, Elementor, plugins, WooCommerce, custom post types aur website migration — 10 modules.",
 };
 
 type Module = {
@@ -66,19 +64,6 @@ const MODULES: Module[] = [
   },
   {
     n: 3,
-    title: "Themes & Demo Import",
-    icon: Palette,
-    summary: "Free aur premium themes ka farq, demo content import aur theme customization.",
-    topics: [
-      "Free vs Premium themes",
-      "Theme installation",
-      "Demo content import",
-      "Theme customization",
-    ],
-    tools: ["Themes"],
-  },
-  {
-    n: 4,
     title: "Page Builders",
     icon: Layout,
     summary: "Elementor aur WPBakery ke saath zero se page banane ka poora tareeqa.",
@@ -91,7 +76,7 @@ const MODULES: Module[] = [
     tools: ["Elementor", "WPBakery"],
   },
   {
-    n: 5,
+    n: 4,
     title: "Plugins",
     icon: Puzzle,
     summary: "Zaroori plugins — security, SEO, cache aur forms — install aur configure karna.",
@@ -103,7 +88,7 @@ const MODULES: Module[] = [
     tools: ["Plugins"],
   },
   {
-    n: 6,
+    n: 5,
     title: "Figma to WordPress",
     icon: Frame,
     summary: "Design ko pixel se page tak le jaana — mockup dekh kar WordPress build karna.",
@@ -111,7 +96,7 @@ const MODULES: Module[] = [
     tools: ["Figma", "Elementor"],
   },
   {
-    n: 7,
+    n: 6,
     title: "Pages & Navigation",
     icon: Navigation,
     summary: "Pages banana, menu structure aur header/footer customize karna.",
@@ -123,7 +108,7 @@ const MODULES: Module[] = [
     tools: ["Menus"],
   },
   {
-    n: 8,
+    n: 7,
     title: "Page Editors & Design",
     icon: PenTool,
     summary: "Gutenberg se le kar Elementor advanced design aur responsive testing tak.",
@@ -135,19 +120,7 @@ const MODULES: Module[] = [
     tools: ["Gutenberg", "Elementor"],
   },
   {
-    n: 9,
-    title: "Blogging",
-    icon: Newspaper,
-    summary: "Blog posts, categories aur featured images ke saath content system banana.",
-    topics: [
-      "Creating blog posts",
-      "Categories & tags",
-      "Post formats & featured images",
-    ],
-    tools: ["Blog"],
-  },
-  {
-    n: 10,
+    n: 8,
     title: "WooCommerce",
     icon: ShoppingCart,
     summary: "Online store — products, cart, checkout aur payment gateway ka setup.",
@@ -160,7 +133,7 @@ const MODULES: Module[] = [
     tools: ["WooCommerce"],
   },
   {
-    n: 11,
+    n: 9,
     title: "CPT & ACF",
     icon: Database,
     summary: "Custom Post Types aur Advanced Custom Fields se dynamic content banana.",
@@ -173,7 +146,7 @@ const MODULES: Module[] = [
     tools: ["CPT", "ACF"],
   },
   {
-    n: 12,
+    n: 10,
     title: "Website Migration",
     icon: MoveRight,
     summary: "Localhost se live server tak — domain, hosting aur backup ka complete process.",
@@ -187,8 +160,8 @@ const MODULES: Module[] = [
 ];
 
 const STATS = [
-  { value: "12", label: "Modules", icon: LayoutTemplate },
-  { value: "40+", label: "Topics", icon: BookOpen },
+  { value: "10", label: "Modules", icon: LayoutTemplate },
+  { value: "34", label: "Topics", icon: BookOpen },
   { value: "6", label: "Tools", icon: Wrench },
   { value: "100%", label: "Practical", icon: Zap },
 ];
@@ -239,7 +212,7 @@ export default function WordPressCoursePage() {
             WordPress Complete Course
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--color-text-secondary)" }}>
-            Shuru se le kar live website tak — installation, themes, Elementor page building,
+            Shuru se le kar live website tak — installation, Elementor page building,
             plugins, WooCommerce store, custom fields aur migration. Har module practical hai,
             theory sirf jitni zaroori hai.
           </p>
@@ -290,7 +263,7 @@ export default function WordPressCoursePage() {
           <div>
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Course Outline</h2>
             <p className="mt-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
-              12 modules — tarteeb se follow karein, har module pichle par based hai.
+              10 modules — tarteeb se follow karein, har module pichle par based hai.
             </p>
           </div>
           <span
