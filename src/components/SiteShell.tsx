@@ -7,13 +7,14 @@ import { CourseAgentWidget } from "./CourseAgentWidget";
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isMinimal = pathname === "/access" || pathname === "/admin/login";
+  const isReader = pathname.startsWith("/docs/");
 
   if (isMinimal) return <>{children}</>;
 
   return (
     <>
       <NavWrapper>{children}</NavWrapper>
-      <CourseAgentWidget />
+      {!isReader && <CourseAgentWidget />}
     </>
   );
 }
