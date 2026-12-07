@@ -11,9 +11,48 @@ import {
 const rotatingLogos = [
   { name: "HTML", color: "#E34F26", src: "https://cdn.simpleicons.org/html5/E34F26" },
   { name: "CSS", color: "#1572B6", src: "https://cdn.simpleicons.org/css/1572B6" },
+  { name: "JavaScript", color: "#F7DF1E", src: "https://cdn.simpleicons.org/javascript/F7DF1E" },
   { name: "WordPress", color: "#21759B", src: "https://cdn.simpleicons.org/wordpress/21759B" },
   { name: "Elementor", color: "#92003B", src: "https://cdn.simpleicons.org/elementor/92003B" },
-  { name: "JavaScript", color: "#F7DF1E", src: "https://cdn.simpleicons.org/javascript/F7DF1E" },
+  { name: "Shopify", color: "#7AB55C", src: "https://cdn.simpleicons.org/shopify/7AB55C" },
+  { name: "Wix", color: "#0C6EFC", src: "https://cdn.simpleicons.org/wix/0C6EFC" },
+  { name: "Figma", color: "#F24E1E", src: "https://cdn.simpleicons.org/figma/F24E1E" },
+];
+
+const aiTools = [
+  {
+    name: "ChatGPT",
+    sub: "Content, copy & debugging",
+    text: "Lesson notes, page copy aur code errors ko tez samajhne aur theek karne ke liye.",
+    src: "https://cdn.jsdelivr.net/npm/simple-icons@13/icons/openai.svg",
+    color: "#10A37F",
+    tag: "AI Assistant",
+    tagBg: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)",
+    tagColor: "var(--color-brand-600)",
+    invert: true,
+  },
+  {
+    name: "Claude",
+    sub: "Long code review & planning",
+    text: "Poora project ek saath review karna, structure plan karna aur documentation likhna.",
+    src: "https://cdn.simpleicons.org/claude/D97757",
+    color: "#D97757",
+    tag: "AI Assistant",
+    tagBg: "color-mix(in srgb, var(--color-cta-500) 12%, transparent)",
+    tagColor: "var(--color-cta-600)",
+    invert: false,
+  },
+  {
+    name: "Elementor AI (Angie)",
+    sub: "Design inside Elementor",
+    text: "Elementor ke andar hi text, image aur layout AI se banana — design ke waqt hi.",
+    src: "https://cdn.simpleicons.org/elementor/92003B",
+    color: "#92003B",
+    tag: "Design AI",
+    tagBg: "color-mix(in srgb, var(--color-accent-500) 12%, transparent)",
+    tagColor: "var(--color-accent-600)",
+    invert: false,
+  },
 ];
 
 const valueCards = [
@@ -25,12 +64,12 @@ const valueCards = [
   {
     icon: GraduationCap,
     title: "Expert Guidance",
-    description: "4+ years professional experience. Real-world techniques and industry best practices.",
+    description: "5 years of professional experience. Real-world techniques and industry best practices.",
   },
   {
     icon: Wrench,
     title: "Real Tools & Tech",
-    description: "HTML, CSS, WordPress and Elementor. Technologies used by professionals worldwide.",
+    description: "HTML, CSS, JavaScript, WordPress, Elementor, Shopify, Wix, Figma and AI tools — used by professionals worldwide.",
   },
   {
     icon: Award,
@@ -42,8 +81,12 @@ const valueCards = [
 const techStack = [
   { name: "HTML5", sub: "Markup Language", src: "https://cdn.simpleicons.org/html5/E34F26", color: "#E34F26", tag: "Language", tagBg: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)", tagColor: "var(--color-brand-600)" },
   { name: "CSS3", sub: "Styling & Layout", src: "https://cdn.simpleicons.org/css/1572B6", color: "#1572B6", tag: "Language", tagBg: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)", tagColor: "var(--color-brand-600)" },
+  { name: "JavaScript", sub: "Interactivity", src: "https://cdn.simpleicons.org/javascript/F7DF1E", color: "#F7DF1E", tag: "Language", tagBg: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)", tagColor: "var(--color-brand-600)" },
   { name: "WordPress", sub: "CMS Platform", src: "https://cdn.simpleicons.org/wordpress/21759B", color: "#21759B", tag: "CMS", tagBg: "color-mix(in srgb, var(--color-accent-500) 12%, transparent)", tagColor: "var(--color-accent-600)" },
   { name: "Elementor", sub: "Visual Builder", src: "https://cdn.simpleicons.org/elementor/92003B", color: "#92003B", tag: "Page Builder", tagBg: "color-mix(in srgb, var(--color-cta-500) 12%, transparent)", tagColor: "var(--color-cta-600)" },
+  { name: "Shopify", sub: "E-Commerce Store", src: "https://cdn.simpleicons.org/shopify/7AB55C", color: "#7AB55C", tag: "E-Commerce", tagBg: "color-mix(in srgb, var(--color-accent-500) 12%, transparent)", tagColor: "var(--color-accent-600)" },
+  { name: "Wix", sub: "Website Builder", src: "https://cdn.simpleicons.org/wix/0C6EFC", color: "#0C6EFC", tag: "Builder", tagBg: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)", tagColor: "var(--color-brand-600)" },
+  { name: "Figma", sub: "UI/UX Design", src: "https://cdn.simpleicons.org/figma/F24E1E", color: "#F24E1E", tag: "Design", tagBg: "color-mix(in srgb, var(--color-cta-500) 12%, transparent)", tagColor: "var(--color-cta-600)" },
 ];
 
 const curriculum = [
@@ -140,9 +183,10 @@ const faqs = [
 ];
 
 const trustBadges = [
-  { icon: Award, text: "4+ Years Teaching Experience" },
-  { icon: Users, text: "75+ Satisfied Students Worldwide" },
-  { icon: Zap, text: "Real-world Projects & Mentorship" },
+  { icon: Award, text: "5 Years Experience" },
+  { icon: Users, text: "450+ Projects" },
+  { icon: Zap, text: "Real-world Mentorship" },
+  { icon: Sparkles, text: "AI-Powered Workflow" },
 ];
 
 export default function HomePage() {
@@ -183,7 +227,7 @@ export default function HomePage() {
               Learn Web Development Like a Pro
             </h1>
             <p className="text-lg md:text-xl max-w-xl mx-auto md:mx-0 leading-relaxed" style={{ color: "rgba(255,255,255,0.9)" }}>
-              Industry-ready skills in HTML, CSS, WordPress & Modern Web Technologies
+              Industry-ready skills in HTML, CSS, JavaScript, WordPress, Elementor, Shopify, Wix, Figma & AI Tools
             </p>
 
             <div className="flex flex-wrap justify-center md:justify-start gap-2 mt-6">
@@ -269,6 +313,69 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ===== AI WORKFLOW ===== */}
+      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+        <div className="text-center mb-12">
+          <div
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4"
+            style={{
+              backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)",
+              color: "var(--color-brand-600)",
+            }}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            AI-Powered Workflow
+          </div>
+          <h2 className="text-2xl md:text-4xl font-extrabold mb-3 tracking-tight">AI Tools We Work With</h2>
+          <p className="max-w-xl mx-auto" style={{ color: "var(--color-text-secondary)" }}>
+            Design aur code ko tez karne ke liye — idea se le kar final page tak.
+          </p>
+        </div>
+
+        <div className="mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-6">
+          {aiTools.map((tool) => (
+            <div
+              key={tool.name}
+              className="card-lift group relative flex flex-col p-6 rounded-xl border"
+              style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}
+            >
+              <span
+                className="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-bold"
+                style={{ backgroundColor: tool.tagBg, color: tool.tagColor }}
+              >
+                {tool.tag}
+              </span>
+
+              <div className="flex items-center gap-3 mb-4 pr-16">
+                <div
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
+                  style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)" }}
+                >
+                  <img
+                    src={tool.src}
+                    alt={tool.name}
+                    className={`h-7 w-7 ${tool.invert ? "dark:invert" : ""}`}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-base font-bold leading-tight">{tool.name}</div>
+                  <div className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{tool.sub}</div>
+                </div>
+              </div>
+
+              <p className="text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
+                {tool.text}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <p className="text-center text-xs mt-8" style={{ color: "var(--color-text-tertiary)" }}>
+          AI se draft, insaan se final — har cheez review karke hi ship hoti hai.
+        </p>
       </section>
 
       {/* ===== CURRICULUM ===== */}
@@ -365,14 +472,15 @@ export default function HomePage() {
           <h3 className="text-2xl md:text-3xl font-extrabold mb-1 tracking-tight">Ahsan Yousaf</h3>
           <p className="text-base font-medium mb-5" style={{ color: "var(--color-brand-500)" }}>Web Developer & Technical Instructor</p>
           <p className="max-w-2xl mx-auto leading-relaxed mb-8" style={{ color: "var(--color-text-secondary)" }}>
-            With over 4 years of hands-on experience in web development and 75+ satisfied students worldwide,
-            I bring real-world expertise to every lesson. From HTML and CSS to WordPress and Elementor,
-            my goal is to make web development accessible and practical for everyone.
+            With over 5 years of hands-on experience in web development and 450+ delivered projects,
+            I bring real-world expertise to every lesson. From HTML and CSS to WordPress, Elementor,
+            Shopify and AI-assisted workflows, my goal is to make web development accessible and
+            practical for everyone.
           </p>
           <div className="grid grid-cols-3 gap-4 max-w-lg mx-auto mb-8">
             {[
-              { icon: Award, value: "4+", label: "Years Experience" },
-              { icon: Users, value: "75+", label: "Students" },
+              { icon: Award, value: "5", label: "Years Experience" },
+              { icon: Users, value: "450+", label: "Projects" },
               { icon: Globe, value: "World", label: "Global Reach" },
             ].map((s) => (
               <div key={s.label} className="p-4 rounded-xl border" style={{ backgroundColor: "var(--color-surface-secondary)" }}>

@@ -10,24 +10,26 @@ const WHATSAPP_URL = "https://wa.me/9230988298812";
 const marqueeLogos = [
   { name: "HTML", src: "https://cdn.simpleicons.org/html5/E34F26", color: "#E34F26" },
   { name: "CSS", src: "https://cdn.simpleicons.org/css/1572B6", color: "#1572B6" },
+  { name: "JavaScript", src: "https://cdn.simpleicons.org/javascript/F7DF1E", color: "#C9B200" },
   { name: "WordPress", src: "https://cdn.simpleicons.org/wordpress/21759B", color: "#21759B" },
+  { name: "Elementor", src: "https://cdn.simpleicons.org/elementor/92003B", color: "#92003B" },
   { name: "Shopify", src: "https://cdn.simpleicons.org/shopify/7AB55C", color: "#7AB55C" },
-  { name: "Framer", src: "https://cdn.simpleicons.org/framer/0055FF", color: "#0055FF" },
-  { name: "Webflow", src: "https://cdn.simpleicons.org/webflow/4353FF", color: "#4353FF" },
+  { name: "Wix", src: "https://cdn.simpleicons.org/wix/0C6EFC", color: "#0C6EFC" },
+  { name: "Figma", src: "https://cdn.simpleicons.org/figma/F24E1E", color: "#F24E1E" },
 ];
 
 const stats = [
-  { icon: Award, value: "4+", label: "Years Experience" },
-  { icon: Users, value: "75+", label: "Satisfied Clients" },
+  { icon: Award, value: "5", label: "Years Experience" },
+  { icon: Users, value: "450+", label: "Projects Delivered" },
   { icon: Globe, value: "World", label: "Global Reach" },
-  { icon: Briefcase, value: "200+", label: "Projects Completed" },
+  { icon: Sparkles, value: "AI", label: "Assisted Workflow" },
 ];
 
 const skills = [
   {
     icon: Code2,
     title: "Frontend Development",
-    years: "4+ years",
+    years: "5 years",
     proficiency: 95,
     color: "var(--color-brand-500)",
     skills: ["HTML5 Semantic Markup", "CSS3 (Flexbox, Grid)", "Responsive Design", "Mobile-first Development"],
@@ -54,7 +56,7 @@ const skills = [
     years: "3+ years",
     proficiency: 88,
     color: "var(--color-brand-700)",
-    skills: ["Web Performance", "SEO Best Practices", "Accessibility Standards", "Git Version Control"],
+    skills: ["Web Performance", "SEO Best Practices", "Accessibility Standards", "AI Tools (ChatGPT, Claude, Elementor AI)"],
   },
 ];
 
@@ -173,7 +175,7 @@ export default function MentorPage() {
               "I believe anyone can learn web development with the right guidance and practical examples."
             </p>
             <div className="flex flex-wrap gap-2 mt-6">
-              {["Web Development", "WordPress & Elementor", "Responsive Design", "Technical Mentorship", "1-on-1 Coaching"].map((t) => (
+              {["Web Development", "WordPress & Elementor", "Responsive Design", "Technical Mentorship", "AI-Assisted Workflow", "1-on-1 Coaching"].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)", color: "var(--color-brand-600)" }}>
                   <Check className="h-3 w-3" />
                   {t}
@@ -183,7 +185,7 @@ export default function MentorPage() {
           </div>
           <div className="space-y-5 leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
             <p>
-              With over 4 years of hands-on experience in web development, I've worked with dozens of clients across
+              With over 5 years of hands-on experience in web development, I've delivered 450+ projects for clients across
               different industries. From startups to established businesses, I've helped them build professional,
               high-performing websites.
             </p>
@@ -322,8 +324,8 @@ export default function MentorPage() {
               </Link>
             </div>
             <div className="flex flex-wrap justify-center gap-x-8 gap-y-1 mt-6 text-sm" style={{ color: "rgba(255,255,255,0.9)" }}>
-              <span>4+ Years Experience</span>
-              <span>75+ Students</span>
+              <span>5 Years Experience</span>
+              <span>450+ Projects</span>
               <span>Lifetime Access</span>
             </div>
           </div>
