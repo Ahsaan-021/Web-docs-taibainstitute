@@ -52,7 +52,7 @@ export function Navbar() {
           <div className="leading-tight">
             <div className="text-lg font-bold tracking-tight">WebDocs</div>
             <div className="text-[10px] font-medium tracking-wide uppercase" style={{ color: "var(--color-text-tertiary)" }}>
-              By Ahsaan Yousaf
+              By Ahsan Yousaf
             </div>
           </div>
         </Link>

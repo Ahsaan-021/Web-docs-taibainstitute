@@ -121,12 +121,12 @@ export default function MentorPage() {
 
           <img
             src="https://res.cloudinary.com/akvujdr3/image/upload/v1785224163/mentor_xwwhtf.png"
-            alt="Ahsaan Yousaf"
+            alt="Ahsan Yousaf"
             className="w-36 h-36 md:w-44 md:h-44 rounded-full object-cover border-4 mx-auto mb-6 shadow-2xl"
             style={{ borderColor: "rgba(255,255,255,0.3)" }}
           />
 
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-2 tracking-tight">Ahsaan Yousaf</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-2 tracking-tight">Ahsan Yousaf</h1>
           <p className="text-lg md:text-xl font-medium mb-6" style={{ color: "rgba(255,255,255,0.9)" }}>
             Web Developer &amp; Technical Instructor
           </p>
@@ -165,7 +165,7 @@ export default function MentorPage() {
 
       {/* ===== ABOUT ===== */}
       <section className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-        <h2 className="text-2xl md:text-3xl font-extrabold mb-10 tracking-tight text-center">About Ahsaan</h2>
+        <h2 className="text-2xl md:text-3xl font-extrabold mb-10 tracking-tight text-center">About Ahsan</h2>
         <div className="grid md:grid-cols-[2fr_3fr] gap-10">
           <div className="p-6 rounded-xl border-l-4" style={{ borderLeftColor: "var(--color-brand-500)", backgroundColor: "color-mix(in srgb, var(--color-brand-500) 5%, var(--color-surface))" }}>
             <Quote className="h-8 w-8 mb-4" style={{ color: "var(--color-brand-500)" }} />

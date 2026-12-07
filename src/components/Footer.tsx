@@ -26,7 +26,7 @@ export function Footer() {
               Interactive Learning Platform
             </div>
             <p className="mt-4 text-sm" style={{ color: "#a0aec0" }}>
-              Made by <span style={{ color: "#7d9dff" }}>Ahsaan Yousaf</span>
+              Made by <span style={{ color: "#7d9dff" }}>Ahsan Yousaf</span>
             </p>
           </div>
 
@@ -80,7 +80,7 @@ export function Footer() {
             &copy; {new Date().getFullYear()} WebDocs. Built for learning and reference.
           </div>
           <div className="text-sm" style={{ color: "#a0aec0" }}>
-            Developed by <span style={{ color: "#7d9dff" }}>Ahsaan Yousaf</span>
+            Developed by <span style={{ color: "#7d9dff" }}>Ahsan Yousaf</span>
           </div>
         </div>
       </div>

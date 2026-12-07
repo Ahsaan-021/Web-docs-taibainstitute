@@ -357,12 +357,12 @@ export default function HomePage() {
             <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-brand-400 to-accent-500 opacity-40 blur-md" />
             <img
               src="https://res.cloudinary.com/akvujdr3/image/upload/v1785224163/mentor_xwwhtf.png"
-              alt="Ahsaan Yousaf"
+              alt="Ahsan Yousaf"
               className="relative w-32 h-32 rounded-full object-cover border-4 shadow-xl"
               style={{ borderColor: "var(--color-surface)" }}
             />
           </div>
-          <h3 className="text-2xl md:text-3xl font-extrabold mb-1 tracking-tight">Ahsaan Yousaf</h3>
+          <h3 className="text-2xl md:text-3xl font-extrabold mb-1 tracking-tight">Ahsan Yousaf</h3>
           <p className="text-base font-medium mb-5" style={{ color: "var(--color-brand-500)" }}>Web Developer & Technical Instructor</p>
           <p className="max-w-2xl mx-auto leading-relaxed mb-8" style={{ color: "var(--color-text-secondary)" }}>
             With over 4 years of hands-on experience in web development and 75+ satisfied students worldwide,
