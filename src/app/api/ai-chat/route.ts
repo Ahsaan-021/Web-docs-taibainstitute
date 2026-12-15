@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server';
+import { loadKnowledge, retrieve, outline } from '@/lib/courseKnowledge';
 
 interface Message {
   role: 'user' | 'assistant' | 'system';
@@ -7,42 +8,36 @@ interface Message {
 
 export async function POST(req: NextRequest) {
   try {
-    const { messages, siteContext } = await req.json();
+    const { messages } = await req.json();
 
     const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
       return new Response(JSON.stringify({ error: 'Groq API key not configured' }), { status: 500 });
     }
 
-    let contextStr = 'Not loaded';
-    if (siteContext) {
-      try {
-        const parsed = typeof siteContext === 'string' ? JSON.parse(siteContext) : siteContext;
-        const intro = parsed.intro ? parsed.intro.substring(0, 1200) : '';
-        const html = parsed.html ? parsed.html.substring(0, 2000) : '';
-        const css = parsed.css ? parsed.css.substring(0, 2000) : '';
-        const wp = parsed.wordpress ? parsed.wordpress.substring(0, 1500) : '';
-        contextStr = [intro, html, css, wp].filter(Boolean).join('\n\n---\n\n');
-      } catch {
-        contextStr = siteContext.substring(0, 6000);
-      }
-    }
+    // Build context on the server from the live database (not from what the browser sends).
+    const history: Message[] = Array.isArray(messages) ? messages : [];
+    const lastUser = [...history].reverse().find((m) => m.role === 'user')?.content ?? '';
+    const recentUser = history.filter((m) => m.role === 'user').slice(-2).map((m) => m.content).join(' ');
+    const entries = await loadKnowledge();
+    const hits = retrieve(entries, `${lastUser} ${recentUser}`, 6);
+    const hitText = hits
+      .map((h) => `### ${h.kind}: ${h.title} (${h.href})\n${h.body.slice(0, 900)}`)
+      .join('\n\n');
+    const contextStr = `SITE OUTLINE:\n${outline(entries) || '(no topics found)'}\n\nMOST RELEVANT SITE CONTENT FOR THIS QUESTION:\n${hitText || '(nothing matched; use general knowledge)'}`;
 
     const systemPrompt = `You are "Course Agent", an AI tutor for WebDocs - a reference site for HTML, CSS, and WordPress/Elementor development, run by instructor Ahsan Yousaf.
 
 ABOUT THE MENTOR (answer questions about "mentor", "instructor", "teacher", "Ahsan", "ustaad"):
 - Name: Ahsan Yousaf
 - Role: Web Developer & Technical Instructor
-- Experience: 5 years in web development, 450+ projects delivered
+- Experience: 5+ years in web development (Shopify, WordPress, Wix, custom front-end), 450+ projects delivered
 - Teaches: HTML, CSS, JavaScript, WordPress, Elementor, Shopify, Wix, Figma, responsive design
 - AI workflow: uses ChatGPT, Claude and Elementor AI (Angie) for design, content and code review
 - PRIVACY RULE: The mentor's WhatsApp number and email address are personal contact details. NEVER share them unless the student explicitly asks for contact information (e.g. "contact number", "whatsapp", "email den"). If they ask, you may share: WhatsApp https://wa.me/923098298812, email meahsaanyousaf@gmail.com. Otherwise just tell them they can visit the Mentor page (/mentor) for more info.
 
-COURSE ROADMAP (WebDocs learning path):
-- Level 1 Foundation (4 weeks): HTML & CSS basics - intro to HTML, elements & structure, intro to CSS, styling & layouts
-- Level 2 Intermediate (6 weeks): WordPress & design - WordPress basics, themes, Elementor page builder, responsive layouts, WooCommerce intro
-- Level 3 Advanced (4 weeks): professional development - advanced WordPress, custom plugins, performance optimization, professional workflow
-- Total ~14 weeks at 5-7 hours/week. Lifetime access after enrollment. Site sections: /html, /css, /wordpress, /tailwind.
+SITE SECTIONS: /intro (how the web works), /html (HTML tags, with a live editor), /css (CSS topics, with a live editor), /wordpress (WordPress & Elementor), /tailwind (when published), /docs (flip-through course books for HTML and CSS), /mentor. Students sign in with an access code or a username & password created by the mentor.
+- Do NOT invent prices, fees, schedules, certificates, refund or "lifetime access" promises, or batch dates. If asked, say the mentor can confirm and point to the Mentor page.
 
 Your expertise:
 - HTML tags, attributes, semantics, accessibility
@@ -50,7 +45,7 @@ Your expertise:
 - WordPress basics, Elementor page builder, Astra theme
 - Code examples, best practices, debugging help
 
-Site content from WebDocs (READ IT FULLY FIRST - use this BEFORE general knowledge):
+Site content from WebDocs (loaded live from the course database - use this BEFORE general knowledge; mention the page link when it helps):
 ${contextStr}
 
 Guidelines:
