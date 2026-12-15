@@ -39,7 +39,7 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "var(--color-surface-secondary)" }}>
       <div className="w-full max-w-sm mx-4">
         <div className="text-center mb-8">
-          <Shield className="h-10 w-10 mx-auto mb-3" style={{ color: "var(--color-brand-500)" }} />
+          <Shield className="h-10 w-10 mx-auto mb-3" style={{ color: "var(--color-link)" }} />
           <h1 className="text-2xl font-bold">Admin Login</h1>
           <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>Enter admin password</p>
         </div>

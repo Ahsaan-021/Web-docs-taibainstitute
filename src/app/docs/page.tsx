@@ -34,7 +34,7 @@ export default function DocsIndexPage() {
           className="mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium"
           style={{
             backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)",
-            color: "var(--color-brand-500)",
+            color: "var(--color-link)",
           }}
         >
           <BookOpen className="h-3.5 w-3.5" />
@@ -96,7 +96,7 @@ export default function DocsIndexPage() {
 
                 <div
                   className="mt-4 flex items-center gap-1.5 text-sm font-semibold"
-                  style={{ color: "var(--color-brand-500)" }}
+                  style={{ color: "var(--color-link)" }}
                 >
                   Open book
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

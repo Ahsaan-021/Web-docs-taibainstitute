@@ -51,7 +51,7 @@ export default async function AdminDashboardPage() {
             <Link key={stat.label} href={stat.href} className="surface-card card-lift p-4 group block">
               <div className="flex items-center justify-between mb-3">
                 <span className="inline-flex p-2 rounded-lg" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)" }}>
-                  <stat.icon className="h-4 w-4" style={{ color: "var(--color-brand-500)" }} />
+                  <stat.icon className="h-4 w-4" style={{ color: "var(--color-link)" }} />
                 </span>
                 <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "var(--color-text-tertiary)" }} />
               </div>
@@ -69,7 +69,7 @@ export default async function AdminDashboardPage() {
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-medium border transition-colors hover:border-[var(--color-brand-400)]"
               style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-secondary)" }}
             >
-              <q.icon className="h-3.5 w-3.5" style={{ color: "var(--color-brand-500)" }} />
+              <q.icon className="h-3.5 w-3.5" style={{ color: "var(--color-link)" }} />
               {q.label}
             </Link>
           ))}
@@ -78,7 +78,7 @@ export default async function AdminDashboardPage() {
         <section id="users" className="scroll-mt-6 mb-8">
           <div className="mb-3">
             <h2 className="text-lg font-bold flex items-center gap-2">
-              <Users className="h-5 w-5" style={{ color: "var(--color-brand-500)" }} />
+              <Users className="h-5 w-5" style={{ color: "var(--color-link)" }} />
               Users
             </h2>
             <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
@@ -93,7 +93,7 @@ export default async function AdminDashboardPage() {
         <section id="codes" className="scroll-mt-6 mb-8">
           <div className="mb-3">
             <h2 className="text-lg font-bold flex items-center gap-2">
-              <KeyRound className="h-5 w-5" style={{ color: "var(--color-brand-500)" }} />
+              <KeyRound className="h-5 w-5" style={{ color: "var(--color-link)" }} />
               Access Codes
             </h2>
             <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>

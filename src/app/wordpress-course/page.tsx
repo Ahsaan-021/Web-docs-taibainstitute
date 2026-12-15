@@ -201,7 +201,7 @@ export default function WordPressCoursePage() {
             className="mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium"
             style={{
               backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)",
-              color: "var(--color-brand-500)",
+              color: "var(--color-link)",
             }}
           >
             <GraduationCap className="h-3.5 w-3.5" />
@@ -245,7 +245,7 @@ export default function WordPressCoursePage() {
                   className="rounded-xl border p-4"
                   style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
                 >
-                  <Icon className="mb-2 h-4 w-4" style={{ color: "var(--color-brand-500)" }} />
+                  <Icon className="mb-2 h-4 w-4" style={{ color: "var(--color-link)" }} />
                   <div className="text-xl font-bold leading-none">{s.value}</div>
                   <div className="mt-1 text-[11px] font-medium uppercase tracking-wide" style={{ color: "var(--color-text-tertiary)" }}>
                     {s.label}
@@ -288,7 +288,7 @@ export default function WordPressCoursePage() {
                     className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
                     style={{
                       backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)",
-                      color: "var(--color-brand-500)",
+                      color: "var(--color-link)",
                     }}
                   >
                     <Icon className="h-5 w-5" />
@@ -342,7 +342,7 @@ export default function WordPressCoursePage() {
       <section className="border-y" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface-secondary)" }}>
         <div className="mx-auto max-w-6xl px-4 py-14">
           <div className="mb-8 flex items-center gap-2">
-            <Sparkles className="h-4 w-4" style={{ color: "var(--color-brand-500)" }} />
+            <Sparkles className="h-4 w-4" style={{ color: "var(--color-link)" }} />
             <h2 className="text-2xl font-bold tracking-tight">Course ke baad aap kar sakenge</h2>
           </div>
 
@@ -385,7 +385,7 @@ export default function WordPressCoursePage() {
               "linear-gradient(120deg, color-mix(in srgb, var(--color-brand-500) 14%, transparent), color-mix(in srgb, var(--color-accent-500) 10%, transparent))",
           }}
         >
-          <Users className="mb-3 h-5 w-5" style={{ color: "var(--color-brand-500)" }} />
+          <Users className="mb-3 h-5 w-5" style={{ color: "var(--color-link)" }} />
           <h2 className="max-w-xl text-xl font-bold tracking-tight sm:text-2xl">
             Tayaar hain apni pehli WordPress website banane ke liye?
           </h2>

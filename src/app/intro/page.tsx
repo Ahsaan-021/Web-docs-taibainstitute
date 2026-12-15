@@ -77,7 +77,7 @@ function GoogleSearchDiagram() {
         {/* Site blocks */}
         <div className="p-3 space-y-2">
           <div className="flex items-center justify-between rounded-lg px-3 py-1.5" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 8%, transparent)" }}>
-            <span className="text-[10px] font-extrabold" style={{ color: "var(--color-brand-500)" }}>My Website</span>
+            <span className="text-[10px] font-extrabold" style={{ color: "var(--color-link)" }}>My Website</span>
             <div className="flex gap-2">
               {["Home", "About", "Contact"].map((l) => (
                 <span key={l} className="text-[9px] font-medium" style={{ color: "var(--color-text-secondary)" }}>{l}</span>
@@ -440,7 +440,7 @@ export default function IntroPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 md:py-16">
       <div className="text-center mb-14">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-5 border shadow-sm" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)", color: "var(--color-brand-500)", borderColor: "color-mix(in srgb, var(--color-brand-500) 20%, transparent)" }}>
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-5 border shadow-sm" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)", color: "var(--color-link)", borderColor: "color-mix(in srgb, var(--color-brand-500) 20%, transparent)" }}>
           <BookOpen className="h-3 w-3" />
           Getting Started
         </div>
@@ -512,10 +512,10 @@ export default function IntroPage() {
           <Link href="/html" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-lg shadow-brand-500/25" style={{ backgroundColor: "var(--color-brand-500)" }}>
             Learn HTML <ArrowRight className="h-3.5 w-3.5" />
           </Link>
-          <Link href="/css" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all hover:opacity-90 border" style={{ color: "var(--color-brand-500)", backgroundColor: "color-mix(in srgb, var(--color-brand-500) 8%, transparent)", borderColor: "color-mix(in srgb, var(--color-brand-500) 20%, transparent)" }}>
+          <Link href="/css" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all hover:opacity-90 border" style={{ color: "var(--color-link)", backgroundColor: "color-mix(in srgb, var(--color-brand-500) 8%, transparent)", borderColor: "color-mix(in srgb, var(--color-brand-500) 20%, transparent)" }}>
             Learn CSS <ArrowRight className="h-3.5 w-3.5" />
           </Link>
-          <Link href="/wordpress" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all hover:opacity-90 border" style={{ color: "var(--color-brand-500)", backgroundColor: "color-mix(in srgb, var(--color-brand-500) 8%, transparent)", borderColor: "color-mix(in srgb, var(--color-brand-500) 20%, transparent)" }}>
+          <Link href="/wordpress" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all hover:opacity-90 border" style={{ color: "var(--color-link)", backgroundColor: "color-mix(in srgb, var(--color-brand-500) 8%, transparent)", borderColor: "color-mix(in srgb, var(--color-brand-500) 20%, transparent)" }}>
             Learn WordPress <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

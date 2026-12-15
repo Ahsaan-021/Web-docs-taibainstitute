@@ -107,7 +107,7 @@ export function WordPressClient({
                   {active.week}
                 </span>
               )}
-              <h1 className="text-2xl md:text-3xl font-bold mb-2" style={{ color: "var(--color-brand-500)" }}>
+              <h1 className="text-2xl md:text-3xl font-bold mb-2" style={{ color: "var(--color-link)" }}>
                 {active.title}
               </h1>
               <div

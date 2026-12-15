@@ -153,11 +153,11 @@ export function HtmlAdminClient({ tags }: { tags: HtmlTag[] }) {
               {form.imageUrl && (
                 <div className="mt-2 flex items-center gap-2">
                   <img src={form.imageUrl} alt="preview" className="h-16 w-auto rounded" />
-                  <span className="text-sm" style={{ color: "var(--color-brand-500)" }}>Image uploaded</span>
+                  <span className="text-sm" style={{ color: "var(--color-link)" }}>Image uploaded</span>
                   <button onClick={() => setForm({ ...form, imageUrl: "" })} className="px-2 py-0.5 text-xs rounded bg-red-500 text-white">Remove</button>
                 </div>
               )}
-              {uploadingImage && <span className="text-sm" style={{ color: "var(--color-brand-500)" }}>Uploading...</span>}
+              {uploadingImage && <span className="text-sm" style={{ color: "var(--color-link)" }}>Uploading...</span>}
             </div>
             <div>
                 <label className="block text-sm font-medium mb-1">Video URL (YouTube or Vimeo) (optional)</label>

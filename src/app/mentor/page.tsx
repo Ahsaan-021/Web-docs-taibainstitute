@@ -31,7 +31,7 @@ const skills = [
     title: "Frontend Development",
     years: "5 years",
     proficiency: 95,
-    color: "var(--color-brand-500)",
+    color: "var(--color-link)",
     skills: ["HTML5 Semantic Markup", "CSS3 (Flexbox, Grid)", "Responsive Design", "Mobile-first Development"],
   },
   {
@@ -66,7 +66,7 @@ const philosophy = [
     title: "Practical & Project-Based",
     description: "Every concept is taught with hands-on projects. You're not just learning theory—you're building real websites from day one.",
     keyPoint: "Learn by doing, not by watching",
-    color: "var(--color-brand-500)",
+    color: "var(--color-link)",
   },
   {
     icon: Lightbulb,
@@ -173,7 +173,7 @@ export default function MentorPage() {
         <h2 className="text-2xl md:text-3xl font-extrabold mb-10 tracking-tight text-center">About Ahsan</h2>
         <div className="grid md:grid-cols-[2fr_3fr] gap-10">
           <div className="p-6 rounded-xl border-l-4" style={{ borderLeftColor: "var(--color-brand-500)", backgroundColor: "color-mix(in srgb, var(--color-brand-500) 5%, var(--color-surface))" }}>
-            <Quote className="h-8 w-8 mb-4" style={{ color: "var(--color-brand-500)" }} />
+            <Quote className="h-8 w-8 mb-4" style={{ color: "var(--color-link)" }} />
             <p className="text-lg italic leading-relaxed font-medium" style={{ color: "var(--color-brand-600)" }}>
               "I believe anyone can learn web development with the right guidance and practical examples."
             </p>

@@ -273,7 +273,7 @@ export default function HomePage() {
           {valueCards.map((card) => (
             <div key={card.title} className="card-lift p-7 rounded-xl border" style={{ backgroundColor: "var(--color-surface)" }}>
               <div className="inline-flex p-3 rounded-xl mb-5 shadow-md shadow-brand-500/15" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)" }}>
-                <card.icon className="h-6 w-6" style={{ color: "var(--color-brand-500)" }} />
+                <card.icon className="h-6 w-6" style={{ color: "var(--color-link)" }} />
               </div>
               <h3 className="text-lg font-bold mb-2 tracking-tight">{card.title}</h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>{card.description}</p>
@@ -390,7 +390,7 @@ export default function HomePage() {
                 <span className="text-xs font-medium" style={{ color: "var(--color-text-tertiary)" }}>{level.timeline}</span>
               </div>
               <div className="inline-flex p-3 rounded-xl mb-4 w-fit shadow-md" style={{ backgroundColor: "var(--color-surface)" }}>
-                <level.icon className="h-6 w-6" style={{ color: "var(--color-brand-500)" }} />
+                <level.icon className="h-6 w-6" style={{ color: "var(--color-link)" }} />
               </div>
               <h3 className="text-xl font-bold tracking-tight mb-1">{level.title}</h3>
               <p className="text-sm mb-6" style={{ color: "var(--color-text-secondary)" }}>{level.subtitle}</p>
@@ -398,13 +398,13 @@ export default function HomePage() {
                 {level.modules.map((m) => (
                   <div key={m} className="flex items-center gap-2.5 text-sm">
                     <span className="inline-flex h-5 w-5 items-center justify-center rounded-full shrink-0" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 15%, transparent)" }}>
-                      <Check className="h-3 w-3" style={{ color: "var(--color-brand-500)" }} />
+                      <Check className="h-3 w-3" style={{ color: "var(--color-link)" }} />
                     </span>
                     {m}
                   </div>
                 ))}
               </div>
-              <Link href={level.href} className="inline-flex items-center gap-1.5 text-sm font-bold group w-fit" style={{ color: "var(--color-brand-500)" }}>
+              <Link href={level.href} className="inline-flex items-center gap-1.5 text-sm font-bold group w-fit" style={{ color: "var(--color-link)" }}>
                 Explore <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
@@ -425,7 +425,7 @@ export default function HomePage() {
               {["Interactive code editor", "Live preview", "Immediate feedback", "Hands-on projects"].map((item) => (
                 <li key={item} className="flex items-center gap-3 text-sm font-medium">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full shrink-0" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 15%, transparent)" }}>
-                    <Check className="h-3.5 w-3.5" style={{ color: "var(--color-brand-500)" }} />
+                    <Check className="h-3.5 w-3.5" style={{ color: "var(--color-link)" }} />
                   </span>
                   {item}
                 </li>
@@ -464,7 +464,7 @@ export default function HomePage() {
             />
           </div>
           <h3 className="text-2xl md:text-3xl font-extrabold mb-1 tracking-tight">Ahsan Yousaf</h3>
-          <p className="text-base font-medium mb-5" style={{ color: "var(--color-brand-500)" }}>Web Developer & Technical Instructor</p>
+          <p className="text-base font-medium mb-5" style={{ color: "var(--color-link)" }}>Web Developer & Technical Instructor</p>
           <p className="max-w-2xl mx-auto leading-relaxed mb-8" style={{ color: "var(--color-text-secondary)" }}>
             With over 5 years of hands-on experience in web development and 450+ delivered projects,
             I bring real-world expertise to every lesson. From HTML and CSS to WordPress, Elementor,
@@ -478,7 +478,7 @@ export default function HomePage() {
               { icon: Globe, value: "World", label: "Global Reach" },
             ].map((s) => (
               <div key={s.label} className="p-4 rounded-xl border" style={{ backgroundColor: "var(--color-surface-secondary)" }}>
-                <s.icon className="h-5 w-5 mx-auto mb-1.5" style={{ color: "var(--color-brand-500)" }} />
+                <s.icon className="h-5 w-5 mx-auto mb-1.5" style={{ color: "var(--color-link)" }} />
                 <div className="text-xl font-extrabold tracking-tight">{s.value}</div>
                 <div className="text-xs" style={{ color: "var(--color-text-secondary)" }}>{s.label}</div>
               </div>
@@ -541,7 +541,7 @@ export default function HomePage() {
                   <span className="text-sm font-bold">{faq.q}</span>
                   <ChevronDown
                     className={`h-4 w-4 shrink-0 transition-transform duration-200 ${openFaq === i ? "rotate-180" : ""}`}
-                    style={{ color: "var(--color-brand-500)" }}
+                    style={{ color: "var(--color-link)" }}
                   />
                 </button>
                 {openFaq === i && (
@@ -575,7 +575,7 @@ export default function HomePage() {
               <Link
                 href="/html"
                 className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold transition-all hover:opacity-90 border-2"
-                style={{ borderColor: "var(--color-brand-500)", color: "var(--color-brand-500)" }}
+                style={{ borderColor: "var(--color-brand-500)", color: "var(--color-link)" }}
               >
                 Browse All Courses
               </Link>

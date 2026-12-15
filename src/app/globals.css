@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Text/icon accent that stays readable in both themes */
+:root { --color-link: var(--color-brand-500); }
+
 @theme static {
   --color-brand-50: #eef2ff;
   --color-brand-100: #e0e7ff;
@@ -42,6 +45,7 @@
 }
 
 .dark {
+  --color-link: #a5b4fc;
   --color-surface: #0b1020;
   --color-surface-secondary: #11182e;
   --color-surface-tertiary: #1a2340;
@@ -256,4 +260,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-float, .animate-float-delay, .animate-marquee { animation: none; }
+}
+
+/* Keep brand-colored text readable on dark backgrounds */
+.dark .text-brand-400,
+.dark .text-brand-500,
+.dark .text-brand-600,
+.dark .text-brand-700 {
+  color: var(--color-link);
 }

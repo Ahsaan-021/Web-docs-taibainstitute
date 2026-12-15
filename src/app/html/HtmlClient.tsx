@@ -82,7 +82,7 @@ export function HtmlClient({ tags }: { tags: HtmlTag[] }) {
 
           {active && (
             <div className="p-4 md:p-8 max-w-4xl content-card">
-              <h1 className="text-2xl md:text-3xl font-bold mb-2 font-mono" style={{ color: "var(--color-brand-500)" }}>
+              <h1 className="text-2xl md:text-3xl font-bold mb-2 font-mono" style={{ color: "var(--color-link)" }}>
                 {active.name}
               </h1>
               <div className="mb-6 leading-relaxed" style={{ color: "var(--color-text-secondary)" }} dangerouslySetInnerHTML={{ __html: active.description }} />
