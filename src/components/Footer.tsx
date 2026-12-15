@@ -8,7 +8,7 @@ const WHATSAPP_URL = "https://wa.me/9230988298812";
 
 export function Footer() {
   return (
-    <footer className="border-t mt-auto" style={{ borderColor: "#1a2138", backgroundColor: "#2d3748" }}>
+    <footer className="border-t mt-auto" style={{ borderColor: "#1b2542", backgroundColor: "#0b1020" }}>
       <div className="mx-auto max-w-7xl px-4 pt-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12">
           <div>
@@ -22,11 +22,11 @@ export function Footer() {
               A comprehensive reference for HTML, CSS, and WordPress/Elementor development.
               Built for learning and reference.
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium" style={{ backgroundColor: "rgba(91,125,255,0.2)", color: "#9db6ff" }}>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium" style={{ backgroundColor: "rgba(99,102,241,0.2)", color: "#c7d2fe" }}>
               Interactive Learning Platform
             </div>
             <p className="mt-4 text-sm" style={{ color: "#a0aec0" }}>
-              Made by <span style={{ color: "#7d9dff" }}>Ahsan Yousaf</span>
+              Made by <span style={{ color: "#a5b4fc" }}>Ahsan Yousaf</span>
             </p>
           </div>
 
@@ -52,15 +52,15 @@ export function Footer() {
             <h3 className="font-semibold text-sm mb-5 tracking-wide uppercase text-white">Connect</h3>
             <div className="flex flex-col gap-3">
               <Link href="/mentor" className="inline-flex items-center gap-2.5 text-sm w-fit transition-colors hover:text-white" style={{ color: "#cbd5e0" }}>
-                <User className="h-4 w-4" style={{ color: "#7d9dff" }} />
+                <User className="h-4 w-4" style={{ color: "#a5b4fc" }} />
                 Your Mentor
               </Link>
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-sm w-fit transition-colors hover:text-white" style={{ color: "#cbd5e0" }}>
-                <MessageCircle className="h-4 w-4" style={{ color: "#7d9dff" }} />
+                <MessageCircle className="h-4 w-4" style={{ color: "#a5b4fc" }} />
                 Contact on WhatsApp
               </a>
               <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2.5 text-sm w-fit transition-colors hover:text-white" style={{ color: "#cbd5e0" }}>
-                <Mail className="h-4 w-4" style={{ color: "#7d9dff" }} />
+                <Mail className="h-4 w-4" style={{ color: "#a5b4fc" }} />
                 Email Me
               </a>
               <button
@@ -68,19 +68,19 @@ export function Footer() {
                 className="inline-flex items-center gap-2.5 text-sm w-fit transition-colors hover:text-white"
                 style={{ color: "#cbd5e0" }}
               >
-                <ArrowUp className="h-4 w-4" style={{ color: "#7d9dff" }} />
+                <ArrowUp className="h-4 w-4" style={{ color: "#a5b4fc" }} />
                 Back to Top
               </button>
             </div>
           </div>
         </div>
 
-        <div className="border-t flex flex-col md:flex-row items-center justify-between gap-3 py-5" style={{ borderColor: "#4a5568" }}>
+        <div className="border-t flex flex-col md:flex-row items-center justify-between gap-3 py-5" style={{ borderColor: "#232e4d" }}>
           <div className="text-sm" style={{ color: "#a0aec0" }}>
             &copy; {new Date().getFullYear()} WebDocs. Built for learning and reference.
           </div>
           <div className="text-sm" style={{ color: "#a0aec0" }}>
-            Developed by <span style={{ color: "#7d9dff" }}>Ahsan Yousaf</span>
+            Developed by <span style={{ color: "#a5b4fc" }}>Ahsan Yousaf</span>
           </div>
         </div>
       </div>

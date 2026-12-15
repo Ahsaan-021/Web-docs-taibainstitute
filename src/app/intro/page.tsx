@@ -211,7 +211,7 @@ function WordPressDashboardSvg() {
 
       {/* Sidebar */}
       <rect x="4" y="32" width="112" height="234" rx="0" fill="#1d2327" />
-      <text x="18" y="54" fontSize="10" fontWeight="700" fill="#00d4ff">Dashboard</text>
+      <text x="18" y="54" fontSize="10" fontWeight="700" fill="#2dd4bf">Dashboard</text>
       {["Posts", "Pages", "Media", "Comments", "Appearance", "Plugins", "Users", "Settings"].map((m, i) => (
         <text key={m} x="18" y={80 + i * 22} fontSize="10" fill="#a7aaad">{m}</text>
       ))}

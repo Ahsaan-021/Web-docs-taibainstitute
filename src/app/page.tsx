@@ -205,26 +205,19 @@ export default function HomePage() {
   return (
     <div>
       {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden" style={{ backgroundColor: "var(--color-brand-600)" }}>
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-600 via-brand-500 to-accent-500" />
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.6) 1px, transparent 0)",
-            backgroundSize: "32px 32px",
-          }}
-        />
-        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full blur-3xl opacity-30" style={{ backgroundColor: "#00d4ff" }} />
-        <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full blur-3xl opacity-20" style={{ backgroundColor: "#ffffff" }} />
+      <section className="mentor-hero relative overflow-hidden">
+        <div className="hero-grid absolute inset-0" />
+        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full blur-3xl opacity-30" style={{ backgroundColor: "#2dd4bf" }} />
+        <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full blur-3xl opacity-25" style={{ backgroundColor: "#818cf8" }} />
 
         <div className="relative mx-auto max-w-7xl px-4 py-20 md:py-28 grid md:grid-cols-[3fr_2fr] gap-12 items-center">
           <div className="text-center md:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6" style={{ backgroundColor: "rgba(255,255,255,0.15)", color: "#ffffff" }}>
+            <div className="glass inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6" style={{ color: "#ffffff" }}>
               <Sparkles className="h-3 w-3" />
               Master Web Development
             </div>
             <h1 className="text-4xl md:text-6xl font-extrabold leading-[1.1] tracking-tight text-white mb-5">
-              Learn Web Development Like a Pro
+              Learn Web Development <span className="text-gradient whitespace-nowrap">Like a Pro</span>
             </h1>
             <p className="text-lg md:text-xl max-w-xl mx-auto md:mx-0 leading-relaxed" style={{ color: "rgba(255,255,255,0.9)" }}>
               Industry-ready skills in HTML, CSS, JavaScript, WordPress, Elementor, Shopify, Wix, Figma & AI Tools
@@ -242,14 +235,14 @@ export default function HomePage() {
             <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-8">
               <Link
                 href="/intro"
-                className="inline-flex items-center gap-1.5 px-6 py-3 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-xl shadow-cta-500/40"
+                className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-xl text-sm font-bold text-white transition-all hover:opacity-95 hover:-translate-y-0.5 shadow-xl shadow-cta-500/40"
                 style={{ backgroundColor: "var(--color-cta-500)" }}
               >
                 Start Learning <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/html"
-                className="inline-flex items-center gap-1.5 px-6 py-3 rounded-lg text-sm font-semibold text-white border-2 transition-all hover:bg-white hover:text-brand-600"
+                className="glass inline-flex items-center gap-1.5 px-7 py-3.5 rounded-xl text-sm font-semibold text-white transition-all hover:bg-white hover:text-brand-600"
                 style={{ borderColor: "rgba(255,255,255,0.6)" }}
               >
                 View Curriculum
@@ -259,7 +252,8 @@ export default function HomePage() {
 
           {/* Rotating official logo circle */}
           <div className="hidden md:flex relative h-80 items-center justify-center">
-            <div className="absolute h-64 w-64 rounded-full bg-white/10 backdrop-blur-sm border border-white/20" />
+            <div className="absolute h-72 w-72 rounded-full bg-white/10 backdrop-blur-sm border border-white/20" />
+            <div className="absolute h-56 w-56 rounded-full border border-white/20 animate-float" />
             <div
               key={logoIndex}
               className="animate-fade-in absolute h-44 w-44 rounded-full bg-white shadow-2xl flex flex-col items-center justify-center gap-3"

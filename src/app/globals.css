@@ -1,52 +1,123 @@
 @import "tailwindcss";
 
-@theme {
-  --color-brand-50: #f0f4ff;
-  --color-brand-100: #e0eaff;
-  --color-brand-200: #c3d6ff;
-  --color-brand-300: #9db6ff;
-  --color-brand-400: #7d9dff;
-  --color-brand-500: #5b7dff;
-  --color-brand-600: #4a63e8;
-  --color-brand-700: #3b4fc4;
-  --color-brand-800: #32409d;
-  --color-brand-900: #2b387b;
-  --color-brand-950: #1e2452;
-  --color-accent-300: #7ae4ff;
-  --color-accent-400: #33dcff;
-  --color-accent-500: #00d4ff;
-  --color-accent-600: #00a8cc;
-  --color-cta-400: #ff8d8d;
-  --color-cta-500: #ff6b6b;
-  --color-cta-600: #e53e3e;
-  --color-cta-700: #c53030;
+@theme static {
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #5a5ee8;
+  --color-brand-600: #4a49d6;
+  --color-brand-700: #3d3bb8;
+  --color-brand-800: #33328f;
+  --color-brand-900: #2b2a73;
+  --color-brand-950: #1a1947;
+  --color-accent-300: #5eead4;
+  --color-accent-400: #2dd4bf;
+  --color-accent-500: #14b8a6;
+  --color-accent-600: #0f8f83;
+  --color-cta-400: #fb923c;
+  --color-cta-500: #ea580c;
+  --color-cta-600: #c2410c;
+  --color-cta-700: #9a3412;
   --color-surface: #ffffff;
-  --color-surface-secondary: #f7fafc;
-  --color-surface-tertiary: #f1f5f9;
-  --color-border: #e2e8f0;
-  --color-text-primary: #2d3748;
-  --color-text-secondary: #4a5568;
-  --color-text-tertiary: #718096;
-  --font-heading: "Inter", sans-serif;
-  --font-body: "Inter", sans-serif;
-}
-
-.dark {
-  --color-surface: #0f172a;
-  --color-surface-secondary: #1e293b;
-  --color-surface-tertiary: #334155;
-  --color-border: #334155;
-  --color-text-primary: #f1f5f9;
-  --color-text-secondary: #94a3b8;
+  --color-surface-secondary: #f6f7fb;
+  --color-surface-tertiary: #eceff7;
+  --color-border: #e3e7f1;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
   --color-text-tertiary: #64748b;
 }
 
+/* Fonts come from next/font (see layout.tsx), which sets --font-inter / --font-jakarta / --font-jetbrains. */
+:root {
+  --font-heading: var(--font-jakarta, "Plus Jakarta Sans"), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif;
+  --font-code: var(--font-jetbrains, "JetBrains Mono"), ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+}
+
+.dark {
+  --color-surface: #0b1020;
+  --color-surface-secondary: #11182e;
+  --color-surface-tertiary: #1a2340;
+  --color-border: #232e4d;
+  --color-text-primary: #e8ecf8;
+  --color-text-secondary: #a3aed0;
+  --color-text-tertiary: #7b87ad;
+}
+
+html { scroll-behavior: smooth; }
+
+::selection {
+  background: color-mix(in srgb, var(--color-brand-500) 28%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
 .mentor-hero {
-  background: linear-gradient(125deg, #3b4fc4 0%, #4a63e8 35%, #5b7dff 70%, #00a8cc 100%);
+  background:
+    radial-gradient(60% 80% at 85% 0%, rgba(45, 212, 191, 0.35), transparent 60%),
+    linear-gradient(135deg, #2b2a73 0%, #4a49d6 55%, #5a5ee8 100%);
 }
 
 .dark .mentor-hero {
-  background: linear-gradient(125deg, #1e2452 0%, #2b387b 40%, #3b4fc4 75%, #0e7490 100%);
+  background:
+    radial-gradient(60% 80% at 85% 0%, rgba(45, 212, 191, 0.22), transparent 60%),
+    linear-gradient(135deg, #0b1020 0%, #1a1947 55%, #33328f 100%);
+}
+
+/* Subtle grid used on hero sections */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #ffffff 0%, #99f6e4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-brand {
+  background: linear-gradient(90deg, var(--color-brand-500), var(--color-accent-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.surface-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+}
+
+.dark .surface-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
 }
 
 body {
@@ -66,7 +137,7 @@ body {
   font-size: 14px;
 }
 .cm-editor .cm-scroller {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-code);
 }
 
 @keyframes fadeIn {
@@ -141,7 +212,7 @@ body {
 
 .card-hover:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1);
+  box-shadow: 0 8px 30px rgba(90, 94, 232, 0.12);
 }
 
 .nav-link {
@@ -159,7 +230,7 @@ body {
 .card-lift:hover {
   transform: translateY(-3px);
   border-color: color-mix(in srgb, var(--color-brand-500) 30%, var(--color-border));
-  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.12);
+  box-shadow: 0 16px 36px -8px rgba(90, 94, 232, 0.22);
 }
 
 :root {
@@ -175,4 +246,14 @@ body {
     background-color: #ffffff;
     color: #1e293b;
   }
+}
+
+/* Admin: leave room for the fixed mobile top bar */
+@media (max-width: 767px) {
+  body:has(.admin-mobile-bar) { padding-top: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-float, .animate-float-delay, .animate-marquee { animation: none; }
 }

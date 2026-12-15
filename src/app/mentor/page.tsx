@@ -112,32 +112,35 @@ export default function MentorPage() {
     <div>
       {/* ===== HERO PROFILE ===== */}
       <section className="mentor-hero relative overflow-hidden">
-        <div className="absolute -top-24 -right-24 h-80 w-80 rounded-full blur-3xl opacity-30" style={{ backgroundColor: "#00d4ff" }} />
+        <div className="hero-grid absolute inset-0" />
+        <div className="absolute -top-24 -right-24 h-80 w-80 rounded-full blur-3xl opacity-30" style={{ backgroundColor: "#2dd4bf" }} />
         <div className="absolute inset-x-0 bottom-0 h-16" style={{ background: "linear-gradient(to top, var(--color-surface), transparent)" }} />
 
         <div className="relative mx-auto max-w-3xl px-4 py-16 md:py-20 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-7" style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.25)" }}>
-            <Sparkles className="h-3 w-3" style={{ color: "#00d4ff" }} />
+            <Sparkles className="h-3 w-3" style={{ color: "#2dd4bf" }} />
             Your Instructor
           </div>
 
-          <img
-            src="https://res.cloudinary.com/akvujdr3/image/upload/v1785224163/mentor_xwwhtf.png"
-            alt="Ahsan Yousaf"
-            className="w-36 h-36 md:w-44 md:h-44 rounded-full object-cover border-4 mx-auto mb-6 shadow-2xl"
-            style={{ borderColor: "rgba(255,255,255,0.3)" }}
-          />
+          <div className="mx-auto mb-6 w-fit rounded-full p-1.5" style={{ background: "linear-gradient(135deg, #2dd4bf, #818cf8)" }}>
+            <img
+              src="https://res.cloudinary.com/akvujdr3/image/upload/v1785224163/mentor_xwwhtf.png"
+              alt="Ahsan Yousaf"
+              className="w-36 h-36 md:w-44 md:h-44 rounded-full object-cover border-4 shadow-2xl"
+              style={{ borderColor: "rgba(11,16,32,0.35)" }}
+            />
+          </div>
 
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-2 tracking-tight">Ahsan Yousaf</h1>
+          <h1 className="text-4xl md:text-6xl font-extrabold mb-2 tracking-tight text-gradient">Ahsan Yousaf</h1>
           <p className="text-lg md:text-xl font-medium mb-6" style={{ color: "rgba(255,255,255,0.9)" }}>
             Web Developer &amp; Technical Instructor
           </p>
-          <div className="mx-auto h-1 w-20 rounded-full mb-9" style={{ backgroundColor: "#00d4ff" }} />
+          <div className="mx-auto h-1 w-20 rounded-full mb-9" style={{ backgroundColor: "#2dd4bf" }} />
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-2xl mx-auto">
             {stats.map((s) => (
-              <div key={s.label} className="p-4 rounded-xl" style={{ backgroundColor: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.18)" }}>
-                <s.icon className="h-5 w-5 mx-auto mb-1.5" style={{ color: "#00d4ff" }} />
+              <div key={s.label} className="glass p-4 rounded-2xl">
+                <s.icon className="h-5 w-5 mx-auto mb-1.5" style={{ color: "#2dd4bf" }} />
                 <div className="text-2xl font-extrabold text-white tracking-tight">{s.value}</div>
                 <div className="text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.8)" }}>{s.label}</div>
               </div>
