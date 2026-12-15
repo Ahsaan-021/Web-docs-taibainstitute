@@ -47,7 +47,7 @@ export function VideoLightbox({ src, poster, title, className = "" }: Props) {
           </span>
         </span>
         <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
-          Watch · 14 sec
+          Watch · 30 sec
         </span>
       </button>
 

@@ -77,7 +77,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="absolute inset-x-0 top-0 z-50 px-3 pt-2 sm:px-4">
+      <header className="sticky top-0 z-50 -mb-16 px-3 pt-2 sm:px-4">
         <div
           className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-2xl border pl-3 pr-2 backdrop-blur-xl transition-all duration-300"
           style={{
