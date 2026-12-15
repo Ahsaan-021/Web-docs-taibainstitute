@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { AdminSidebar } from "../AdminSidebar";
-import { CodeGenerator } from "./CodeGenerator";
-import { StudentManager } from "./StudentManager";
 import { Code2, Palette, Globe, Users, KeyRound, Bot, ArrowUpRight, Image, List } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -21,8 +19,8 @@ export default async function AdminDashboardPage() {
   ]);
 
   const stats = [
-    { label: "Active users", count: studentCount, icon: Users, href: "#users" },
-    { label: "Unused access codes", count: activeCodes, icon: KeyRound, href: "#codes" },
+    { label: "Active users", count: studentCount, icon: Users, href: "/admin/users" },
+    { label: "Unused access codes", count: activeCodes, icon: KeyRound, href: "/admin/codes" },
     { label: "HTML tags", count: htmlCount, icon: Code2, href: "/admin/html" },
     { label: "CSS topics", count: cssCount, icon: Palette, href: "/admin/css" },
     { label: "WordPress topics", count: wpCount, icon: Globe, href: "/admin/wordpress" },
@@ -75,35 +73,18 @@ export default async function AdminDashboardPage() {
           ))}
         </div>
 
-        <section id="users" className="scroll-mt-6 mb-8">
-          <div className="mb-3">
-            <h2 className="text-lg font-bold flex items-center gap-2">
-              <Users className="h-5 w-5" style={{ color: "var(--color-link)" }} />
-              Users
-            </h2>
-            <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
-              Create a username and password for each student. They sign in from the &quot;Username &amp; Password&quot; tab.
-            </p>
-          </div>
-          <div className="surface-card p-5 md:p-6">
-            <StudentManager />
-          </div>
-        </section>
-
-        <section id="codes" className="scroll-mt-6 mb-8">
-          <div className="mb-3">
-            <h2 className="text-lg font-bold flex items-center gap-2">
-              <KeyRound className="h-5 w-5" style={{ color: "var(--color-link)" }} />
-              Access Codes
-            </h2>
-            <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
-              One-time codes for quick access. Each code works once and expires.
-            </p>
-          </div>
-          <div className="surface-card p-5 md:p-6">
-            <CodeGenerator />
-          </div>
-        </section>
+        <div className="grid sm:grid-cols-2 gap-4 mb-8">
+          <Link href="/admin/users" className="surface-card card-lift p-5 block">
+            <Users className="h-5 w-5 mb-2" style={{ color: "var(--color-link)" }} />
+            <div className="font-bold">Users</div>
+            <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>Add students with a username and password, reset or disable them.</p>
+          </Link>
+          <Link href="/admin/codes" className="surface-card card-lift p-5 block">
+            <KeyRound className="h-5 w-5 mb-2" style={{ color: "var(--color-link)" }} />
+            <div className="font-bold">Access Codes</div>
+            <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>Generate one-time codes for quick access.</p>
+          </Link>
+        </div>
 
         <section className="mb-4">
           <div className="surface-card p-5 flex items-start gap-4">

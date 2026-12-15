@@ -18,8 +18,8 @@ const groups: { title: string; items: Item[] }[] = [
   {
     title: "People & Access",
     items: [
-      { href: "/admin/dashboard#users", label: "Users", icon: Users },
-      { href: "/admin/dashboard#codes", label: "Access Codes", icon: KeyRound },
+      { href: "/admin/users", label: "Users", icon: Users },
+      { href: "/admin/codes", label: "Access Codes", icon: KeyRound },
     ],
   },
   {
