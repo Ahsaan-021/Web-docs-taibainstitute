@@ -124,3 +124,27 @@ model Student {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 }
+
+model Book {
+  id        String     @id @default(cuid())
+  slug      String     @unique
+  title     String
+  subtitle  String     @default("")
+  accent    String     @default("#5a5ee8")
+  published Boolean    @default(true)
+  order     Int        @default(0)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  pages     BookPage[]
+}
+
+model BookPage {
+  id     String @id @default(cuid())
+  bookId String
+  n      Int
+  src    String
+  text   String @default("")
+  book   Book   @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([bookId, n])
+}

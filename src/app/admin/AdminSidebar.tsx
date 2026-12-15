@@ -28,6 +28,7 @@ const groups: { title: string; items: Item[] }[] = [
       { href: "/admin/html", label: "HTML Tags", icon: Code2 },
       { href: "/admin/css", label: "CSS Topics", icon: Palette },
       { href: "/admin/tailwind", label: "Tailwind CSS", icon: Wind },
+      { href: "/admin/books", label: "Course Books", icon: BookOpen },
       { href: "/admin/wordpress", label: "WordPress Topics", icon: Globe },
       { href: "/admin/media", label: "Media Library", icon: Image },
     ],
@@ -53,7 +54,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
           <div className="space-y-0.5">
             {group.items.map((item) => {
               const hasHash = item.href.includes("#");
-              const isActive = !hasHash && pathname === item.href;
+              const isActive = !hasHash && (pathname === item.href || (item.href !== "/admin/dashboard" && pathname.startsWith(item.href + "/")));
               const Icon = item.icon;
               return (
                 <Link

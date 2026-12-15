@@ -27,6 +27,8 @@ export function BookReader({ slug, title, subtitle, accent, pages }: Props) {
   const total = pages.length;
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);
+  // leaf = the page that is currently turning (book-style flip)
+  const [leaf, setLeaf] = useState<{ from: number; to: number; dir: 1 | -1 } | null>(null);
   const [showIndex, setShowIndex] = useState(false);
   const [isFs, setIsFs] = useState(false);
   const [loaded, setLoaded] = useState<Record<number, boolean>>({});
@@ -39,7 +41,11 @@ export function BookReader({ slug, title, subtitle, accent, pages }: Props) {
     (next: number, direction?: 1 | -1) => {
       const clamped = Math.max(0, Math.min(total - 1, next));
       if (clamped === idxRef.current) return;
-      setDir(direction ?? (clamped > idxRef.current ? 1 : -1));
+      const d = direction ?? (clamped > idxRef.current ? 1 : -1);
+      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      const adjacent = Math.abs(clamped - idxRef.current) === 1;
+      setDir(d);
+      setLeaf(adjacent && !reduce ? { from: idxRef.current, to: clamped, dir: d } : null);
       idxRef.current = clamped;
       setIndex(clamped);
     },
@@ -213,41 +219,62 @@ export function BookReader({ slug, title, subtitle, accent, pages }: Props) {
       >
         {/* page */}
         <div className="flex min-h-0 w-full max-w-[1180px] flex-1 flex-col items-center justify-center gap-2.5">
-          <div
-            key={page.n}
-            className="relative aspect-video max-h-full w-full overflow-hidden rounded-lg bg-[#0b1729] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10"
-            style={{
-              animation: `pageTurn${dir === 1 ? "Next" : "Prev"} 420ms cubic-bezier(0.22, 0.61, 0.36, 1)`,
-              transformOrigin: dir === 1 ? "left center" : "right center",
-            }}
-          >
-            {!loaded[page.n] && (
-              <div className="absolute inset-0 animate-pulse bg-white/[0.04]" />
-            )}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={page.src}
-              alt={`${title} — page ${page.n}${page.text ? `: ${page.text.slice(0, 140)}` : ""}`}
-              className="h-full w-full object-contain"
-              draggable={false}
-              onLoad={() => setLoaded((prev) => ({ ...prev, [page.n]: true }))}
-            />
+          <div className="book-wrap relative aspect-video max-h-full w-full">
+            {/* page-stack edge (gives the slide a book feel) */}
+            <div className="book-edge pointer-events-none absolute inset-0 rounded-lg" />
+            <div className="relative h-full w-full overflow-hidden rounded-lg bg-[#0b1729] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10" style={{ perspective: "1800px" }}>
+              {/* base: the page that is revealed (next) or being covered (prev) */}
+              {!loaded[pages[leaf ? (leaf.dir === 1 ? leaf.to : leaf.from) : index].n] && (
+                <div className="absolute inset-0 animate-pulse bg-white/[0.04]" />
+              )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={`base-${leaf ? (leaf.dir === 1 ? leaf.to : leaf.from) : index}`}
+                src={pages[leaf ? (leaf.dir === 1 ? leaf.to : leaf.from) : index].src}
+                alt={`${title} — page ${page.n}${page.text ? `: ${page.text.slice(0, 140)}` : ""}`}
+                className="absolute inset-0 h-full w-full object-contain"
+                draggable={false}
+                onLoad={() => setLoaded((prev) => ({ ...prev, [pages[index].n]: true }))}
+              />
 
-            {/* click zones */}
-            <button
-              onClick={() => go(idxRef.current - 1, -1)}
-              disabled={index === 0}
-              className="group absolute left-0 top-0 h-full w-1/3 cursor-w-resize disabled:cursor-default"
-              aria-label="Previous page"
-              tabIndex={-1}
-            />
-            <button
-              onClick={() => go(idxRef.current + 1, 1)}
-              disabled={index === total - 1}
-              className="group absolute right-0 top-0 h-full w-1/3 cursor-e-resize disabled:cursor-default"
-              aria-label="Next page"
-              tabIndex={-1}
-            />
+              {/* turning leaf */}
+              {leaf && (
+                <div
+                  key={`leaf-${leaf.from}-${leaf.to}`}
+                  className={`book-leaf ${leaf.dir === 1 ? "book-leaf-next" : "book-leaf-prev"} absolute inset-0`}
+                  onAnimationEnd={() => setLeaf(null)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={pages[leaf.dir === 1 ? leaf.from : leaf.to].src}
+                    alt=""
+                    aria-hidden
+                    className="h-full w-full bg-[#0b1729] object-contain"
+                    draggable={false}
+                  />
+                  <div className="book-leaf-shade pointer-events-none absolute inset-0" />
+                </div>
+              )}
+
+              {/* spine shadow */}
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-black/35 to-transparent" />
+
+              {/* click zones */}
+              <button
+                onClick={() => go(idxRef.current - 1, -1)}
+                disabled={index === 0}
+                className="group absolute left-0 top-0 z-10 h-full w-1/3 cursor-w-resize disabled:cursor-default"
+                aria-label="Previous page"
+                tabIndex={-1}
+              />
+              <button
+                onClick={() => go(idxRef.current + 1, 1)}
+                disabled={index === total - 1}
+                className="group absolute right-0 top-0 z-10 h-full w-1/3 cursor-e-resize disabled:cursor-default"
+                aria-label="Next page"
+                tabIndex={-1}
+              />
+            </div>
           </div>
 
           {/* page number under the page */}
@@ -350,25 +377,44 @@ export function BookReader({ slug, title, subtitle, accent, pages }: Props) {
       )}
 
       <style jsx global>{`
-        @keyframes pageTurnNext {
-          from {
-            opacity: 0.25;
-            transform: perspective(1600px) rotateY(-14deg) translateX(46px);
-          }
-          to {
-            opacity: 1;
-            transform: perspective(1600px) rotateY(0deg) translateX(0);
-          }
+        .book-edge {
+          box-shadow: 3px 3px 0 -1px #0e1a2e, 5px 5px 0 -2px #1a2a45, 7px 7px 0 -3px #0e1a2e;
+          transform: translate(0, 0);
         }
-        @keyframes pageTurnPrev {
-          from {
-            opacity: 0.25;
-            transform: perspective(1600px) rotateY(14deg) translateX(-46px);
-          }
-          to {
-            opacity: 1;
-            transform: perspective(1600px) rotateY(0deg) translateX(0);
-          }
+        .book-leaf {
+          transform-origin: left center;
+          transform-style: preserve-3d;
+          backface-visibility: hidden;
+          will-change: transform;
+        }
+        .book-leaf-next {
+          animation: leafNext 620ms cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+        }
+        .book-leaf-prev {
+          animation: leafPrev 620ms cubic-bezier(0.25, 0.05, 0.45, 1) forwards;
+        }
+        .book-leaf-shade {
+          background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 60%);
+          animation: leafShade 620ms ease-in-out forwards;
+        }
+        .book-leaf-prev .book-leaf-shade {
+          animation-direction: reverse;
+        }
+        @keyframes leafNext {
+          from { transform: rotateY(0deg); }
+          to { transform: rotateY(-100deg); opacity: 0.2; }
+        }
+        @keyframes leafPrev {
+          from { transform: rotateY(-100deg); opacity: 0.2; }
+          to { transform: rotateY(0deg); }
+        }
+        @keyframes leafShade {
+          0% { opacity: 0; }
+          45% { opacity: 1; }
+          100% { opacity: 0.2; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .book-leaf { animation: none !important; display: none; }
         }
       `}</style>
     </div>
