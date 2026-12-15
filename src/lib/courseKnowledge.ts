@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { getPublishedBooks } from '@/lib/books';
+import { getWpModules } from '@/lib/wpCourse';
 
 export type KnowledgeEntry = { kind: string; title: string; href: string; body: string };
 
@@ -14,12 +15,13 @@ async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
 export async function loadKnowledge(): Promise<KnowledgeEntry[]> {
   if (cache && Date.now() - cache.at < TTL) return cache.entries;
 
-  const [html, css, wp, tw, books] = await Promise.all([
+  const [html, css, wp, tw, books, wpMods] = await Promise.all([
     safe(() => prisma.htmlTag.findMany({ where: { published: true }, orderBy: { order: 'asc' } }), [] as any[]),
     safe(() => prisma.cssTopic.findMany({ where: { published: true }, orderBy: { order: 'asc' } }), [] as any[]),
     safe(() => prisma.wordPressTopic.findMany({ where: { published: true }, orderBy: { order: 'asc' } }), [] as any[]),
     safe(() => prisma.tailwindTopic.findMany({ where: { published: true }, orderBy: { order: 'asc' } }), [] as any[]),
     safe(() => getPublishedBooks(), [] as Awaited<ReturnType<typeof getPublishedBooks>>),
+    safe(() => getWpModules(), [] as Awaited<ReturnType<typeof getWpModules>>),
   ]);
 
   const entries: KnowledgeEntry[] = [];
@@ -27,6 +29,7 @@ export async function loadKnowledge(): Promise<KnowledgeEntry[]> {
   for (const t of css) entries.push({ kind: 'CSS', title: t.title, href: '/css', body: `${t.description}${t.codeExample ? `\nExample:\n${t.codeExample}` : ''}` });
   for (const t of tw) entries.push({ kind: 'Tailwind', title: t.title, href: '/tailwind', body: `${t.description}${t.codeExample ? `\nExample:\n${t.codeExample}` : ''}` });
   for (const t of wp) entries.push({ kind: 'WordPress', title: t.title, href: '/wordpress', body: `${t.description}${t.week ? ` (Week ${t.week})` : ''}` });
+  for (const m of wpMods) entries.push({ kind: 'WordPress course', title: `Module ${m.n}: ${m.title}`, href: '/wordpress-course', body: `${m.summary}\nTopics: ${m.topics.join('; ')}\nTools: ${m.tools.join(', ')}` });
   for (const b of books) {
     for (const p of b.pages) {
       if (p.text && p.text.trim()) entries.push({ kind: `${b.title} book`, title: `${b.title} book, page ${p.n}`, href: `/docs/${b.slug}?page=${p.n}`, body: p.text });

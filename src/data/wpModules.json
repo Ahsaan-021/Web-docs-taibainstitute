@@ -1,0 +1,150 @@
+[
+ {
+  "n": 1,
+  "title": "Introduction to WordPress",
+  "icon": "BookOpen",
+  "summary": "WordPress kya hai, kaun se version se shuru karein, aur local vs live server ka farq.",
+  "topics": [
+   "WordPress kya hai?",
+   "WordPress.com vs WordPress.org",
+   "Localhost aur Live server ka concept"
+  ],
+  "tools": [
+   "Concepts"
+  ]
+ },
+ {
+  "n": 2,
+  "title": "Installation & Setup",
+  "icon": "Download",
+  "summary": "Local machine par WordPress install karna aur dashboard ki poori samajh.",
+  "topics": [
+   "Localhost setup (XAMPP / MAMP / Laragon)",
+   "WordPress installation on localhost",
+   "Dashboard overview",
+   "Settings — General, Reading, Permalinks"
+  ],
+  "tools": [
+   "Laragon",
+   "XAMPP"
+  ]
+ },
+ {
+  "n": 3,
+  "title": "Page Builders",
+  "icon": "Layout",
+  "summary": "Elementor aur WPBakery ke saath zero se page banane ka poora tareeqa.",
+  "topics": [
+   "Elementor / WPBakery introduction",
+   "Page building from scratch",
+   "Global widgets & templates",
+   "Responsive design in page builders"
+  ],
+  "tools": [
+   "Elementor",
+   "WPBakery"
+  ]
+ },
+ {
+  "n": 4,
+  "title": "Plugins",
+  "icon": "Puzzle",
+  "summary": "Zaroori plugins — security, SEO, cache aur forms — install aur configure karna.",
+  "topics": [
+   "Must-have plugins (Security, SEO, Cache, Forms)",
+   "Plugin installation & setup",
+   "Contact form creation"
+  ],
+  "tools": [
+   "Plugins"
+  ]
+ },
+ {
+  "n": 5,
+  "title": "Figma to WordPress",
+  "icon": "Frame",
+  "summary": "Design ko pixel se page tak le jaana — mockup dekh kar WordPress build karna.",
+  "topics": [
+   "Figma mockup overview",
+   "Converting Figma design to WordPress page"
+  ],
+  "tools": [
+   "Figma",
+   "Elementor"
+  ]
+ },
+ {
+  "n": 6,
+  "title": "Pages & Navigation",
+  "icon": "Navigation",
+  "summary": "Pages banana, menu structure aur header/footer customize karna.",
+  "topics": [
+   "Creating pages (Home, About, Contact, Blog, Shop)",
+   "Menu creation & customization",
+   "Header & Footer customization"
+  ],
+  "tools": [
+   "Menus"
+  ]
+ },
+ {
+  "n": 7,
+  "title": "Page Editors & Design",
+  "icon": "PenTool",
+  "summary": "Gutenberg se le kar Elementor advanced design aur responsive testing tak.",
+  "topics": [
+   "WordPress default editor (Gutenberg)",
+   "Elementor advanced design",
+   "Responsive testing & adjustments"
+  ],
+  "tools": [
+   "Gutenberg",
+   "Elementor"
+  ]
+ },
+ {
+  "n": 8,
+  "title": "WooCommerce",
+  "icon": "ShoppingCart",
+  "summary": "Online store — products, cart, checkout aur payment gateway ka setup.",
+  "topics": [
+   "Installing WooCommerce",
+   "Product setup (simple, variable)",
+   "Cart, Checkout, Payment gateway setup",
+   "WooCommerce customization"
+  ],
+  "tools": [
+   "WooCommerce"
+  ]
+ },
+ {
+  "n": 9,
+  "title": "CPT & ACF",
+  "icon": "Database",
+  "summary": "Custom Post Types aur Advanced Custom Fields se dynamic content banana.",
+  "topics": [
+   "CPT introduction & use cases",
+   "Creating CPT with plugin or code",
+   "Adding custom fields with ACF",
+   "Displaying custom fields on frontend"
+  ],
+  "tools": [
+   "CPT",
+   "ACF"
+  ]
+ },
+ {
+  "n": 10,
+  "title": "Website Migration",
+  "icon": "MoveRight",
+  "summary": "Localhost se live server tak — domain, hosting aur backup ka complete process.",
+  "topics": [
+   "Migration from localhost to live server",
+   "Domain & hosting setup",
+   "WordPress backup & restore"
+  ],
+  "tools": [
+   "Migration"
+  ]
+ }
+]

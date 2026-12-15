@@ -148,3 +148,16 @@ model BookPage {
 
   @@index([bookId, n])
 }
+
+model WpModule {
+  id        String   @id @default(cuid())
+  n         Int
+  title     String
+  icon      String   @default("BookOpen")
+  summary   String   @default("")
+  topics    String   @default("[]")
+  tools     String   @default("[]")
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

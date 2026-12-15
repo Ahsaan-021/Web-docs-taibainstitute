@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   LayoutDashboard, Code2, Palette, Globe, Image, BookOpen, List, ExternalLink,
-  Users, KeyRound, Wind, Menu, X, LogOut, Eye,
+  Users, KeyRound, Wind, GraduationCap, Menu, X, LogOut, Eye,
 } from "lucide-react";
 
 type Item = { href: string; label: string; icon: React.ComponentType<{ className?: string }> };
@@ -30,6 +30,7 @@ const groups: { title: string; items: Item[] }[] = [
       { href: "/admin/tailwind", label: "Tailwind CSS", icon: Wind },
       { href: "/admin/books", label: "Course Books", icon: BookOpen },
       { href: "/admin/wordpress", label: "WordPress Topics", icon: Globe },
+      { href: "/admin/wp-course", label: "WordPress Course", icon: GraduationCap },
       { href: "/admin/media", label: "Media Library", icon: Image },
     ],
   },

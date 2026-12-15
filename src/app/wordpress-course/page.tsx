@@ -1,413 +1,153 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BookOpen,
-  Database,
-  Download,
-  Frame,
-  GraduationCap,
-  Layout,
-  LayoutTemplate,
-  MoveRight,
-  Navigation,
-  PenTool,
-  Puzzle,
-  Rocket,
-  ShoppingCart,
-  Sparkles,
-  Users,
-  Wrench,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, BookOpen, Check, Frame, GraduationCap, Rocket, ShoppingCart, Sparkles, Users, Wrench, Zap, LayoutTemplate } from "lucide-react";
+import { getWpModules } from "@/lib/wpCourse";
+import { ICONS } from "@/lib/wpCourseIcons";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "WordPress Complete Course — WebDocs",
-  description:
-    "WordPress ka complete course: installation, Elementor, plugins, WooCommerce, custom post types aur website migration — 10 modules.",
+  description: "WordPress ka complete course: installation, Elementor, plugins, WooCommerce, custom post types aur website migration.",
 };
-
-type Module = {
-  n: number;
-  title: string;
-  icon: React.ComponentType<{ className?: string }>;
-  summary: string;
-  topics: string[];
-  tools: string[];
-};
-
-const MODULES: Module[] = [
-  {
-    n: 1,
-    title: "Introduction to WordPress",
-    icon: BookOpen,
-    summary: "WordPress kya hai, kaun se version se shuru karein, aur local vs live server ka farq.",
-    topics: [
-      "WordPress kya hai?",
-      "WordPress.com vs WordPress.org",
-      "Localhost aur Live server ka concept",
-    ],
-    tools: ["Concepts"],
-  },
-  {
-    n: 2,
-    title: "Installation & Setup",
-    icon: Download,
-    summary: "Local machine par WordPress install karna aur dashboard ki poori samajh.",
-    topics: [
-      "Localhost setup (XAMPP / MAMP / Laragon)",
-      "WordPress installation on localhost",
-      "Dashboard overview",
-      "Settings — General, Reading, Permalinks",
-    ],
-    tools: ["Laragon", "XAMPP"],
-  },
-  {
-    n: 3,
-    title: "Page Builders",
-    icon: Layout,
-    summary: "Elementor aur WPBakery ke saath zero se page banane ka poora tareeqa.",
-    topics: [
-      "Elementor / WPBakery introduction",
-      "Page building from scratch",
-      "Global widgets & templates",
-      "Responsive design in page builders",
-    ],
-    tools: ["Elementor", "WPBakery"],
-  },
-  {
-    n: 4,
-    title: "Plugins",
-    icon: Puzzle,
-    summary: "Zaroori plugins — security, SEO, cache aur forms — install aur configure karna.",
-    topics: [
-      "Must-have plugins (Security, SEO, Cache, Forms)",
-      "Plugin installation & setup",
-      "Contact form creation",
-    ],
-    tools: ["Plugins"],
-  },
-  {
-    n: 5,
-    title: "Figma to WordPress",
-    icon: Frame,
-    summary: "Design ko pixel se page tak le jaana — mockup dekh kar WordPress build karna.",
-    topics: ["Figma mockup overview", "Converting Figma design to WordPress page"],
-    tools: ["Figma", "Elementor"],
-  },
-  {
-    n: 6,
-    title: "Pages & Navigation",
-    icon: Navigation,
-    summary: "Pages banana, menu structure aur header/footer customize karna.",
-    topics: [
-      "Creating pages (Home, About, Contact, Blog, Shop)",
-      "Menu creation & customization",
-      "Header & Footer customization",
-    ],
-    tools: ["Menus"],
-  },
-  {
-    n: 7,
-    title: "Page Editors & Design",
-    icon: PenTool,
-    summary: "Gutenberg se le kar Elementor advanced design aur responsive testing tak.",
-    topics: [
-      "WordPress default editor (Gutenberg)",
-      "Elementor advanced design",
-      "Responsive testing & adjustments",
-    ],
-    tools: ["Gutenberg", "Elementor"],
-  },
-  {
-    n: 8,
-    title: "WooCommerce",
-    icon: ShoppingCart,
-    summary: "Online store — products, cart, checkout aur payment gateway ka setup.",
-    topics: [
-      "Installing WooCommerce",
-      "Product setup (simple, variable)",
-      "Cart, Checkout, Payment gateway setup",
-      "WooCommerce customization",
-    ],
-    tools: ["WooCommerce"],
-  },
-  {
-    n: 9,
-    title: "CPT & ACF",
-    icon: Database,
-    summary: "Custom Post Types aur Advanced Custom Fields se dynamic content banana.",
-    topics: [
-      "CPT introduction & use cases",
-      "Creating CPT with plugin or code",
-      "Adding custom fields with ACF",
-      "Displaying custom fields on frontend",
-    ],
-    tools: ["CPT", "ACF"],
-  },
-  {
-    n: 10,
-    title: "Website Migration",
-    icon: MoveRight,
-    summary: "Localhost se live server tak — domain, hosting aur backup ka complete process.",
-    topics: [
-      "Migration from localhost to live server",
-      "Domain & hosting setup",
-      "WordPress backup & restore",
-    ],
-    tools: ["Migration"],
-  },
-];
-
-const STATS = [
-  { value: "10", label: "Modules", icon: LayoutTemplate },
-  { value: "34", label: "Topics", icon: BookOpen },
-  { value: "6", label: "Tools", icon: Wrench },
-  { value: "100%", label: "Practical", icon: Zap },
-];
 
 const OUTCOMES = [
-  {
-    icon: Rocket,
-    title: "Live website deploy",
-    text: "Localhost se live hosting tak — domain, migration aur backup sab khud karein.",
-  },
-  {
-    icon: ShoppingCart,
-    title: "Working online store",
-    text: "WooCommerce store with products, cart, checkout aur payment gateway.",
-  },
-  {
-    icon: Frame,
-    title: "Design to build",
-    text: "Figma mockup ko Elementor page mein badalna, bilkul design ke mutabiq.",
-  },
+  { icon: Rocket, title: "Live website deploy", text: "Localhost se live hosting tak — domain, migration aur backup sab khud karein." },
+  { icon: ShoppingCart, title: "Working online store", text: "WooCommerce store with products, cart, checkout aur payment gateway." },
+  { icon: Frame, title: "Design to build", text: "Figma mockup ko Elementor page mein badalna, bilkul design ke mutabiq." },
 ];
 
-export default function WordPressCoursePage() {
+export default async function WordPressCoursePage() {
+  const modules = await getWpModules();
+  const topicCount = modules.reduce((n, m) => n + m.topics.length, 0);
+  const toolCount = new Set(modules.flatMap((m) => m.tools)).size;
+  const stats = [
+    { value: String(modules.length), label: "Modules", icon: LayoutTemplate },
+    { value: String(topicCount), label: "Topics", icon: BookOpen },
+    { value: String(toolCount), label: "Tools", icon: Wrench },
+    { value: "100%", label: "Practical", icon: Zap },
+  ];
+
   return (
     <div>
-      {/* ---------- hero ---------- */}
-      <section className="relative overflow-hidden border-b" style={{ borderColor: "var(--color-border)" }}>
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(90% 120% at 15% 0%, rgba(91,125,255,0.18) 0%, transparent 60%), radial-gradient(70% 100% at 85% 10%, rgba(0,212,255,0.12) 0%, transparent 65%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-6xl px-4 py-14 sm:py-20">
-          <div
-            className="mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium"
-            style={{
-              backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)",
-              color: "var(--color-link)",
-            }}
-          >
-            <GraduationCap className="h-3.5 w-3.5" />
-            Website Designing Course · Module Group
+      {/* hero */}
+      <section className="mentor-hero relative overflow-hidden">
+        <div className="hero-grid absolute inset-0 opacity-60" />
+        <div className="absolute -top-24 -right-16 h-80 w-80 rounded-full blur-3xl opacity-30" style={{ backgroundColor: "#2dd4bf" }} />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur">
+            <GraduationCap className="h-3.5 w-3.5" style={{ color: "#2dd4bf" }} />
+            Website Designing Course · WordPress
           </div>
-
-          <h1 className="max-w-3xl text-3xl font-bold leading-[1.15] tracking-tight sm:text-5xl">
-            WordPress Complete Course
+          <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-6xl">
+            WordPress <span className="text-gradient">Complete Course</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--color-text-secondary)" }}>
-            Shuru se le kar live website tak — installation, Elementor page building,
-            plugins, WooCommerce store, custom fields aur migration. Har module practical hai,
-            theory sirf jitni zaroori hai.
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+            Shuru se le kar live website tak — installation, Elementor page building, plugins, WooCommerce store,
+            custom fields aur migration. Har module practical hai, theory sirf jitni zaroori hai.
           </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a
-              href="#modules"
-              className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition hover:brightness-110"
-              style={{ backgroundColor: "var(--color-brand-500)" }}
-            >
-              Course shuru karein
-              <ArrowRight className="h-4 w-4" />
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#modules" className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-xl transition hover:-translate-y-0.5 hover:brightness-110" style={{ backgroundColor: "var(--color-cta-500)" }}>
+              Course shuru karein <ArrowRight className="h-4 w-4" />
             </a>
-            <Link
-              href="/docs/html"
-              className="inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
-              style={{ borderColor: "var(--color-border)", color: "var(--color-text-secondary)" }}
-            >
-              <BookOpen className="h-4 w-4" />
-              HTML notes parhein
+            <Link href="/docs" className="inline-flex items-center gap-2 rounded-xl border border-white/40 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">
+              <BookOpen className="h-4 w-4" /> Course books
             </Link>
           </div>
-
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {STATS.map((s) => {
-              const Icon = s.icon;
-              return (
-                <div
-                  key={s.label}
-                  className="rounded-xl border p-4"
-                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
-                >
-                  <Icon className="mb-2 h-4 w-4" style={{ color: "var(--color-link)" }} />
-                  <div className="text-xl font-bold leading-none">{s.value}</div>
-                  <div className="mt-1 text-[11px] font-medium uppercase tracking-wide" style={{ color: "var(--color-text-tertiary)" }}>
-                    {s.label}
-                  </div>
-                </div>
-              );
-            })}
+          <div className="mt-12 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className="glass rounded-2xl p-4 text-center">
+                <s.icon className="mx-auto mb-1.5 h-5 w-5" style={{ color: "#2dd4bf" }} />
+                <div className="text-2xl font-extrabold tracking-tight text-white">{s.value}</div>
+                <div className="mt-0.5 text-[11px] font-medium uppercase tracking-wide text-white/75">{s.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ---------- modules ---------- */}
-      <section id="modules" className="mx-auto max-w-6xl px-4 py-14">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Course Outline</h2>
-            <p className="mt-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
-              10 modules — tarteeb se follow karein, har module pichle par based hai.
-            </p>
-          </div>
-          <span
-            className="rounded-full border px-3 py-1 text-[11px] font-medium"
-            style={{ borderColor: "var(--color-border)", color: "var(--color-text-tertiary)" }}
-          >
-            Beginner → Advanced
-          </span>
+      {/* modules timeline */}
+      <section id="modules" className="mx-auto max-w-4xl scroll-mt-24 px-4 py-16">
+        <div className="mb-10 text-center">
+          <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl">Course Outline</h2>
+          <p className="mt-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
+            {modules.length} modules — tarteeb se follow karein, har module pichle par based hai.
+          </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {MODULES.map((m) => {
-            const Icon = m.icon;
+        <ol className="relative">
+          <div className="absolute bottom-6 left-6 top-6 w-0.5 sm:left-7" style={{ background: "linear-gradient(to bottom, var(--color-brand-500), var(--color-accent-500))", opacity: 0.3 }} />
+          {modules.map((m) => {
+            const Icon = ICONS[m.icon as keyof typeof ICONS] ?? BookOpen;
             return (
-              <article
-                key={m.n}
-                className="card-lift group relative overflow-hidden rounded-2xl border p-5"
-                style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
-              >
-                <div className="flex items-start gap-3">
-                  <div
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-                    style={{
-                      backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)",
-                      color: "var(--color-link)",
-                    }}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] font-semibold" style={{ color: "var(--color-text-tertiary)" }}>
-                        {String(m.n).padStart(2, "0")}
-                      </span>
-                      <h3 className="truncate text-base font-bold">{m.title}</h3>
-                    </div>
-                    <p className="mt-1 text-[13px] leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
-                      {m.summary}
-                    </p>
-                  </div>
+              <li key={m.id} className="relative mb-6 flex gap-4 sm:gap-6">
+                <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg sm:h-14 sm:w-14" style={{ background: "linear-gradient(135deg, var(--color-brand-500), var(--color-accent-500))" }}>
+                  <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
-
-                <ul className="mt-4 space-y-1.5">
-                  {m.topics.map((t) => (
-                    <li key={t} className="flex items-start gap-2 text-[13px]" style={{ color: "var(--color-text-secondary)" }}>
-                      <span
-                        className="mt-[7px] h-1 w-1 shrink-0 rounded-full"
-                        style={{ backgroundColor: "var(--color-brand-400)" }}
-                      />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {m.tools.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-md px-2 py-0.5 text-[10px] font-medium"
-                      style={{
-                        backgroundColor: "var(--color-surface-tertiary)",
-                        color: "var(--color-text-tertiary)",
-                      }}
-                    >
-                      {t}
+                <article className="card-lift min-w-0 flex-1 rounded-2xl border p-5 sm:p-6" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}>
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-md px-2 py-0.5 font-mono text-[11px] font-bold" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)", color: "var(--color-link)" }}>
+                      Module {String(m.n).padStart(2, "0")}
                     </span>
-                  ))}
-                </div>
-              </article>
+                  </div>
+                  <h3 className="mt-2 text-lg font-extrabold tracking-tight sm:text-xl">{m.title}</h3>
+                  {m.summary && (
+                    <p className="mt-1.5 text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>{m.summary}</p>
+                  )}
+                  {m.topics.length > 0 && (
+                    <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                      {m.topics.map((t) => (
+                        <li key={t} className="flex items-start gap-2 text-[13px]" style={{ color: "var(--color-text-secondary)" }}>
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: "var(--color-accent-600)" }} />
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {m.tools.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {m.tools.map((t) => (
+                        <span key={t} className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold" style={{ backgroundColor: "var(--color-surface-tertiary)", color: "var(--color-text-secondary)" }}>{t}</span>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </section>
 
-      {/* ---------- outcomes ---------- */}
+      {/* outcomes */}
       <section className="border-y" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface-secondary)" }}>
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <div className="mb-8 flex items-center gap-2">
+          <div className="mb-8 flex items-center justify-center gap-2">
             <Sparkles className="h-4 w-4" style={{ color: "var(--color-link)" }} />
-            <h2 className="text-2xl font-bold tracking-tight">Course ke baad aap kar sakenge</h2>
+            <h2 className="text-2xl font-extrabold tracking-tight">Course ke baad aap kar sakenge</h2>
           </div>
-
           <div className="grid gap-5 sm:grid-cols-3">
-            {OUTCOMES.map((o) => {
-              const Icon = o.icon;
-              return (
-                <div
-                  key={o.title}
-                  className="rounded-2xl border p-6"
-                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
-                >
-                  <div
-                    className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl"
-                    style={{
-                      background: "linear-gradient(135deg, var(--color-brand-500), var(--color-accent-500))",
-                      color: "#fff",
-                    }}
-                  >
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-base font-bold">{o.title}</h3>
-                  <p className="mt-1.5 text-[13px] leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
-                    {o.text}
-                  </p>
+            {OUTCOMES.map((o) => (
+              <div key={o.title} className="card-lift rounded-2xl border p-6" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}>
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl text-white" style={{ background: "linear-gradient(135deg, var(--color-brand-500), var(--color-accent-500))" }}>
+                  <o.icon className="h-6 w-6" />
                 </div>
-              );
-            })}
+                <h3 className="text-base font-bold">{o.title}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>{o.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ---------- cta ---------- */}
+      {/* cta */}
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <div
-          className="relative overflow-hidden rounded-2xl border p-8 sm:p-10"
-          style={{
-            borderColor: "var(--color-border)",
-            background:
-              "linear-gradient(120deg, color-mix(in srgb, var(--color-brand-500) 14%, transparent), color-mix(in srgb, var(--color-accent-500) 10%, transparent))",
-          }}
-        >
-          <Users className="mb-3 h-5 w-5" style={{ color: "var(--color-link)" }} />
-          <h2 className="max-w-xl text-xl font-bold tracking-tight sm:text-2xl">
-            Tayaar hain apni pehli WordPress website banane ke liye?
-          </h2>
-          <p className="mt-2 max-w-xl text-sm" style={{ color: "var(--color-text-secondary)" }}>
-            Module 1 se shuru karein — sirf ek laptop aur curiosity chahiye.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="#modules"
-              className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
-              style={{ backgroundColor: "var(--color-brand-500)" }}
-            >
-              Modules dekhein
-              <ArrowRight className="h-4 w-4" />
-            </a>
-            <Link
-              href="/mentor"
-              className="inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
-              style={{ borderColor: "var(--color-border)", color: "var(--color-text-secondary)" }}
-            >
-              Mentor se poochein
-            </Link>
+        <div className="relative overflow-hidden rounded-3xl p-8 text-center sm:p-12" style={{ background: "linear-gradient(120deg, var(--color-brand-600), var(--color-accent-500))" }}>
+          <Users className="mx-auto mb-3 h-6 w-6 text-white" />
+          <h2 className="mx-auto max-w-xl text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Tayaar hain apni pehli WordPress website banane ke liye?</h2>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-white/85">Module 1 se shuru karein — sirf ek laptop aur curiosity chahiye.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <a href="#modules" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold" style={{ color: "var(--color-brand-600)" }}>Modules dekhein <ArrowRight className="h-4 w-4" /></a>
+            <Link href="/mentor" className="inline-flex items-center gap-2 rounded-xl border border-white/50 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Mentor se poochein</Link>
           </div>
         </div>
       </section>
