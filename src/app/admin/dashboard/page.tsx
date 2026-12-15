@@ -1,12 +1,14 @@
 import { prisma } from "@/lib/prisma";
 import { AdminSidebar } from "../AdminSidebar";
 import { CodeGenerator } from "./CodeGenerator";
+import { StudentManager } from "./StudentManager";
 import {
   Code2,
   Palette,
   Globe,
   Bot,
   Key,
+  Users,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -56,6 +58,17 @@ export default async function AdminDashboardPage() {
           style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
         >
           <CodeGenerator />
+        </div>
+
+        <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
+          <Users className="h-5 w-5" style={{ color: "var(--color-brand-500)" }} />
+          Users (Username &amp; Password)
+        </h2>
+        <div
+          className="rounded-xl border p-6 mb-8"
+          style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
+        >
+          <StudentManager />
         </div>
 
         <h2 className="text-xl font-bold mb-4">Course Agent (Groq Free)</h2>

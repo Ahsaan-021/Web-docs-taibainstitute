@@ -4,8 +4,8 @@ const secret = new TextEncoder().encode(
   process.env.AUTH_SECRET || 'fallback-secret-change-me'
 );
 
-export async function createSiteSession(ip: string) {
-  const token = await new SignJWT({ access: true, ip })
+export async function createSiteSession(ip: string, extra: Record<string, string> = {}) {
+  const token = await new SignJWT({ access: true, ip, ...extra })
     .setProtectedHeader({ alg: 'HS256' })
     .setExpirationTime('24h')
     .setIssuedAt()

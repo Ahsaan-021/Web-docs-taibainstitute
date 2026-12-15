@@ -13,6 +13,8 @@ export async function GET() {
     await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "Link" ("id" TEXT PRIMARY KEY, "title" TEXT NOT NULL, "url" TEXT NOT NULL, "category" TEXT NOT NULL DEFAULT 'general', "order" INTEGER NOT NULL DEFAULT 0, "published" BOOLEAN NOT NULL DEFAULT true, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
     await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "AccessCode" ("id" TEXT PRIMARY KEY, "code" TEXT UNIQUE NOT NULL, "note" TEXT, "ipAddress" TEXT, "used" BOOLEAN NOT NULL DEFAULT false, "usedAt" TIMESTAMP(3), "usedByIp" TEXT, "expiresAt" TIMESTAMP(3) NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
 
+    await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "Student" ("id" TEXT PRIMARY KEY, "username" TEXT UNIQUE NOT NULL, "displayName" TEXT, "passwordHash" TEXT NOT NULL, "active" BOOLEAN NOT NULL DEFAULT true, "lastLoginAt" TIMESTAMP(3), "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
+
     // Add missing columns for existing tables (schema migration)
     const migrations = [
       `ALTER TABLE "HtmlTag" ADD COLUMN IF NOT EXISTS "imageUrl" TEXT`,

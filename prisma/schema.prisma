@@ -113,3 +113,14 @@ model AccessCode {
   expiresAt   DateTime
   createdAt   DateTime  @default(now())
 }
+
+model Student {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  displayName  String?
+  passwordHash String
+  active       Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}

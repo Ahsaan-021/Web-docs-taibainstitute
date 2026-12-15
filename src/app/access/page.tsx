@@ -5,8 +5,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Shield } from "lucide-react";
 
 function AccessForm() {
+  const [mode, setMode] = useState<"code" | "user">("code");
   const [name, setName] = useState("");
   const [code, setCode] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -14,15 +17,15 @@ function AccessForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) { setError("Please enter your name"); return; }
+    if (mode === "code" && !name.trim()) { setError("Please enter your name"); return; }
     setError("");
     setLoading(true);
 
     try {
-      const res = await fetch("/api/verify-access", {
+      const res = await fetch(mode === "code" ? "/api/verify-access" : "/api/student-login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), code }),
+        body: JSON.stringify(mode === "code" ? { name: name.trim(), code } : { username, password }),
       });
 
       if (res.ok) {
@@ -30,7 +33,7 @@ function AccessForm() {
         router.push(redirect);
       } else {
         const data = await res.json();
-        setError(data.error || "Invalid code");
+        setError(data.error || (mode === "code" ? "Invalid code" : "Invalid username or password"));
       }
     } catch {
       setError("Something went wrong");
@@ -46,8 +49,25 @@ function AccessForm() {
           <Shield className="h-12 w-12 mx-auto mb-3" style={{ color: "var(--color-brand-500)" }} />
           <h1 className="text-2xl font-bold">Access Required</h1>
           <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>
-            Enter your access code to view the course
+            {mode === "code" ? "Enter your access code to view the course" : "Sign in with your username and password"}
           </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-lg mb-4" style={{ backgroundColor: "var(--color-surface)", border: "1px solid var(--color-border)" }}>
+          {([["code", "Access Code"], ["user", "Username & Password"]] as const).map(([m, label]) => (
+            <button
+              key={m}
+              type="button"
+              onClick={() => { setMode(m); setError(""); }}
+              className="py-2 rounded-md text-sm font-medium transition-colors"
+              style={{
+                backgroundColor: mode === m ? "var(--color-brand-500)" : "transparent",
+                color: mode === m ? "#fff" : "var(--color-text-secondary)",
+              }}
+            >
+              {label}
+            </button>
+          ))}
         </div>
 
         <form
@@ -55,31 +75,63 @@ function AccessForm() {
           className="rounded-xl border p-6 space-y-4"
           style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
         >
-          <div>
-            <label className="block text-sm font-medium mb-1">Your Name</label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Ali Khan"
-              required
-              className="w-full px-3 py-2.5 rounded-lg border text-sm"
-              style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-1">Access Code</label>
-            <input
-              type="text"
-              value={code}
-              onChange={(e) => setCode(e.target.value.toUpperCase())}
-              placeholder="e.g. A1B2C3D4"
-              required
-              className="w-full px-3 py-2.5 rounded-lg border text-sm tracking-widest font-mono text-center text-lg"
-              style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
-              autoFocus
-            />
-          </div>
+          {mode === "code" ? (
+            <>
+              <div>
+                <label className="block text-sm font-medium mb-1">Your Name</label>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. Ali Khan"
+                  required
+                  className="w-full px-3 py-2.5 rounded-lg border text-sm"
+                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Access Code</label>
+                <input
+                  type="text"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.toUpperCase())}
+                  placeholder="e.g. A1B2C3D4"
+                  required
+                  className="w-full px-3 py-2.5 rounded-lg border text-sm tracking-widest font-mono text-center text-lg"
+                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
+                  autoFocus
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <label className="block text-sm font-medium mb-1">Username</label>
+                <input
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  required
+                  autoComplete="username"
+                  className="w-full px-3 py-2.5 rounded-lg border text-sm"
+                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
+                  autoFocus
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Password</label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  autoComplete="current-password"
+                  className="w-full px-3 py-2.5 rounded-lg border text-sm"
+                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
+                />
+              </div>
+            </>
+          )}
 
           {error && (
             <p className="text-sm text-red-500 text-center">{error}</p>
@@ -91,7 +143,7 @@ function AccessForm() {
             className="w-full py-2.5 rounded-lg text-sm font-medium text-white transition-all duration-150 disabled:opacity-50 hover:opacity-90"
             style={{ backgroundColor: "var(--color-brand-500)" }}
           >
-            {loading ? "Verifying..." : "Access Course"}
+            {loading ? "Verifying..." : mode === "code" ? "Access Course" : "Sign In"}
           </button>
         </form>
 
