@@ -23,10 +23,10 @@ export default async function DocsIndexPage() {
             Course Books
           </div>
           <h1 className="max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Course notes, <span className="text-gradient">book ki tarah</span> parho
+            Read the course notes <span className="text-gradient">like a book</span>
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Har slide ek page hai. Arrow keys, swipe ya click se page palto — asli book ki tarah page flip hota hai.
+            Every slide is a page. Use the arrow keys, swipe or click to turn the page — it flips just like a real book.
           </p>
           <div className="mt-6 flex flex-wrap gap-2 text-[11px] text-white/80">
             {[
@@ -49,7 +49,7 @@ export default async function DocsIndexPage() {
       <div className="mx-auto max-w-6xl px-4 py-12">
         {books.length === 0 ? (
           <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
-            Abhi koi book publish nahi hui.
+            No books have been published yet.
           </p>
         ) : (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -58,7 +58,7 @@ export default async function DocsIndexPage() {
                 {/* the book */}
                 <div
                   className="relative aspect-[4/3] rounded-r-2xl rounded-l-md transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(-14deg)_translateY(-4px)]"
-                  style={{ boxShadow: "0 24px 50px -18px rgba(8,14,27,0.55), 0 6px 14px -6px rgba(8,14,27,0.35)", transformOrigin: "left center" }}
+                  style={{ boxShadow: "0 10px 22px -14px rgba(8,14,27,0.45)", transformOrigin: "left center" }}
                 >
                   <div className="absolute inset-0 overflow-hidden rounded-r-2xl rounded-l-md bg-[#0b1729]">
                     {book.pages[0] && (

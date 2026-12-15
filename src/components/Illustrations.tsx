@@ -98,7 +98,7 @@ export function ThreeLayersIllustration({ className = "" }: { className?: string
         {Array.from({ length: 8 }).map((_, i) => <line key={`h${i}`} x1="0" y1={i * 40} x2="720" y2={i * 40} />)}
       </g>
       {/* three stacked cards on the right */}
-      <g transform="translate(286 34)" fontFamily="system-ui,sans-serif">
+      <g transform="translate(340 44) scale(0.85)" fontFamily="system-ui,sans-serif">
         <g transform="translate(0 0)">
           <rect width="130" height="170" rx="14" fill="#fff" fillOpacity="0.96" />
           <rect x="12" y="14" width="106" height="34" rx="8" fill="#fee2d6" /><text x="65" y="36" textAnchor="middle" fontSize="12" fontWeight="800" fill="#E34F26">HTML</text>

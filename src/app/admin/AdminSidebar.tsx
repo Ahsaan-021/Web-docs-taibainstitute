@@ -30,7 +30,7 @@ const groups: { title: string; items: Item[] }[] = [
       { href: "/admin/tailwind", label: "Tailwind CSS", icon: Wind },
       { href: "/admin/books", label: "Course Books", icon: BookOpen },
       { href: "/admin/wordpress", label: "WordPress Topics", icon: Globe },
-      { href: "/admin/wp-course", label: "WordPress Course", icon: GraduationCap },
+      { href: "/admin/wp-course", label: "WordPress Outline", icon: GraduationCap },
       { href: "/admin/media", label: "Media Library", icon: Image },
     ],
   },
@@ -112,7 +112,7 @@ function Footer({ onNavigate }: { onNavigate?: () => void }) {
 function Brand() {
   return (
     <Link href="/admin/dashboard" className="flex items-center gap-2.5 font-extrabold tracking-tight">
-      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 shadow-md shadow-brand-500/25">
+      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 shadow-md">
         <BookOpen className="h-4 w-4 text-white" />
       </span>
       <span>WebDocs <span style={{ color: "var(--color-text-tertiary)" }} className="font-semibold">Admin</span></span>

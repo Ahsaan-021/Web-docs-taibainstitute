@@ -12,10 +12,10 @@ export default function AdminWpCoursePage() {
         <div className="mb-6">
           <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight flex items-center gap-2.5">
             <GraduationCap className="h-6 w-6" style={{ color: "var(--color-link)" }} />
-            WordPress Course
+            WordPress Outline
           </h1>
           <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>
-            Modules shown on the /wordpress-course page. Edit titles, topics and tools, reorder, hide or add modules.
+            The WordPress course outline (/wordpress-course). It stays hidden from students until you switch it on. Edit titles, topics and tools, reorder, hide or add modules.
           </p>
         </div>
         <WpModulesManager />

@@ -108,12 +108,9 @@ export default function MentorPage() {
               <img
                 src="https://res.cloudinary.com/akvujdr3/image/upload/v1785224163/mentor_xwwhtf.png"
                 alt="Ahsan Yousaf"
-                className="w-40 h-40 md:w-60 md:h-60 rounded-full object-cover border-4 shadow-2xl"
+                className="w-40 h-40 md:w-60 md:h-60 rounded-full object-cover border-4 shadow-md"
                 style={{ borderColor: "rgba(11,16,32,0.35)" }}
               />
-            </div>
-            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold shadow-lg whitespace-nowrap" style={{ backgroundColor: "#ffffff", color: "#0f766e" }}>
-              <span className="h-2 w-2 rounded-full bg-emerald-500" /> Available for mentoring
             </div>
           </div>
 
@@ -135,7 +132,7 @@ export default function MentorPage() {
               ))}
             </div>
             <div className="flex flex-wrap justify-center md:justify-start gap-3 mb-8">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white shadow-xl transition hover:-translate-y-0.5 hover:brightness-110" style={{ backgroundColor: "var(--color-cta-500)" }}>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:brightness-110" style={{ backgroundColor: "var(--color-cta-500)" }}>
                 <MessageCircle className="h-4 w-4" /> Message on WhatsApp
               </a>
               <Link href="/docs" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white border transition hover:bg-white/10" style={{ borderColor: "rgba(255,255,255,0.4)" }}>
@@ -286,7 +283,7 @@ export default function MentorPage() {
                     className="card-lift group flex md:flex-col items-start md:items-center gap-4 md:gap-3 rounded-2xl border p-5 md:text-center h-full"
                     style={{ backgroundColor: "var(--color-surface)" }}
                   >
-                    <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white shadow-lg" style={{ background: "linear-gradient(135deg, var(--color-brand-500), var(--color-accent-500))" }}>
+                    <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white shadow-sm" style={{ background: "linear-gradient(135deg, var(--color-brand-500), var(--color-accent-500))" }}>
                       <step.icon className="h-5 w-5" />
                       <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold" style={{ backgroundColor: "var(--color-surface)", color: "var(--color-link)", border: "1px solid var(--color-border)" }}>{i + 1}</span>
                     </span>
@@ -317,7 +314,7 @@ export default function MentorPage() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-xl shadow-cta-500/40"
+                className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-md"
                 style={{ backgroundColor: "var(--color-cta-500)" }}
               >
                 Contact on WhatsApp <ArrowRight className="h-4 w-4" />

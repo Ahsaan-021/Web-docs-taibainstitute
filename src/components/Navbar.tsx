@@ -26,17 +26,9 @@ export function Navbar() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [navLinks, setNavLinks] = useState(fallbackLinks);
 
   useEffect(() => setMounted(true), []);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     fetch("/api/nav-tabs")
@@ -85,19 +77,17 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 px-3 pt-2 sm:px-4">
+      <header className="absolute inset-x-0 top-0 z-50 px-3 pt-2 sm:px-4">
         <div
           className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-2xl border pl-3 pr-2 backdrop-blur-xl transition-all duration-300"
           style={{
             borderColor: "var(--color-border)",
             backgroundColor: "color-mix(in srgb, var(--color-surface) 78%, transparent)",
-            boxShadow: scrolled
-              ? "0 12px 32px -12px rgba(15, 23, 42, 0.35)"
-              : "0 4px 16px -10px rgba(15, 23, 42, 0.2)",
+            boxShadow: "0 1px 2px rgba(15, 23, 42, 0.06)",
           }}
         >
           <Link href="/" className="group flex items-center gap-2.5" style={{ color: "var(--color-text-primary)" }}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-lg shadow-brand-500/25 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3">
               <BookOpen className="h-[18px] w-[18px] text-white" />
             </span>
             <span className="leading-tight">
@@ -151,7 +141,7 @@ export function Navbar() {
             </button>
             <button
               onClick={() => setOpen((v) => !v)}
-              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-md shadow-brand-500/30"
+              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-md"
               style={{ background: "linear-gradient(135deg, var(--color-brand-500), var(--color-brand-600))" }}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
@@ -171,7 +161,7 @@ export function Navbar() {
         <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
         <div
           id="mobile-menu"
-          className={`absolute inset-x-3 top-[4.25rem] max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl border p-3 shadow-2xl transition-all duration-200 ${open ? "translate-y-0 scale-100" : "-translate-y-2 scale-95"}`}
+          className={`absolute inset-x-3 top-[4.25rem] max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl border p-3 shadow-md transition-all duration-200 ${open ? "translate-y-0 scale-100" : "-translate-y-2 scale-95"}`}
           style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}
         >
           <nav className="flex flex-col gap-1" aria-label="Mobile">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { AdminSidebar } from "../AdminSidebar";
-import { Code2, Palette, Globe, Users, KeyRound, Bot, ArrowUpRight, Image, List } from "lucide-react";
+import { Code2, Palette, Globe, Users, KeyRound, Bot, ArrowUpRight, Image, List, BookOpen, GraduationCap } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -83,6 +83,16 @@ export default async function AdminDashboardPage() {
             <KeyRound className="h-5 w-5 mb-2" style={{ color: "var(--color-link)" }} />
             <div className="font-bold">Access Codes</div>
             <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>Generate one-time codes for quick access.</p>
+          </Link>
+          <Link href="/admin/books" className="surface-card card-lift p-5 block">
+            <BookOpen className="h-5 w-5 mb-2" style={{ color: "var(--color-link)" }} />
+            <div className="font-bold">Course Books</div>
+            <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>Manage the HTML and CSS flip-books: add, reorder or remove pages.</p>
+          </Link>
+          <Link href="/admin/wp-course" className="surface-card card-lift p-5 block">
+            <GraduationCap className="h-5 w-5 mb-2" style={{ color: "var(--color-link)" }} />
+            <div className="font-bold">WordPress Outline</div>
+            <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>Edit the WordPress course modules and choose when to show them to students.</p>
           </Link>
         </div>
 

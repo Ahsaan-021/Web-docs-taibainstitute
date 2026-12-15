@@ -222,7 +222,7 @@ export function BookReader({ slug, title, subtitle, accent, pages }: Props) {
           <div className="book-wrap relative aspect-video max-h-full w-full">
             {/* page-stack edge (gives the slide a book feel) */}
             <div className="book-edge pointer-events-none absolute inset-0 rounded-lg" />
-            <div className="relative h-full w-full overflow-hidden rounded-lg bg-[#0b1729] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10" style={{ perspective: "1800px" }}>
+            <div className="relative h-full w-full overflow-hidden rounded-lg bg-[#0b1729] shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)] ring-1 ring-white/10" style={{ perspective: "1800px" }}>
               {/* base: the page that is revealed (next) or being covered (prev) */}
               {!loaded[pages[leaf ? (leaf.dir === 1 ? leaf.to : leaf.from) : index].n] && (
                 <div className="absolute inset-0 animate-pulse bg-white/[0.04]" />
@@ -326,7 +326,7 @@ export function BookReader({ slug, title, subtitle, accent, pages }: Props) {
       {/* index overlay */}
       {showIndex && (
         <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 p-4 backdrop-blur-sm animate-fade-in">
-          <div className="mt-10 max-h-[80vh] w-full max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-[#0b1424] shadow-2xl">
+          <div className="mt-10 max-h-[80vh] w-full max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-[#0b1424] shadow-md">
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
               <div>
                 <div className="text-sm font-semibold">{title} — All pages</div>

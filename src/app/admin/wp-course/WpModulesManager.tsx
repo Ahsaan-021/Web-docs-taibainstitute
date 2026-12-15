@@ -14,6 +14,7 @@ export function WpModulesManager() {
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const [draft, setDraft] = useState<Draft>(empty);
   const [error, setError] = useState("");
+  const [live, setLive] = useState<boolean | null>(null);
 
   const load = useCallback(async () => {
     const res = await fetch("/api/admin/wp-modules");
@@ -21,6 +22,15 @@ export function WpModulesManager() {
     setMods((await res.json()).modules);
   }, []);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => { fetch("/api/admin/wp-course-live").then((r) => r.json()).then((d) => setLive(!!d.live)).catch(() => setLive(false)); }, []);
+
+  async function toggleLive() {
+    const next = !live;
+    if (next && !confirm("Make the WordPress Outline page visible to all students?")) return;
+    setLive(next);
+    const res = await fetch("/api/admin/wp-course-live", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ live: next }) });
+    if (!res.ok) { setLive(!next); setError("Could not change visibility"); }
+  }
 
   const payload = (d: Draft) => ({
     title: d.title, icon: d.icon, summary: d.summary,
@@ -70,6 +80,24 @@ export function WpModulesManager() {
 
   return (
     <div className="space-y-3">
+      <div className="surface-card flex flex-wrap items-center justify-between gap-3 p-4">
+        <div>
+          <div className="text-sm font-bold">Show on the site</div>
+          <div className="text-xs" style={{ color: "var(--color-text-secondary)" }}>
+            {live ? "Live — students can open /wordpress-course." : "Draft — only you (as admin) can preview /wordpress-course."}
+          </div>
+        </div>
+        <button
+          onClick={toggleLive}
+          disabled={live === null}
+          role="switch"
+          aria-checked={!!live}
+          className="relative h-7 w-12 rounded-full transition-colors disabled:opacity-50"
+          style={{ backgroundColor: live ? "var(--color-accent-500)" : "var(--color-border-strong, #cbd5e1)" }}
+        >
+          <span className="absolute top-0.5 h-6 w-6 rounded-full bg-white shadow-sm transition-all" style={{ left: live ? "1.4rem" : "0.125rem" }} />
+        </button>
+      </div>
       {error && <div className="rounded-lg border px-3 py-2 text-sm" style={{ borderColor: "#f87171", color: "#dc2626" }}>{error}</div>}
       {editing === "new" ? form : (
         <button onClick={() => { setDraft(empty); setEditing("new"); }} className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: "var(--color-brand-500)" }}>

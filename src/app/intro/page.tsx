@@ -65,7 +65,7 @@ function GoogleSearchDiagram() {
       </div>
 
       {/* Dummy website preview */}
-      <div className="w-full max-w-md rounded-xl overflow-hidden border shadow-lg" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
+      <div className="w-full max-w-md rounded-xl overflow-hidden border shadow-sm" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
         {/* Browser chrome */}
         <div className="flex items-center gap-1.5 px-3 py-2 border-b" style={{ backgroundColor: "var(--color-surface-secondary)", borderColor: "var(--color-border)" }}>
           <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: "#FF5F57" }} />
@@ -437,62 +437,67 @@ function TopicDiagram({ index }: { index: number }) {
   }
 }
 
+const anchor = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 export default function IntroPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 md:py-16">
-      <div className="text-center mb-14">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-5 border shadow-sm" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 10%, transparent)", color: "var(--color-link)", borderColor: "color-mix(in srgb, var(--color-brand-500) 20%, transparent)" }}>
-          <BookOpen className="h-3 w-3" />
-          Getting Started
+    <div>
+      <section className="mentor-hero relative overflow-hidden">
+        <div className="hero-grid absolute inset-0 opacity-60" />
+        <div className="relative mx-auto max-w-4xl px-4 py-14 md:py-20 text-center">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-5 border border-white/25 bg-white/10 text-white">
+            <BookOpen className="h-3.5 w-3.5" style={{ color: "#2dd4bf" }} />
+            Getting Started
+          </div>
+          <h1 className="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight text-white">
+            Intro to <span className="text-gradient">Web Development</span>
+          </h1>
+          <p className="mx-auto max-w-xl text-base md:text-lg text-white/80">
+            Everything you need to know before building your first website — in four short steps.
+          </p>
+          <nav aria-label="On this page" className="mt-8 flex flex-wrap justify-center gap-2">
+            {topics.map((t, i) => (
+              <a
+                key={t.title}
+                href={`#${anchor(t.title)}`}
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+              >
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-[10px]">{i + 1}</span>
+                {t.title}
+              </a>
+            ))}
+          </nav>
         </div>
-        <h1 className="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent">
-          Intro to Web Development
-        </h1>
-        <p className="text-lg" style={{ color: "var(--color-text-secondary)" }}>
-          Everything you need to know before building your first website
-        </p>
-      </div>
+      </section>
 
+      <div className="mx-auto max-w-4xl px-4 py-12 md:py-16">
       <div className="space-y-6">
-        {topics.map((topic, i) => {
-          const alternate = i % 2 === 1;
-          return (
-            <div
-              key={topic.title}
-              className="card-lift rounded-2xl border p-7 md:p-8"
-              style={{ backgroundColor: "var(--color-surface)" }}
-            >
-              {alternate ? (
-                <div className="flex flex-col items-center text-center gap-5">
-                  <div className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${topic.badge} shadow-lg shadow-brand-500/20`}>
-                    <topic.icon className="h-6 w-6 text-white" />
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-bold mb-3 tracking-tight">{topic.title}</h2>
-                    <p className="leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>{topic.text}</p>
-                  </div>
-                </div>
-              ) : (
-                <div className="flex gap-5 md:gap-6">
-                  <div className={`shrink-0 self-start inline-flex p-4 rounded-2xl bg-gradient-to-br ${topic.badge} shadow-lg shadow-brand-500/20`}>
-                    <topic.icon className="h-6 w-6 text-white" />
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-bold mb-3 tracking-tight">{topic.title}</h2>
-                    <p className="leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>{topic.text}</p>
-                  </div>
-                </div>
-              )}
-
-              <div className="mt-7 rounded-xl border p-4 md:p-6" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 4%, var(--color-surface))", borderColor: "var(--color-border)" }}>
-                <TopicDiagram index={i} />
+        {topics.map((topic, i) => (
+          <section
+            key={topic.title}
+            id={anchor(topic.title)}
+            className="card-lift scroll-mt-6 rounded-2xl border p-6 md:p-8"
+            style={{ backgroundColor: "var(--color-surface)" }}
+          >
+            <div className="flex gap-4 md:gap-6">
+              <div className={`relative shrink-0 self-start inline-flex p-3.5 md:p-4 rounded-2xl bg-gradient-to-br ${topic.badge}`}>
+                <topic.icon className="h-6 w-6 text-white" />
+                <span className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-extrabold" style={{ backgroundColor: "var(--color-surface)", color: "var(--color-link)", borderColor: "var(--color-border)" }}>{i + 1}</span>
+              </div>
+              <div>
+                <h2 className="text-xl md:text-2xl font-extrabold mb-2 tracking-tight">{topic.title}</h2>
+                <p className="leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>{topic.text}</p>
               </div>
             </div>
-          );
-        })}
+
+            <div className="mt-6 rounded-xl border p-4 md:p-6" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 4%, var(--color-surface))", borderColor: "var(--color-border)" }}>
+              <TopicDiagram index={i} />
+            </div>
+          </section>
+        ))}
 
         {/* Image break */}
-        <div className="relative overflow-hidden rounded-2xl border min-h-[220px] shadow-xl shadow-brand-500/5" style={{ borderColor: "var(--color-border)" }}>
+        <div className="relative overflow-hidden rounded-2xl border min-h-[220px] shadow-md" style={{ borderColor: "var(--color-border)" }}>
           <ThreeLayersIllustration className="absolute inset-0 w-full h-full" />
           <div className="absolute inset-0 bg-gradient-to-r from-brand-950/85 via-brand-900/30 to-transparent flex items-center">
             <p className="px-8 md:px-12 max-w-md text-white text-lg md:text-xl font-semibold leading-relaxed">
@@ -505,7 +510,7 @@ export default function IntroPage() {
       <div className="mt-12 text-center">
         <p className="mb-5" style={{ color: "var(--color-text-secondary)" }}>Ready to start coding?</p>
         <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/html" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-lg shadow-brand-500/25" style={{ backgroundColor: "var(--color-brand-500)" }}>
+          <Link href="/html" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-sm" style={{ backgroundColor: "var(--color-brand-500)" }}>
             Learn HTML <ArrowRight className="h-3.5 w-3.5" />
           </Link>
           <Link href="/css" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all hover:opacity-90 border" style={{ color: "var(--color-link)", backgroundColor: "color-mix(in srgb, var(--color-brand-500) 8%, transparent)", borderColor: "color-mix(in srgb, var(--color-brand-500) 20%, transparent)" }}>
@@ -515,6 +520,7 @@ export default function IntroPage() {
             Learn WordPress <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
+      </div>
       </div>
     </div>
   );

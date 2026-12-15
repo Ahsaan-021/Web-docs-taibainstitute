@@ -3,7 +3,7 @@
   "n": 1,
   "title": "Introduction to WordPress",
   "icon": "BookOpen",
-  "summary": "WordPress kya hai, kaun se version se shuru karein, aur local vs live server ka farq.",
+  "summary": "What WordPress is, which version to start with, and the difference between a local and a live server.",
   "topics": [
    "WordPress kya hai?",
    "WordPress.com vs WordPress.org",
@@ -17,7 +17,7 @@
   "n": 2,
   "title": "Installation & Setup",
   "icon": "Download",
-  "summary": "Local machine par WordPress install karna aur dashboard ki poori samajh.",
+  "summary": "Install WordPress on your own machine and get to know the dashboard.",
   "topics": [
    "Localhost setup (XAMPP / MAMP / Laragon)",
    "WordPress installation on localhost",
@@ -33,7 +33,7 @@
   "n": 3,
   "title": "Page Builders",
   "icon": "Layout",
-  "summary": "Elementor aur WPBakery ke saath zero se page banane ka poora tareeqa.",
+  "summary": "Build pages from scratch with Elementor and WPBakery.",
   "topics": [
    "Elementor / WPBakery introduction",
    "Page building from scratch",
@@ -49,7 +49,7 @@
   "n": 4,
   "title": "Plugins",
   "icon": "Puzzle",
-  "summary": "Zaroori plugins — security, SEO, cache aur forms — install aur configure karna.",
+  "summary": "Install and configure the essential plugins — security, SEO, caching and forms.",
   "topics": [
    "Must-have plugins (Security, SEO, Cache, Forms)",
    "Plugin installation & setup",
@@ -63,7 +63,7 @@
   "n": 5,
   "title": "Figma to WordPress",
   "icon": "Frame",
-  "summary": "Design ko pixel se page tak le jaana — mockup dekh kar WordPress build karna.",
+  "summary": "Take a design from pixel to page — build WordPress sites from a mockup.",
   "topics": [
    "Figma mockup overview",
    "Converting Figma design to WordPress page"
@@ -77,7 +77,7 @@
   "n": 6,
   "title": "Pages & Navigation",
   "icon": "Navigation",
-  "summary": "Pages banana, menu structure aur header/footer customize karna.",
+  "summary": "Create pages, plan the menu structure and customize the header and footer.",
   "topics": [
    "Creating pages (Home, About, Contact, Blog, Shop)",
    "Menu creation & customization",
@@ -91,7 +91,7 @@
   "n": 7,
   "title": "Page Editors & Design",
   "icon": "PenTool",
-  "summary": "Gutenberg se le kar Elementor advanced design aur responsive testing tak.",
+  "summary": "From Gutenberg to advanced Elementor design and responsive testing.",
   "topics": [
    "WordPress default editor (Gutenberg)",
    "Elementor advanced design",
@@ -106,7 +106,7 @@
   "n": 8,
   "title": "WooCommerce",
   "icon": "ShoppingCart",
-  "summary": "Online store — products, cart, checkout aur payment gateway ka setup.",
+  "summary": "Set up an online store — products, cart, checkout and a payment gateway.",
   "topics": [
    "Installing WooCommerce",
    "Product setup (simple, variable)",
@@ -121,7 +121,7 @@
   "n": 9,
   "title": "CPT & ACF",
   "icon": "Database",
-  "summary": "Custom Post Types aur Advanced Custom Fields se dynamic content banana.",
+  "summary": "Create dynamic content with Custom Post Types and Advanced Custom Fields.",
   "topics": [
    "CPT introduction & use cases",
    "Creating CPT with plugin or code",
@@ -137,7 +137,7 @@
   "n": 10,
   "title": "Website Migration",
   "icon": "MoveRight",
-  "summary": "Localhost se live server tak — domain, hosting aur backup ka complete process.",
+  "summary": "The complete process from localhost to a live server — domain, hosting and backups.",
   "topics": [
    "Migration from localhost to live server",
    "Domain & hosting setup",

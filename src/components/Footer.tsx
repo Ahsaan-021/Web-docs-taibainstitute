@@ -38,7 +38,7 @@ export function Footer() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-lg shadow-black/20 transition-all hover:-translate-y-0.5 hover:opacity-95"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-95"
             style={{ backgroundColor: "#16a34a" }}
           >
             <MessageCircle className="h-4 w-4" />
@@ -49,7 +49,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-10 py-12 md:grid-cols-[1.6fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="mb-4 inline-flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-lg shadow-brand-500/30">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-sm">
                 <BookOpen className="h-[18px] w-[18px] text-white" />
               </span>
               <span className="text-lg font-extrabold tracking-tight text-white">WebDocs</span>

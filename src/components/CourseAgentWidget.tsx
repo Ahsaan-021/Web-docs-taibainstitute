@@ -204,7 +204,7 @@ export function CourseAgentWidget() {
           if (retry.status === 429 || isRateLimit) {
             setMessages(prev => [
               ...prev,
-              { role: 'assistant', content: 'AI abhi thora busy hai (rate limit). 30 second ruk kar dobara try karein.' },
+              { role: 'assistant', content: 'The AI is a bit busy right now (rate limit). Please wait 30 seconds and try again.' },
             ]);
             completeProgress();
             return;
@@ -225,7 +225,7 @@ export function CourseAgentWidget() {
         if (next.length && next[next.length - 1].role === 'assistant' && next[next.length - 1].content === '') {
           next.pop();
         }
-        return [...next, { role: 'assistant', content: 'Sorry, kuch ghalat ho gaya. Dobara try karein.' }];
+        return [...next, { role: 'assistant', content: 'Sorry, something went wrong. Please try again.' }];
       });
       completeProgress();
     } finally {
@@ -248,7 +248,7 @@ export function CourseAgentWidget() {
   const toggleBtn = (
     <button
       onClick={toggleOpen}
-      className="fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-brand-500 text-white shadow-xl flex items-center justify-center hover:bg-brand-600 transition-all duration-200 hover:scale-105"
+      className="fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-brand-500 text-white shadow-md flex items-center justify-center hover:bg-brand-600 transition-all duration-200 hover:scale-105"
       aria-label="Open Course Agent"
     >
       <Sparkles className="w-7 h-7" />
@@ -260,7 +260,7 @@ export function CourseAgentWidget() {
 
   return (
     <div
-      className={`fixed bottom-6 right-6 z-50 bg-[var(--color-surface)] text-[var(--color-text-primary)] rounded-2xl shadow-2xl border border-[var(--color-border)] flex flex-col overflow-hidden animate-slide-up ${
+      className={`fixed bottom-6 right-6 z-50 bg-[var(--color-surface)] text-[var(--color-text-primary)] rounded-2xl shadow-md border border-[var(--color-border)] flex flex-col overflow-hidden animate-slide-up ${
         expanded
           ? 'inset-4 w-auto h-auto max-w-none'
           : 'w-[calc(100vw-2rem)] sm:w-[420px] h-[520px]'

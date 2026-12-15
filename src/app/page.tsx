@@ -1,6 +1,6 @@
 "use client";
 
-import { CodeLabIllustration } from "@/components/Illustrations";
+import { VideoLightbox } from "@/components/VideoLightbox";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -24,7 +24,7 @@ const aiTools = [
   {
     name: "ChatGPT",
     sub: "Content, copy & debugging",
-    text: "Lesson notes, page copy aur code errors ko tez samajhne aur theek karne ke liye.",
+    text: "Understand lesson notes, page copy and code errors faster — and fix them with confidence.",
     src: "https://cdn.jsdelivr.net/npm/simple-icons@13/icons/openai.svg",
     color: "#10A37F",
     tag: "AI Assistant",
@@ -35,7 +35,7 @@ const aiTools = [
   {
     name: "Claude",
     sub: "Long code review & planning",
-    text: "Poora project ek saath review karna, structure plan karna aur documentation likhna.",
+    text: "Review a whole project at once, plan its structure and write the documentation.",
     src: "https://cdn.simpleicons.org/claude/D97757",
     color: "#D97757",
     tag: "AI Assistant",
@@ -46,7 +46,7 @@ const aiTools = [
   {
     name: "Elementor AI (Angie)",
     sub: "Design inside Elementor",
-    text: "Elementor ke andar hi text, image aur layout AI se banana — design ke waqt hi.",
+    text: "Generate text, images and layouts with AI right inside Elementor, while you design.",
     src: "https://cdn.simpleicons.org/elementor/92003B",
     color: "#92003B",
     tag: "Design AI",
@@ -184,7 +184,7 @@ const faqs = [
 ];
 
 const trustBadges = [
-  { icon: Award, text: "5 Years Experience" },
+  { icon: Award, text: "5+ Years Experience" },
   { icon: Users, text: "450+ Projects" },
   { icon: Zap, text: "Real-world Mentorship" },
   { icon: Sparkles, text: "AI-Powered Workflow" },
@@ -236,7 +236,7 @@ export default function HomePage() {
             <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-8">
               <Link
                 href="/intro"
-                className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-xl text-sm font-bold text-white transition-all hover:opacity-95 hover:-translate-y-0.5 shadow-xl shadow-cta-500/40"
+                className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-xl text-sm font-bold text-white transition-all hover:opacity-95 hover:-translate-y-0.5 shadow-md"
                 style={{ backgroundColor: "var(--color-cta-500)" }}
               >
                 Start Learning <ArrowRight className="h-4 w-4" />
@@ -257,7 +257,7 @@ export default function HomePage() {
             <div className="absolute h-56 w-56 rounded-full border border-white/20 animate-float" />
             <div
               key={logoIndex}
-              className="animate-fade-in absolute h-44 w-44 rounded-full bg-white shadow-2xl flex flex-col items-center justify-center gap-3"
+              className="animate-fade-in absolute h-44 w-44 rounded-full bg-white shadow-md flex flex-col items-center justify-center gap-3"
             >
               <img src={current.src} alt={current.name} className="h-20 w-20" loading="lazy" />
               <span className="text-sm font-extrabold tracking-wide" style={{ color: current.color }}>
@@ -273,7 +273,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {valueCards.map((card) => (
             <div key={card.title} className="card-lift p-7 rounded-xl border" style={{ backgroundColor: "var(--color-surface)" }}>
-              <div className="inline-flex p-3 rounded-xl mb-5 shadow-md shadow-brand-500/15" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)" }}>
+              <div className="inline-flex p-3 rounded-xl mb-5 shadow-md" style={{ backgroundColor: "color-mix(in srgb, var(--color-brand-500) 12%, transparent)" }}>
                 <card.icon className="h-6 w-6" style={{ color: "var(--color-link)" }} />
               </div>
               <h3 className="text-lg font-bold mb-2 tracking-tight">{card.title}</h3>
@@ -325,7 +325,7 @@ export default function HomePage() {
           </div>
           <h2 className="text-2xl md:text-4xl font-extrabold mb-3 tracking-tight">AI Tools We Work With</h2>
           <p className="max-w-xl mx-auto" style={{ color: "var(--color-text-secondary)" }}>
-            Design aur code ko tez karne ke liye — idea se le kar final page tak.
+            Speed up design and code — from the first idea to the final page.
           </p>
         </div>
 
@@ -369,7 +369,7 @@ export default function HomePage() {
         </div>
 
         <p className="text-center text-xs mt-8" style={{ color: "var(--color-text-tertiary)" }}>
-          AI se draft, insaan se final — har cheez review karke hi ship hoti hai.
+          AI for the draft, a human for the final call — everything is reviewed before it ships.
         </p>
       </section>
 
@@ -432,13 +432,13 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <Link href="/html" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 shadow-lg shadow-brand-500/25" style={{ backgroundColor: "var(--color-brand-500)" }}>
+            <Link href="/html" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 shadow-sm" style={{ backgroundColor: "var(--color-brand-500)" }}>
               Try an Example <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           <div className="relative">
             <div className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-brand-400/25 to-accent-500/25 blur-2xl" aria-hidden />
-            <CodeLabIllustration className="relative w-full h-auto rounded-2xl shadow-xl" />
+            <VideoLightbox src="/videos/how-you-learn.mp4" poster="/videos/how-you-learn-poster.jpg" title="How you learn on WebDocs" className="relative" />
           </div>
         </div>
       </section>
@@ -455,7 +455,7 @@ export default function HomePage() {
             <img
               src="https://res.cloudinary.com/akvujdr3/image/upload/v1785224163/mentor_xwwhtf.png"
               alt="Ahsan Yousaf"
-              className="relative w-32 h-32 rounded-full object-cover border-4 shadow-xl"
+              className="relative w-32 h-32 rounded-full object-cover border-4 shadow-md"
               style={{ borderColor: "var(--color-surface)" }}
             />
           </div>
@@ -480,7 +480,7 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <Link href="/mentor" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 shadow-lg shadow-brand-500/25" style={{ backgroundColor: "var(--color-brand-500)" }}>
+          <Link href="/mentor" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 shadow-sm" style={{ backgroundColor: "var(--color-brand-500)" }}>
             Meet Your Instructor <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -532,7 +532,7 @@ export default function HomePage() {
               <div key={faq.q} className="rounded-xl border overflow-hidden" style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-border)" }}>
                 <button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between gap-4 p-5 text-left"
+                  className="w-full flex items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--color-brand-500)_6%,transparent)]"
                 >
                   <span className="text-sm font-bold">{faq.q}</span>
                   <ChevronDown
@@ -563,7 +563,7 @@ export default function HomePage() {
             <div className="flex flex-wrap justify-center gap-3 mb-6">
               <Link
                 href="/intro"
-                className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-xl shadow-cta-500/30"
+                className="inline-flex items-center gap-1.5 px-7 py-3.5 rounded-lg text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-0.5 shadow-md"
                 style={{ backgroundColor: "var(--color-cta-500)" }}
               >
                 Get Started Now <ArrowRight className="h-4 w-4" />

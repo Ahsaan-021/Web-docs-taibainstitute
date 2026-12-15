@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
+import { notFound } from "next/navigation";
+import { verifyAdminSession } from "@/lib/jwt";
+import { isWpCourseLive } from "@/lib/siteSettings";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Check, Frame, GraduationCap, Rocket, ShoppingCart, Sparkles, Users, Wrench, Zap, LayoutTemplate } from "lucide-react";
 import { getWpModules } from "@/lib/wpCourse";
@@ -12,12 +16,20 @@ export const metadata: Metadata = {
 };
 
 const OUTCOMES = [
-  { icon: Rocket, title: "Live website deploy", text: "Localhost se live hosting tak — domain, migration aur backup sab khud karein." },
-  { icon: ShoppingCart, title: "Working online store", text: "WooCommerce store with products, cart, checkout aur payment gateway." },
-  { icon: Frame, title: "Design to build", text: "Figma mockup ko Elementor page mein badalna, bilkul design ke mutabiq." },
+  { icon: Rocket, title: "Live website deploy", text: "Go from localhost to live hosting — handle the domain, migration and backups yourself." },
+  { icon: ShoppingCart, title: "Working online store", text: "A WooCommerce store with products, cart, checkout and a payment gateway." },
+  { icon: Frame, title: "Design to build", text: "Turn a Figma mockup into an Elementor page that matches the design exactly." },
 ];
 
 export default async function WordPressCoursePage() {
+  const live = await isWpCourseLive();
+  let isAdminViewer = false;
+  if (!live) {
+    const token = (await cookies()).get("admin_session")?.value;
+    const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
+    isAdminViewer = !!token && (await verifyAdminSession(token, ip));
+    if (!isAdminViewer) notFound();
+  }
   const modules = await getWpModules();
   const topicCount = modules.reduce((n, m) => n + m.topics.length, 0);
   const toolCount = new Set(modules.flatMap((m) => m.tools)).size;
@@ -30,6 +42,11 @@ export default async function WordPressCoursePage() {
 
   return (
     <div>
+      {isAdminViewer && (
+        <div className="relative z-40 border-b px-4 py-2 text-center text-xs font-semibold" style={{ backgroundColor: "#fef3c7", color: "#92400e", borderColor: "#fcd34d" }}>
+          Draft preview — students cannot see this page yet. Switch it on in Admin → WordPress Outline.
+        </div>
+      )}
       {/* hero */}
       <section className="mentor-hero relative overflow-hidden">
         <div className="hero-grid absolute inset-0 opacity-60" />
@@ -43,12 +60,12 @@ export default async function WordPressCoursePage() {
             WordPress <span className="text-gradient">Complete Course</span>
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-            Shuru se le kar live website tak — installation, Elementor page building, plugins, WooCommerce store,
-            custom fields aur migration. Har module practical hai, theory sirf jitni zaroori hai.
+            From first install to a live website — installation, Elementor page building, plugins, a WooCommerce store,
+            custom fields and migration. Every module is hands-on, with only as much theory as you need.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#modules" className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-xl transition hover:-translate-y-0.5 hover:brightness-110" style={{ backgroundColor: "var(--color-cta-500)" }}>
-              Course shuru karein <ArrowRight className="h-4 w-4" />
+            <a href="#modules" className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:brightness-110" style={{ backgroundColor: "var(--color-cta-500)" }}>
+              Start the course <ArrowRight className="h-4 w-4" />
             </a>
             <Link href="/docs" className="inline-flex items-center gap-2 rounded-xl border border-white/40 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">
               <BookOpen className="h-4 w-4" /> Course books
@@ -71,7 +88,7 @@ export default async function WordPressCoursePage() {
         <div className="mb-10 text-center">
           <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl">Course Outline</h2>
           <p className="mt-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
-            {modules.length} modules — tarteeb se follow karein, har module pichle par based hai.
+            {modules.length} modules — follow them in order, each one builds on the previous.
           </p>
         </div>
 
@@ -81,7 +98,7 @@ export default async function WordPressCoursePage() {
             const Icon = ICONS[m.icon as keyof typeof ICONS] ?? BookOpen;
             return (
               <li key={m.id} className="relative mb-6 flex gap-4 sm:gap-6">
-                <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg sm:h-14 sm:w-14" style={{ background: "linear-gradient(135deg, var(--color-brand-500), var(--color-accent-500))" }}>
+                <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-sm sm:h-14 sm:w-14" style={{ background: "linear-gradient(135deg, var(--color-brand-500), var(--color-accent-500))" }}>
                   <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
                 <article className="card-lift min-w-0 flex-1 rounded-2xl border p-5 sm:p-6" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)" }}>
@@ -123,7 +140,7 @@ export default async function WordPressCoursePage() {
         <div className="mx-auto max-w-6xl px-4 py-14">
           <div className="mb-8 flex items-center justify-center gap-2">
             <Sparkles className="h-4 w-4" style={{ color: "var(--color-link)" }} />
-            <h2 className="text-2xl font-extrabold tracking-tight">Course ke baad aap kar sakenge</h2>
+            <h2 className="text-2xl font-extrabold tracking-tight">What you will be able to do</h2>
           </div>
           <div className="grid gap-5 sm:grid-cols-3">
             {OUTCOMES.map((o) => (
@@ -143,11 +160,11 @@ export default async function WordPressCoursePage() {
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="relative overflow-hidden rounded-3xl p-8 text-center sm:p-12" style={{ background: "linear-gradient(120deg, var(--color-brand-600), var(--color-accent-500))" }}>
           <Users className="mx-auto mb-3 h-6 w-6 text-white" />
-          <h2 className="mx-auto max-w-xl text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Tayaar hain apni pehli WordPress website banane ke liye?</h2>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-white/85">Module 1 se shuru karein — sirf ek laptop aur curiosity chahiye.</p>
+          <h2 className="mx-auto max-w-xl text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Ready to build your first WordPress website?</h2>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-white/85">Start with Module 1 — all you need is a laptop and some curiosity.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <a href="#modules" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold" style={{ color: "var(--color-brand-600)" }}>Modules dekhein <ArrowRight className="h-4 w-4" /></a>
-            <Link href="/mentor" className="inline-flex items-center gap-2 rounded-xl border border-white/50 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Mentor se poochein</Link>
+            <a href="#modules" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold" style={{ color: "var(--color-brand-600)" }}>View modules <ArrowRight className="h-4 w-4" /></a>
+            <Link href="/mentor" className="inline-flex items-center gap-2 rounded-xl border border-white/50 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Ask the mentor</Link>
           </div>
         </div>
       </section>

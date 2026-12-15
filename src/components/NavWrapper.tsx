@@ -16,7 +16,7 @@ export function NavWrapper({ children }: { children: React.ReactNode }) {
     return (
       <>
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 pt-16">{children}</main>
       </>
     );
   }
@@ -24,7 +24,7 @@ export function NavWrapper({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Navbar />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 pt-16">{children}</main>
       <Footer />
     </>
   );
