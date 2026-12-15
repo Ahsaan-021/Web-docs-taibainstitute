@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-const WHATSAPP_URL = "https://wa.me/9230988298812";
+const WHATSAPP_URL = "https://wa.me/923098298812";
 
 const marqueeLogos = [
   { name: "HTML", src: "https://cdn.simpleicons.org/html5/E34F26", color: "#E34F26" },

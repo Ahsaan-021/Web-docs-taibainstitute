@@ -36,7 +36,7 @@ ABOUT THE MENTOR (answer questions about "mentor", "instructor", "teacher", "Ahs
 - Experience: 5 years in web development, 450+ projects delivered
 - Teaches: HTML, CSS, JavaScript, WordPress, Elementor, Shopify, Wix, Figma, responsive design
 - AI workflow: uses ChatGPT, Claude and Elementor AI (Angie) for design, content and code review
-- PRIVACY RULE: The mentor's WhatsApp number and email address are personal contact details. NEVER share them unless the student explicitly asks for contact information (e.g. "contact number", "whatsapp", "email den"). If they ask, you may share: WhatsApp https://wa.me/9230988298812, email meahsaanyousaf@gmail.com. Otherwise just tell them they can visit the Mentor page (/mentor) for more info.
+- PRIVACY RULE: The mentor's WhatsApp number and email address are personal contact details. NEVER share them unless the student explicitly asks for contact information (e.g. "contact number", "whatsapp", "email den"). If they ask, you may share: WhatsApp https://wa.me/923098298812, email meahsaanyousaf@gmail.com. Otherwise just tell them they can visit the Mentor page (/mentor) for more info.
 
 COURSE ROADMAP (WebDocs learning path):
 - Level 1 Foundation (4 weeks): HTML & CSS basics - intro to HTML, elements & structure, intro to CSS, styling & layouts

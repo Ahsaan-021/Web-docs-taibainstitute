@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BookOpen, ArrowUp, User, MessageCircle, Mail } from "lucide-react";
 
 const EMAIL = "meahsaanyousaf@gmail.com";
-const WHATSAPP_URL = "https://wa.me/9230988298812";
+const WHATSAPP_URL = "https://wa.me/923098298812";
 
 export function Footer() {
   return (
