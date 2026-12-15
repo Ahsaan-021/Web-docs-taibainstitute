@@ -1,3 +1,4 @@
+import { ThreeLayersIllustration } from "@/components/Illustrations";
 import { Fragment } from "react";
 import {
   BookOpen, Monitor, Globe, Code2, ArrowRight, ArrowDown, Check, Search,
@@ -492,13 +493,8 @@ export default function IntroPage() {
 
         {/* Image break */}
         <div className="relative overflow-hidden rounded-2xl border min-h-[220px] shadow-xl shadow-brand-500/5" style={{ borderColor: "var(--color-border)" }}>
-          <img
-            src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?q=80&w=1400&auto=format&fit=crop"
-            alt="Code on a laptop screen"
-            className="absolute inset-0 w-full h-full object-cover"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-950/80 via-brand-900/40 to-transparent flex items-center">
+          <ThreeLayersIllustration className="absolute inset-0 w-full h-full" />
+          <div className="absolute inset-0 bg-gradient-to-r from-brand-950/85 via-brand-900/30 to-transparent flex items-center">
             <p className="px-8 md:px-12 max-w-md text-white text-lg md:text-xl font-semibold leading-relaxed">
               Every website is built with three core technologies — structure, style, and content management.
             </p>

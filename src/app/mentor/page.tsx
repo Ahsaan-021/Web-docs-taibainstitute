@@ -1,6 +1,6 @@
 import {
   Users, Globe, Award, Sparkles, Code2, Layout, ShoppingCart, Palette,
-  Target, Lightbulb, Briefcase, Star,
+  Target, Lightbulb, Briefcase, MessageCircle, BookOpen, Compass, Rocket,
   Check, ArrowRight, Quote,
 } from "lucide-react";
 import Link from "next/link";
@@ -19,7 +19,7 @@ const marqueeLogos = [
 ];
 
 const stats = [
-  { icon: Award, value: "5", label: "Years Experience" },
+  { icon: Award, value: "5+", label: "Years Experience" },
   { icon: Users, value: "450+", label: "Projects Delivered" },
   { icon: Globe, value: "World", label: "Global Reach" },
   { icon: Sparkles, value: "AI", label: "Assisted Workflow" },
@@ -29,7 +29,7 @@ const skills = [
   {
     icon: Code2,
     title: "Frontend Development",
-    years: "5 years",
+    years: "5+ years",
     proficiency: 95,
     color: "var(--color-link)",
     skills: ["HTML5 Semantic Markup", "CSS3 (Flexbox, Grid)", "Responsive Design", "Mobile-first Development"],
@@ -44,11 +44,11 @@ const skills = [
   },
   {
     icon: ShoppingCart,
-    title: "E-Commerce Platforms",
-    years: "2+ years",
-    proficiency: 85,
+    title: "Shopify & E-Commerce",
+    years: "5+ years",
+    proficiency: 90,
     color: "var(--color-cta-500)",
-    skills: ["Shopify Store Setup", "WooCommerce Config", "Product Page Design", "Payment Integration"],
+    skills: ["Figma / mockup to Shopify", "Theme customization", "Page builders", "WooCommerce & payments"],
   },
   {
     icon: Palette,
@@ -84,27 +84,12 @@ const philosophy = [
   },
 ];
 
-const successStories = [
-  {
-    name: "Ali Raza",
-    before: "Student → Web Developer",
-    quote: "From absolute zero to building client websites. The step-by-step approach made everything click.",
-  },
-  {
-    name: "Fatima Khan",
-    before: "Student → Freelancer",
-    quote: "I started freelancing after the WordPress section. The real-world workflow is exactly what the industry uses.",
-  },
-  {
-    name: "Usman Tariq",
-    before: "Student → Agency Work",
-    quote: "The mentor's practical style is unmatched. Every lesson ended with something I could immediately apply.",
-  },
-  {
-    name: "Zainab Ahmed",
-    before: "Student → Frontend Developer",
-    quote: "HTML and CSS finally made sense. The live code examples and patient explanations changed everything for me.",
-  },
+const path = [
+  { icon: Compass, title: "Intro", text: "How the web works, what a website really is, and which tools you need.", href: "/intro" },
+  { icon: Code2, title: "HTML", text: "Structure pages with semantic tags — practise in the live editor.", href: "/html" },
+  { icon: Palette, title: "CSS", text: "Layouts with Flexbox and Grid, colours, spacing and responsive design.", href: "/css" },
+  { icon: Layout, title: "WordPress & Elementor", text: "Build complete sites visually: themes, plugins, page builders, WooCommerce.", href: "/wordpress" },
+  { icon: Rocket, title: "Real projects", text: "Take client-style work from mock-up to launch with feedback from the mentor.", href: WHATSAPP_URL },
 ];
 
 export default function MentorPage() {
@@ -116,35 +101,56 @@ export default function MentorPage() {
         <div className="absolute -top-24 -right-24 h-80 w-80 rounded-full blur-3xl opacity-30" style={{ backgroundColor: "#2dd4bf" }} />
         <div className="absolute inset-x-0 bottom-0 h-16" style={{ background: "linear-gradient(to top, var(--color-surface), transparent)" }} />
 
-        <div className="relative mx-auto max-w-3xl px-4 py-16 md:py-20 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-7" style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.25)" }}>
-            <Sparkles className="h-3 w-3" style={{ color: "#2dd4bf" }} />
-            Your Instructor
+        <div className="relative mx-auto max-w-6xl px-4 py-14 md:py-20 grid md:grid-cols-[auto_1fr] gap-8 md:gap-14 items-center">
+          <div className="mx-auto md:mx-0 relative">
+            <div className="absolute -inset-4 rounded-full blur-2xl opacity-50" style={{ background: "linear-gradient(135deg, #2dd4bf, #818cf8)" }} />
+            <div className="relative w-fit rounded-full p-1.5" style={{ background: "linear-gradient(135deg, #2dd4bf, #818cf8)" }}>
+              <img
+                src="https://res.cloudinary.com/akvujdr3/image/upload/v1785224163/mentor_xwwhtf.png"
+                alt="Ahsan Yousaf"
+                className="w-40 h-40 md:w-60 md:h-60 rounded-full object-cover border-4 shadow-2xl"
+                style={{ borderColor: "rgba(11,16,32,0.35)" }}
+              />
+            </div>
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold shadow-lg whitespace-nowrap" style={{ backgroundColor: "#ffffff", color: "#0f766e" }}>
+              <span className="h-2 w-2 rounded-full bg-emerald-500" /> Available for mentoring
+            </div>
           </div>
 
-          <div className="mx-auto mb-6 w-fit rounded-full p-1.5" style={{ background: "linear-gradient(135deg, #2dd4bf, #818cf8)" }}>
-            <img
-              src="https://res.cloudinary.com/akvujdr3/image/upload/v1785224163/mentor_xwwhtf.png"
-              alt="Ahsan Yousaf"
-              className="w-36 h-36 md:w-44 md:h-44 rounded-full object-cover border-4 shadow-2xl"
-              style={{ borderColor: "rgba(11,16,32,0.35)" }}
-            />
-          </div>
-
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-2 tracking-tight text-gradient">Ahsan Yousaf</h1>
-          <p className="text-lg md:text-xl font-medium mb-6" style={{ color: "rgba(255,255,255,0.9)" }}>
-            Web Developer &amp; Technical Instructor
-          </p>
-          <div className="mx-auto h-1 w-20 rounded-full mb-9" style={{ backgroundColor: "#2dd4bf" }} />
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-2xl mx-auto">
-            {stats.map((s) => (
-              <div key={s.label} className="glass p-4 rounded-2xl">
-                <s.icon className="h-5 w-5 mx-auto mb-1.5" style={{ color: "#2dd4bf" }} />
-                <div className="text-2xl font-extrabold text-white tracking-tight">{s.value}</div>
-                <div className="text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.8)" }}>{s.label}</div>
-              </div>
-            ))}
+          <div className="text-center md:text-left">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-5" style={{ backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.25)" }}>
+              <Sparkles className="h-3 w-3" style={{ color: "#2dd4bf" }} />
+              Your Instructor
+            </div>
+            <h1 className="text-4xl md:text-6xl font-extrabold mb-2 tracking-tight text-gradient">Ahsan Yousaf</h1>
+            <p className="text-lg md:text-xl font-medium mb-4" style={{ color: "rgba(255,255,255,0.92)" }}>
+              Web Developer &amp; Technical Instructor
+            </p>
+            <p className="max-w-xl mx-auto md:mx-0 text-sm md:text-base leading-relaxed mb-6" style={{ color: "rgba(255,255,255,0.78)" }}>
+              Shopify, WordPress and front-end developer who teaches the way real projects work — step by step, with live code and real client workflows.
+            </p>
+            <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-7">
+              {["Shopify", "WordPress", "Elementor", "Wix", "Figma → Code"].map((t) => (
+                <span key={t} className="px-3 py-1 rounded-full text-xs font-semibold" style={{ backgroundColor: "rgba(255,255,255,0.1)", color: "#fff", border: "1px solid rgba(255,255,255,0.2)" }}>{t}</span>
+              ))}
+            </div>
+            <div className="flex flex-wrap justify-center md:justify-start gap-3 mb-8">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white shadow-xl transition hover:-translate-y-0.5 hover:brightness-110" style={{ backgroundColor: "var(--color-cta-500)" }}>
+                <MessageCircle className="h-4 w-4" /> Message on WhatsApp
+              </a>
+              <Link href="/docs" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white border transition hover:bg-white/10" style={{ borderColor: "rgba(255,255,255,0.4)" }}>
+                <BookOpen className="h-4 w-4" /> Read the course books
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-2xl mx-auto md:mx-0">
+              {stats.map((s) => (
+                <div key={s.label} className="glass p-3.5 rounded-2xl text-center">
+                  <s.icon className="h-5 w-5 mx-auto mb-1.5" style={{ color: "#2dd4bf" }} />
+                  <div className="text-2xl font-extrabold text-white tracking-tight">{s.value}</div>
+                  <div className="text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.8)" }}>{s.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -231,15 +237,6 @@ export default function MentorPage() {
                     </div>
                   ))}
                 </div>
-                <div>
-                  <div className="flex items-center justify-between text-xs mb-1.5">
-                    <span style={{ color: "var(--color-text-tertiary)" }}>Proficiency</span>
-                    <span className="font-bold" style={{ color: skill.color }}>{skill.proficiency}%</span>
-                  </div>
-                  <div className="h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: "var(--color-surface-tertiary)" }}>
-                    <div className="h-full rounded-full" style={{ width: `${skill.proficiency}%`, backgroundColor: skill.color }} />
-                  </div>
-                </div>
               </div>
             ))}
           </div>
@@ -269,36 +266,39 @@ export default function MentorPage() {
         </div>
       </section>
 
-      {/* ===== SUCCESS STORIES ===== */}
+      {/* ===== LEARNING PATH ===== */}
       <section className="py-16 md:py-20" style={{ backgroundColor: "var(--color-surface-secondary)" }}>
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="mx-auto max-w-5xl px-4">
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-extrabold mb-3 tracking-tight">Transforming Lives Through Education</h2>
-            <p style={{ color: "var(--color-text-secondary)" }}>Real success stories from real students</p>
+            <h2 className="text-2xl md:text-3xl font-extrabold mb-3 tracking-tight">Your Learning Path</h2>
+            <p style={{ color: "var(--color-text-secondary)" }}>Follow the course in this order — each step builds on the last</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {successStories.map((story) => (
-              <div key={story.name} className="card-lift p-7 rounded-xl border" style={{ backgroundColor: "var(--color-surface)" }}>
-                <div className="flex items-center gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
-                  ))}
-                </div>
-                <p className="text-sm italic leading-relaxed mb-5" style={{ color: "var(--color-text-secondary)" }}>
-                  "{story.quote}"
-                </p>
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white text-sm font-bold">
-                    {story.name.charAt(0)}
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold">{story.name}</div>
-                    <div className="text-xs" style={{ color: "var(--color-text-tertiary)" }}>{story.before}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <ol className="relative space-y-5 md:space-y-0 md:grid md:grid-cols-5 md:gap-4">
+            <div className="hidden md:block absolute top-6 left-[10%] right-[10%] h-0.5" style={{ background: "linear-gradient(90deg, var(--color-brand-500), var(--color-accent-500))", opacity: 0.35 }} />
+            {path.map((step, i) => {
+              const external = step.href.startsWith("http");
+              const Wrapper = external ? "a" : Link;
+              return (
+                <li key={step.title} className="relative">
+                  <Wrapper
+                    href={step.href}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="card-lift group flex md:flex-col items-start md:items-center gap-4 md:gap-3 rounded-2xl border p-5 md:text-center h-full"
+                    style={{ backgroundColor: "var(--color-surface)" }}
+                  >
+                    <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white shadow-lg" style={{ background: "linear-gradient(135deg, var(--color-brand-500), var(--color-accent-500))" }}>
+                      <step.icon className="h-5 w-5" />
+                      <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold" style={{ backgroundColor: "var(--color-surface)", color: "var(--color-link)", border: "1px solid var(--color-border)" }}>{i + 1}</span>
+                    </span>
+                    <div>
+                      <div className="font-bold tracking-tight">{step.title}</div>
+                      <p className="mt-1 text-xs leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>{step.text}</p>
+                    </div>
+                  </Wrapper>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
@@ -310,7 +310,7 @@ export default function MentorPage() {
           <div className="relative">
             <h2 className="text-2xl md:text-4xl font-extrabold text-white mb-4 tracking-tight">Start Learning Today</h2>
             <p className="max-w-xl mx-auto mb-8" style={{ color: "rgba(255,255,255,0.9)" }}>
-              Get access to comprehensive web development courses
+              Questions about the course? Message the mentor directly on WhatsApp.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <a
@@ -327,9 +327,9 @@ export default function MentorPage() {
               </Link>
             </div>
             <div className="flex flex-wrap justify-center gap-x-8 gap-y-1 mt-6 text-sm" style={{ color: "rgba(255,255,255,0.9)" }}>
-              <span>5 Years Experience</span>
+              <span>5+ Years Experience</span>
               <span>450+ Projects</span>
-              <span>Lifetime Access</span>
+              <span>Direct mentor support</span>
             </div>
           </div>
         </div>

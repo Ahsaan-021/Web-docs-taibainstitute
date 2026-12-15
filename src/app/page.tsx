@@ -1,5 +1,6 @@
 "use client";
 
+import { CodeLabIllustration } from "@/components/Illustrations";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -435,14 +436,9 @@ export default function HomePage() {
               Try an Example <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="relative rounded-xl overflow-hidden shadow-xl min-h-[260px]">
-            <img
-              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1000&auto=format&fit=crop"
-              alt="Developer writing code"
-              className="absolute inset-0 w-full h-full object-cover"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-tr from-brand-600/30 via-transparent to-transparent" />
+          <div className="relative">
+            <div className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-brand-400/25 to-accent-500/25 blur-2xl" aria-hidden />
+            <CodeLabIllustration className="relative w-full h-auto rounded-2xl shadow-xl" />
           </div>
         </div>
       </section>
