@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { ensureStudentTable } from '@/lib/ensureStudentTable';
 import { isAdmin } from '@/lib/adminAuth';
 import { hashPassword } from '@/lib/password';
 
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   if (!(await isAdmin(request))) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  await ensureStudentTable();
 
   const { id } = await params;
   const body = await request.json().catch(() => ({}));
@@ -31,6 +33,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
 
 export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   if (!(await isAdmin(request))) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  await ensureStudentTable();
 
   const { id } = await params;
   try {

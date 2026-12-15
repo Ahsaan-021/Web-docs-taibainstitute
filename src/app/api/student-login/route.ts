@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { ensureStudentTable } from '@/lib/ensureStudentTable';
 import { createSiteSession } from '@/lib/jwt';
 import { getIp } from '@/lib/adminAuth';
 import { hashPassword, verifyPassword } from '@/lib/password';
@@ -29,6 +30,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Too many attempts. Try again in 15 minutes.' }, { status: 429 });
   }
 
+  await ensureStudentTable();
   const student = await prisma.student.findUnique({ where: { username } });
   const ok = verifyPassword(password, student?.passwordHash ?? DUMMY_HASH) && !!student;
 

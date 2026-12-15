@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { ensureStudentTable } from '@/lib/ensureStudentTable';
 import { isAdmin } from '@/lib/adminAuth';
 import { hashPassword } from '@/lib/password';
 
@@ -7,6 +8,7 @@ const USERNAME_RE = /^[a-z0-9._-]{3,32}$/;
 
 export async function GET(request: NextRequest) {
   if (!(await isAdmin(request))) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  await ensureStudentTable();
 
   const students = await prisma.student.findMany({
     orderBy: { createdAt: 'desc' },
@@ -17,6 +19,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   if (!(await isAdmin(request))) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  await ensureStudentTable();
 
   const body = await request.json().catch(() => ({}));
   const username = typeof body.username === 'string' ? body.username.trim().toLowerCase() : '';
