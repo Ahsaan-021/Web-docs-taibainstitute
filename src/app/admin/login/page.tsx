@@ -6,6 +6,8 @@ import { Shield } from "lucide-react";
 
 export default function AdminLoginPage() {
   const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
+  const [needCode, setNeedCode] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -19,14 +21,19 @@ export default function AdminLoginPage() {
       const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ password, code }),
       });
 
       if (res.ok) {
         router.push("/admin/dashboard");
       } else {
         const data = await res.json();
-        setError(data.error || "Invalid password");
+        if (data.needCode) {
+          setNeedCode(true);
+          setError("");
+        } else {
+          setError(data.error || "Invalid credentials");
+        }
       }
     } catch {
       setError("Something went wrong");
@@ -58,9 +65,27 @@ export default function AdminLoginPage() {
               required
               className="w-full px-3 py-2 rounded-lg border text-sm"
               style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
-              autoFocus
+              autoFocus={!needCode}
             />
           </div>
+
+          {needCode && (
+            <div>
+              <label className="block text-sm font-medium mb-1">Authenticator code</label>
+              <input
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                required
+                autoFocus
+                className="w-full px-3 py-2 rounded-lg border text-sm tracking-widest"
+                style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface)", color: "var(--color-text-primary)" }}
+              />
+            </div>
+          )}
 
           {error && (
             <p className="text-sm text-red-500 text-center">{error}</p>

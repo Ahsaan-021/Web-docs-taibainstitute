@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server';
+import { verifySiteSession, verifyAdminSession } from '@/lib/jwt';
 import { loadKnowledge, retrieve, outline } from '@/lib/courseKnowledge';
 
 interface Message {
@@ -8,7 +9,24 @@ interface Message {
 
 export async function POST(req: NextRequest) {
   try {
-    const { messages } = await req.json();
+    // Only signed-in students/admins may use the AI tutor (protects the API key from abuse).
+    const siteToken = req.cookies.get('site_access')?.value;
+    const adminToken = req.cookies.get('admin_session')?.value;
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '127.0.0.1';
+    const allowed =
+      (!!siteToken && (await verifySiteSession(siteToken))) ||
+      (!!adminToken && (await verifyAdminSession(adminToken, ip)));
+    if (!allowed) {
+      return new Response(JSON.stringify({ error: 'Please sign in to use the AI tutor.' }), { status: 401 });
+    }
+
+    const body = await req.json();
+    const messages = Array.isArray(body?.messages)
+      ? body.messages
+          .filter((m: Message) => m && typeof m.content === 'string' && (m.role === 'user' || m.role === 'assistant'))
+          .slice(-12)
+          .map((m: Message) => ({ role: m.role, content: m.content.slice(0, 2000) }))
+      : [];
 
     const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
@@ -90,7 +108,7 @@ LANGUAGE RULES (very important - students often write in Roman Urdu):
       if (response.status === 429 || error.includes('rate_limit')) {
         return new Response(JSON.stringify({ error: 'AI is busy, please wait a moment and try again' }), { status: 429 });
       }
-      return new Response(JSON.stringify({ error: 'AI service error', detail: error.slice(0, 500) }), { status: 502 });
+      return new Response(JSON.stringify({ error: 'AI service error' }), { status: 502 });
     }
 
     return new Response(response.body, {

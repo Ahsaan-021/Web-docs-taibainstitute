@@ -2,19 +2,14 @@
 
 import { prisma } from "./prisma";
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
-import { jwtVerify } from "jose";
+import { cookies, headers } from "next/headers";
+import { verifyAdminSession } from "./jwt";
 
 async function requireAuth() {
-  const secret = new TextEncoder().encode(process.env.AUTH_SECRET || 'fallback-secret-change-me');
   const cookieStore = await cookies();
   const session = cookieStore.get('admin_session')?.value;
-  if (!session) throw new Error("Unauthorized");
-  try {
-    await jwtVerify(session, secret);
-  } catch {
-    throw new Error("Unauthorized");
-  }
+  const ip = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() || '127.0.0.1';
+  if (!session || !(await verifyAdminSession(session, ip))) throw new Error("Unauthorized");
 }
 
 export async function createHtmlTag(data: {

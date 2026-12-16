@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { createSiteSession } from '@/lib/jwt';
+import { isLocked, recordFailure } from '@/lib/loginThrottle';
 
 export async function POST(request: NextRequest) {
   const { name, code } = await request.json();
@@ -10,9 +11,15 @@ export async function POST(request: NextRequest) {
 
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '127.0.0.1';
 
+  const lockKey = `code:${ip}`;
+  if (await isLocked(lockKey)) {
+    return NextResponse.json({ error: 'Too many attempts. Try again in 15 minutes.' }, { status: 429 });
+  }
+
   const record = await prisma.accessCode.findUnique({ where: { code: code.trim().toUpperCase() } });
 
   if (!record) {
+    await recordFailure(lockKey);
     return NextResponse.json({ error: 'Invalid code' }, { status: 401 });
   }
 
