@@ -2,6 +2,8 @@
 
 A documentation-style reference site for HTML tags, CSS properties, and WordPress/Elementor development. Built with Next.js, Tailwind CSS, and Prisma.
 
+This project is tested with BrowserStack.
+
 **Live site:** [https://web-docs-taibainstitute.vercel.app](https://web-docs-taibainstitute.vercel.app)
 
 ## Features
@@ -18,7 +20,7 @@ A documentation-style reference site for HTML tags, CSS properties, and WordPres
 - **Framework:** Next.js 16 (App Router)
 - **Styling:** Tailwind CSS v4
 - **Database:** PostgreSQL via Prisma ORM (SQLite for local dev)
-- **Auth:** NextAuth v4 (credentials provider)
+- **Auth:** Signed session cookies (jose) with admin lockout and optional authenticator 2FA
 - **Code Editor:** CodeMirror 6 via @uiw/react-codemirror
 - **Icons:** Lucide React
 
@@ -83,3 +85,7 @@ src/
 
 - `POST /api/auth/[...nextauth]` — NextAuth authentication
 - `GET /api/setup` — Initialize database with seed data (admin user + content)
+
+## License
+
+Released under the [MIT License](LICENSE).
